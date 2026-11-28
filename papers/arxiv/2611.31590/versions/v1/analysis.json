@@ -1,0 +1,599 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High methodological novelty: a determinate, reference-rendered benchmark varies information on identical tasks to isolate operation, value judgement, and tool selection, while evaluating saved project state rather than screenshots or judge opinions.",
+    "rationale": "Adopt GoldiBench as a diagnostic benchmark, especially its matched L1/L2/L3 design and forced-refinement conditions, but do not treat its pass rate as a complete measure of professional editing quality. External validity is bounded by synthetic global edits, one reference appearance, preliminary human validation, and uneven application difficulty.",
+    "recommended_action": "adopt",
+    "usefulness": "High for diagnosing professional visual agents and training self-correction. The intervention results identify concrete engineering targets: quantitative image comparison, calibrated parameter selection, and mandatory iterative verification."
+  },
+  "claims": [
+    {
+      "claim": "The benchmark separates software operation from effect judgement by varying only the information supplied for the same underlying task.",
+      "evidence": [
+        {
+          "block_id": "b00047-55986f2aed",
+          "quote": "Program, target and scoring are identical across levels, and the instructions are generated from the program by a template"
+        },
+        {
+          "block_id": "b00047-55986f2aed",
+          "quote": "a drop from L1 to L2 or L3 is caused by the withheld information alone."
+        }
+      ]
+    },
+    {
+      "claim": "The evaluator checks the rendered magnitude against a determinate target rather than delegating the verdict to a VLM judge.",
+      "evidence": [
+        {
+          "block_id": "b00051-8b4cc3b505",
+          "quote": "The evaluator reads the edit state from the project, re-renders it with the application’s own renderer"
+        },
+        {
+          "block_id": "b00053-dd2e3882d4",
+          "quote": "A task passes if closeness ≥0.75 and Δ​E​(R,T)≤4"
+        }
+      ]
+    },
+    {
+      "claim": "The authors attribute the principal failure to perceiving and checking effect strength, not merely lacking tool knowledge.",
+      "evidence": [
+        {
+          "block_id": "b00104-6b9e6c2842",
+          "quote": "Knowledge about the tools helps little"
+        },
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "The models can map a measured difference onto the tools, if imperfectly"
+        },
+        {
+          "block_id": "b00108-9c2a9256fe",
+          "quote": "Allowed four renders, Opus 5.5 and GPT-6.1 stop after the first in 99.8% and 100% of the L2 episodes"
+        }
+      ]
+    },
+    {
+      "claim": "Reference-free or VLM-based judging is unreliable for determining effect magnitude.",
+      "evidence": [
+        {
+          "block_id": "b00030-5d9c23e1dc",
+          "quote": "It passes 55% of half-strength and 58% of triple-strength results, against 84% of correct ones"
+        },
+        {
+          "block_id": "b00299-174177fef4",
+          "quote": "On real agent outputs with Δ​E>6 to the target the open judges still accept 11–43%"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00104-6b9e6c2842",
+            "quote": "the application manual changes no model’s pass rate, and reference cards, example images or the measured effect of each setting help only GPT-6.1"
+          }
+        ],
+        "text": "Tool-knowledge additions: full manuals, tool reference cards, example images, and measured effects of individual settings."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00106-70edfddd06",
+            "quote": "Given the statistics of TARGET − START"
+          },
+          {
+            "block_id": "b00106-70edfddd06",
+            "quote": "Shown the same difference as an image instead"
+          }
+        ],
+        "text": "Difference representation: numerical TARGET−START statistics versus a rendered Lab-channel difference map."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00110-5c8bd44574",
+            "quote": "Made to use all four rounds"
+          },
+          {
+            "block_id": "b00110-5c8bd44574",
+            "quote": "Adding the distance after each round helps further"
+          }
+        ],
+        "text": "Self-correction: optional stopping versus four forced rounds, with and without measured target distance after every round."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00337-f0ded90da3",
+            "quote": "Tab. S12 rescores every episode under looser and stricter rules"
+          }
+        ],
+        "text": "Threshold sensitivity: all episodes are rescored under looser and stricter pass rules."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00011-584e566fb9",
+            "quote": "We evaluate 25 models: twelve open VLMs (0.8B to 397B), eleven GUI agents and two closed ones."
+          }
+        ],
+        "text": "Twenty-five evaluated models: twelve open VLMs, eleven GUI agents, and two closed models."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00299-174177fef4",
+            "quote": "Each judge sees START, TARGET and the candidate and answers whether the candidate reaches the target’s effect"
+          }
+        ],
+        "text": "VLM-judge baselines include open and closed judges given START, TARGET, and candidate renders."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00297-3c60063d3c",
+            "quote": "the reversed program (k=−1, 0 passes), and a searched look-alike"
+          },
+          {
+            "block_id": "b00072-0eb18459d1",
+            "quote": "a random search over the given tools with the same four renders passes only 3–6%."
+          }
+        ],
+        "text": "Wrong-answer and search controls include reversed programs, look-alikes using non-hidden tools, and random search over supplied tools."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00055-74c259d958",
+            "quote": "500 generated tasks (dev 101, test 399) from 417 distinct assets"
+          }
+        ],
+        "text": "GoldiBench generated set: 500 tasks, with 101 development and 399 test tasks, derived from 417 distinct assets across five applications."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00277-0e321814c8",
+            "quote": "The PlayRaw edits (discuss.pixls.us) are replayed in our action space"
+          },
+          {
+            "block_id": "b00277-0e321814c8",
+            "quote": "since their assets are public they may appear in pre-training data, so we report them separately."
+          }
+        ],
+        "text": "Real-task validation set: 160 PlayRaw darktable edits with recoverable programs, reported separately because public assets may have appeared in pre-training."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00301-ea3bbb1ef2",
+            "quote": "The 913 pairs (about 180 per application) consist of the hidden program (15), its rescalings to ×0.5–1.5 (598), programs with a step left out (59) and agent outputs (241)"
+          }
+        ],
+        "text": "Human-evaluation set: 913 candidate pairs spanning exact programs, strength rescalings, omitted-step programs, and agent outputs."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00052-e54d57c3b6",
+            "quote": "closeness=1−Δ​E​(R,T)Δ​E​(S,T)."
+          },
+          {
+            "block_id": "b00053-dd2e3882d4",
+            "quote": "Closeness is 1 for an exact match, 0 for doing nothing"
+          }
+        ],
+        "text": "Normalized closeness based on CIEDE2000, with exact match mapped to one and no change mapped to zero."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-dd2e3882d4",
+            "quote": "A task passes if closeness ≥0.75 and Δ​E​(R,T)≤4"
+          },
+          {
+            "block_id": "b00053-dd2e3882d4",
+            "quote": "A legality gate fails results that use tools outside those given"
+          }
+        ],
+        "text": "Primary pass rate requires both closeness and absolute-error conditions, with legality gates retained."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00076-5fa78a8430",
+            "quote": "rankings are stable across three seeds (Kendall τ≥0.95 at L1, ≥0.78 by closeness at L2)."
+          }
+        ],
+        "text": "Reliability analyses use bootstrap intervals and rank correlations across seeds and external scores."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00104-6b9e6c2842",
+            "quote": "the application manual changes no model’s pass rate"
+          },
+          {
+            "block_id": "b00104-6b9e6c2842",
+            "quote": "while they lower the open models’ closeness."
+          }
+        ],
+        "text": "Manuals do not improve pass rate, and several tool-knowledge aids reduce open-model closeness."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00106-70edfddd06",
+            "quote": "the open models gain nothing (5.7% → 6.9%, n.s.)."
+          }
+        ],
+        "text": "A visual TARGET−START map does not materially help open models."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00096-851e13e626",
+            "quote": "GUI L1 rises with size, while L2 stays at most 1% and L3 at most 0.2%"
+          }
+        ],
+        "text": "Scaling strongly improves explicit operation but leaves GUI effect judgement nearly flat in the studied open families."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00110-5c8bd44574",
+            "quote": "At L3 every model stays far from solved, even with the distance (at most 37%)."
+          }
+        ],
+        "text": "Even with distance feedback, L3 remains unsolved."
+      }
+    ]
+  },
+  "executive_summary": "GoldiBench isolates effect judgement from software operation by posing each known-target edit at three information levels and scoring a re-rendered project state rather than a VLM verdict. Across program and GUI channels, capable agents nearly solve explicit-value tasks but collapse when values or tools are withheld. Controlled interventions indicate two separable failures: reading the visual difference and voluntarily checking a first attempt. Measured TARGET−START statistics and forced iteration yield large gains for strong models, while manuals, visual difference maps, and scale help little. The benchmark is unusually well controlled, but generated global edits, a color-distance metric, only two closed models, and a single non-professional human rater constrain generalization.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00346-618066d67e",
+          "quote": "GoldiBench applies to software whose output is an image or a render."
+        },
+        {
+          "block_id": "b00346-618066d67e",
+          "quote": "The findings concern visual effects"
+        }
+      ],
+      "limitation": "The benchmark covers only software whose output can be evaluated as an image or render; conclusions do not directly extend to non-visual effects."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00348-9e5873e290",
+          "quote": "The generated tasks use global operations on one image; local edits, masks and multi-image projects are not covered."
+        }
+      ],
+      "limitation": "Generated tasks use global operations on one image and exclude local edits, masks, and multi-image projects."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00350-b797549eb5",
+          "quote": "The closed models are the two available to us."
+        }
+      ],
+      "limitation": "Only two closed models are evaluated, limiting conclusions about proprietary systems as a class."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00352-c02e2b6419",
+          "quote": "the study has a single rater so far, who is not a professional colorist."
+        },
+        {
+          "block_id": "b00352-c02e2b6419",
+          "quote": "are near chance at the boundary (×0.75, ×1.25), where no scorer exceeds 58%"
+        }
+      ],
+      "limitation": "Human validation is preliminary: it currently uses one rater who is not a professional colorist, and judgements near the threshold are highly ambiguous."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00047-55986f2aed",
+          "quote": "A task is a start asset, a hidden program of the application’s own operations with exact values"
+        },
+        {
+          "block_id": "b00047-55986f2aed",
+          "quote": "any legal edit (below) close enough to it passes, whatever its settings."
+        }
+      ],
+      "limitation": "The target is generated from one hidden program and scoring privileges rendered similarity to that target; the supplied blocks do not establish whether multiple professionally acceptable outcomes are adequately represented."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00277-0e321814c8",
+          "quote": "since their assets are public they may appear in pre-training data"
+        }
+      ],
+      "limitation": "Real-task validation is confined to darktable PlayRaw edits, whose public assets may occur in pre-training data."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Rendered similarity to one known TARGET is an adequate operationalization of reaching the requested effect.",
+      "CIEDE2000 averaged over the render and the chosen closeness threshold capture consequential errors across photographs, vector art, and 3D renders.",
+      "The hidden program and allowed operation library define a meaningful legal action space, even when another professional edit might satisfy the same natural-language intent.",
+      "Matched information levels isolate withheld information sufficiently; exposure to TARGET at L2/L3 does not introduce a different task beyond effect judgement.",
+      "Generated global edits that survive the filtering pipeline are informative about real professional-editing requests."
+    ],
+    "key_components": [
+      "A benchmark of generated tasks spanning five open-source applications and four visual domains, supplemented by separately reported real PlayRaw edits.",
+      "A generation pipeline in which two LLMs propose intents and programs, followed by fixed rendering checks for exactness, visibility, necessity, non-triviality, strength sensitivity, and plausibility.",
+      "Matched L1/L2/L3 presentations that keep the program, target, scoring, and templated instructions fixed while withholding values and then tools.",
+      "Two interaction channels: up to four program-render rounds or GUI operation with a fixed step budget, both terminating in the same project-state evaluator.",
+      "Reference-based scoring using CIEDE2000 and normalized closeness, plus a legality gate against disallowed tools, geometry changes, and imported pixels.",
+      "Validation through strength rescaling, wrong-program controls, comparison with VLM judges, a human study, generated-versus-real tasks, seed stability, and alternative thresholds."
+    ],
+    "overview": "GoldiBench constructs a fixed START and TARGET for each task by rendering a hidden editing program. The same task appears as L1, with tools and values; L2, with TARGET and tools but no values; and L3, with TARGET but no selected tools. Agents either write tool settings or operate the GUI. Their saved edit state is re-rendered by the application and compared with TARGET, subject to legality checks."
+  },
+  "open_questions": [
+    "Will multi-rater evaluation, including professional colorists and editors, preserve the chosen threshold and cross-application ranking?",
+    "Can an agent trained with explicit image-difference estimation learn to obtain the same gains without privileged numerical TARGET−START statistics?",
+    "Do the operation-versus-judgement findings hold for local masks, spatially selective edits, layer structures, and multi-image projects?",
+    "How much performance changes when success permits several human-approved target appearances rather than proximity to one rendered target?",
+    "Can adaptive optimization use the allowed render budget efficiently without direct target-distance feedback?",
+    "Why does pass-rate ranking transfer poorly between generated and real tasks when mean-closeness ranking transfers substantially better?"
+  ],
+  "problem": {
+    "importance": "Existing evaluations can confound effect judgement with operation or accept incorrect effect strength. This matters because agents may appear competent while producing visibly under- or over-applied edits.",
+    "scope": "The study covers visual, global, single-image editing in darktable, RawTherapee, GIMP, Inkscape, and Blender, using both program generation and GUI interaction. It does not establish performance for local edits, multi-image projects, audio, or other non-visual software.",
+    "statement": "Professional editing requests typically specify a desired look rather than tools and parameter values. The paper asks whether agents can infer which operations and, especially, how much of each operation is required, rather than merely execute an explicit recipe."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "The same agent under standard L2, plus the paper’s privileged TARGET−START-statistics condition as an upper reference.",
+      "hypothesis": "Training an explicit visual-difference estimator jointly with parameter selection will close much of the gap between raw-image L2 and privileged numerical-difference L2 without exposing target-distance statistics at test time.",
+      "primary_metric": "L2 pass rate on held-out tasks, reported overall and per application, with mean closeness and the fraction of the privileged-condition gain recovered.",
+      "stop_condition": "Stop if the trained system fails to recover at least half of the pass-rate improvement produced by privileged statistics on two independent held-out splits, or if gains vanish under asset-disjoint evaluation."
+    },
+    {
+      "baseline": "Voluntary stopping after any round and unconditional forced use of all four rounds.",
+      "hypothesis": "A learned stopping policy that must justify convergence from START, TARGET, and successive RESULT renders can retain most of forced-four-round gains while using fewer renders.",
+      "primary_metric": "Pass rate per expected render, accompanied by total pass rate and mean renders used.",
+      "stop_condition": "Stop if the policy does not exceed voluntary stopping in pass rate and does not reach within ten percent relative of forced-round pass rate while using fewer average renders."
+    },
+    {
+      "baseline": "The fixed closeness and absolute-error rule compared with the current single-rater judgements.",
+      "hypothesis": "Professional, multi-rater judgements will support the broad operation-to-judgement cliff but require application-specific or uncertainty-aware thresholds near the pass boundary.",
+      "primary_metric": "Agreement with majority professional judgement, inter-rater reliability, and model-ranking stability under globally fixed versus application-specific thresholds.",
+      "stop_condition": "Stop once confidence intervals for threshold estimates are sufficiently narrow to distinguish a shared threshold from application-specific thresholds, or after a preregistered maximum sample if inter-rater reliability remains too low for a stable ground truth."
+    }
+  ],
+  "provenance": {
+    "block_count": 352,
+    "document_sha256": "3c22453d99eacf4f7a829f1a15ab08156e8069e05c24110e324258d8d8191c82",
+    "generated_at": "2026-11-28T17:37:42.350272+00:00",
+    "metadata_sha256": "ab0bf6114015ad31ee1bed3b381def9f4a03edb76bf66e71a81d406841df75be",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The paper identifies a project page, code repository, and Hugging Face data location.",
+      "Application versions are pinned for all five editors.",
+      "The paper states that attempts, rejection reasons, per-application closeness, per-seed values, and result files are released.",
+      "Reported numbers are said to be computed by scripts from stored episodes."
+    ],
+    "assessment": "The design is substantially more reproducible than a typical GUI-agent evaluation: versions, task construction, scoring, seeds, and many controls are described, and artifacts are claimed. Reproducibility remains partial because the supplied document does not establish immutable artifact versions or complete runtime specifications, and commercial models may not remain behaviorally stable.",
+    "missing": [
+      "The supplied blocks do not provide repository commit hashes, artifact version identifiers, licenses, or checksums.",
+      "The supplied blocks do not fully specify hardware, operating-system image, commercial API snapshots, costs, or all decoding parameters.",
+      "Closed-model results use one run, preventing independent variance estimation from the reported experiment alone.",
+      "The human study has not yet completed multi-rater collection."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the central controlled comparison. Because each level reuses the same underlying task and evaluator, the drop is stronger evidence than comparisons among differently phrased benchmark tasks.",
+      "evidence": [
+        {
+          "block_id": "b00012-f0d34cc83d",
+          "quote": "every program model from 4B up passes 99–100%; given only the tools, the best passes 19%; given only the goal, 13% (GUI: 33% and 18%)."
+        }
+      ],
+      "result": "There is a large operation-to-judgement gap: program models from 4B upward pass 99–100% at L1, whereas the best program result is 19% at L2 and 13% at L3; the corresponding best GUI results are 33% and 18%."
+    },
+    {
+      "context": "This intervention supports a perceptual-comparison bottleneck, but it does not show that perception is the sole cause: numerical statistics also alter representation and may simplify the mapping problem.",
+      "evidence": [
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "Opus 5.5 13% → 34%, GPT-6.1 17% → 47%"
+        },
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "and so do the open models (5.7% → 14.9%"
+        },
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "the open models gain nothing (5.7% → 6.9%, n.s.)."
+        }
+      ],
+      "result": "Measured TARGET−START statistics substantially improve L2: Opus 5.5 rises from 13% to 34%, GPT-6.1 from 17% to 47%, and open models from 5.7% to 14.9%; presenting the difference as an image changes open-model performance only from 5.7% to 6.9% and is non-significant."
+    },
+    {
+      "context": "The result demonstrates unused corrective capacity in strong models. The smaller open-model gain suggests that merely enforcing more rounds is insufficient without competent visual comparison or optimization.",
+      "evidence": [
+        {
+          "block_id": "b00110-5c8bd44574",
+          "quote": "Opus 5.5 13% → 30%, GPT-6.1 19% → 50%"
+        },
+        {
+          "block_id": "b00110-5c8bd44574",
+          "quote": "while the open models gain little (5.6% → 8.2%)."
+        },
+        {
+          "block_id": "b00110-5c8bd44574",
+          "quote": "Adding the distance after each round helps further (open 13%, Opus 5.5 38%, GPT-6.1 62%)"
+        }
+      ],
+      "result": "Forced iteration more than doubles strong-model L2 pass rates: Opus 5.5 moves from 13% to 30% and GPT-6.1 from 19% to 50%, while open models move from 5.6% to 8.2%; adding target distance yields 13%, 38%, and 62%, respectively."
+    },
+    {
+      "context": "This validates the benchmark’s intended discrimination between directionally correct and quantitatively correct edits, though boundary cases remain perceptually ambiguous.",
+      "evidence": [
+        {
+          "block_id": "b00063-1a7fe05aa8",
+          "quote": "passes at ×0.9–1.1, on 26–48% of the tasks at ×0.75 and ×1.25, and never at ×0.5, ×1.5 or beyond"
+        }
+      ],
+      "result": "The metric is strength-sensitive: the rescaled hidden program passes at ×0.9–1.1, passes only 26–48% at ×0.75 and ×1.25, and never passes at ×0.5, ×1.5, or beyond."
+    },
+    {
+      "context": "The closeness agreement supports limited realism, but the unstable pass-rate ranking cautions against claiming full external validity from this single application and source.",
+      "evidence": [
+        {
+          "block_id": "b00306-39c622edf0",
+          "quote": "L2 2.3% vs. 2.5%"
+        },
+        {
+          "block_id": "b00306-39c622edf0",
+          "quote": "by mean closeness 0.78 (L2)"
+        },
+        {
+          "block_id": "b00306-39c622edf0",
+          "quote": "by pass rate ≤0.07."
+        }
+      ],
+      "result": "Generated darktable tasks track real PlayRaw edits in aggregate: L2 pass rates are 2.3% versus 2.5%, and the L2 model ordering by mean closeness has Spearman correlation 0.78; however, ordering by pass rate is at most 0.07."
+    }
+  ],
+  "title": "GoldiBench: Right Tools, Wrong Amount -- Benchmarking Agents on Effect Judgement in Professional Editing",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "The models can map a measured difference onto the tools, if imperfectly"
+        },
+        {
+          "block_id": "b00106-70edfddd06",
+          "quote": "fail to read it from a single look at the images"
+        }
+      ],
+      "uncertainty": "How much the central cliff reflects low-level visual comparison versus converting a perceived difference into coupled tool parameters remains unresolved.",
+      "why_it_matters": "Numerical difference statistics simplify both perception and representation. Training only a visual comparator may not reproduce the observed gain if parameter inversion is also limiting."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00352-c02e2b6419",
+          "quote": "the threshold matches the human boundary (0.71, CI 0.60–0.83) only on average"
+        },
+        {
+          "block_id": "b00301-ea3bbb1ef2",
+          "quote": "at ×0.75 and ×1.25 every scorer is near chance (48–58%)."
+        }
+      ],
+      "uncertainty": "The perceptual validity of the fixed threshold is uncertain near its boundary.",
+      "why_it_matters": "Small changes in threshold or application-specific perception could alter verdicts on borderline outputs, even though the broad performance cliff survives alternative rules."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00319-f83582800b",
+          "quote": "Inkscape is the easiest application"
+        },
+        {
+          "block_id": "b00319-f83582800b",
+          "quote": "have a more direct visual reading than the parameters of a raw developer or a 3D renderer"
+        }
+      ],
+      "uncertainty": "The reason Inkscape is much easier is interpretive rather than experimentally isolated.",
+      "why_it_matters": "Aggregate averages may conceal that the benchmark mixes qualitatively different inverse-editing problems; future systems could improve by specializing in one application family."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00277-0e321814c8",
+          "quote": "their assets are public they may appear in pre-training data"
+        }
+      ],
+      "uncertainty": "Potential contamination cannot be excluded for the real PlayRaw validation set.",
+      "why_it_matters": "If models saw assets or edits during pre-training, agreement between generated and real tasks may overstate external validity."
+    }
+  ]
+}

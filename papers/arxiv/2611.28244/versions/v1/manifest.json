@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "article.html": {
+      "available": true,
+      "bytes": 559636,
+      "cached": false,
+      "error": null,
+      "fetched_at": "2026-11-28T17:38:54.390188+00:00",
+      "mime_type": "text/html",
+      "name": "article.html",
+      "path": ".aidb/artifacts/arxiv/2611.28244/v1/article.html",
+      "sha256": "8a88480a85f80f3ac739023b8d3ae44cc1713cbd6409152066272175b230285c",
+      "status": 200,
+      "url": "https://arxiv.org/html/2611.28244v1"
+    },
+    "paper.pdf": {
+      "available": true,
+      "bytes": 1127819,
+      "cached": false,
+      "error": null,
+      "fetched_at": "2026-11-28T17:38:56.804913+00:00",
+      "mime_type": "application/pdf",
+      "name": "paper.pdf",
+      "path": ".aidb/artifacts/arxiv/2611.28244/v1/paper.pdf",
+      "sha256": "a30bfb27e07fc42051ed7bdd816fd7ad3e8a8dea42619965fb9544b0e195b6b0",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2611.28244v1"
+    }
+  },
+  "base_id": "2611.28244",
+  "extraction": {
+    "block_count": 303,
+    "document_jsonl_sha256": "e0c4b0341c11d91b31661d1bc95d781705dd16d7036c2b956dddfe6caaa3b219",
+    "document_markdown_sha256": "24a0da1fd3023e00cddc891c5e71a05ea1273ab78fa5d10de7f4adf206059be3",
+    "extracted_at": "2026-11-28T17:38:56.889858+00:00",
+    "extractor_version": 1,
+    "source_format": "html"
+  },
+  "html_usable": true,
+  "path_key": "2611.28244",
+  "pipeline_version": 1,
+  "policy": "normal",
+  "schema_version": 1,
+  "source": "arxiv",
+  "summary": {
+    "analysis_sha256": "cf0c1ec8ab40de66e513e741854c1385de5d899c1cc764829e7fb2a214a5af71",
+    "document_jsonl_sha256": "e0c4b0341c11d91b31661d1bc95d781705dd16d7036c2b956dddfe6caaa3b219",
+    "generated_at": "2026-11-28T17:42:42.862872+00:00",
+    "metadata_sha256": "da8e404947fcabed4ad97606584f6dd8477819bfdc2580d105bc180040de3b0f",
+    "pipeline_version": 1,
+    "profile": "deep",
+    "prompt_sha256": "753fcae4b2a63db5542a73036bb295579dfa0096727f5dbedfc8c87462265258",
+    "provider": "codex-exec:configured-default",
+    "schema_sha256": "8c703ea226fda477d6522236d796e523af9dc6dc2110cbf27fa7b645a7487ecd",
+    "status": "ai-draft",
+    "summary_sha256": "1a17a28131458360d9a0416fc56720dc1b5e5bb9133089416cf6c5ea73d47b64"
+  },
+  "updated_at": "2026-11-28T17:42:42.870059+00:00",
+  "version_id": "2611.28244v1",
+  "version_tag": "v1"
+}

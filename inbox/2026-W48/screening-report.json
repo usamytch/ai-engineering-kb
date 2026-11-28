@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "level": "abstract-or-feed-description",
+  "human_approved": false,
+  "provider": "codex-exec:configured-default",
+  "updated_at": "2026-11-28T17:33:33.040373+00:00",
+  "expected": 1139,
+  "analyzed": 1139,
+  "complete": true,
+  "priorities": {
+    "outside": 260,
+    "read": 460,
+    "reference": 419
+  },
+  "topics": {
+    "other": 131,
+    "training": 113,
+    "memory": 104,
+    "retrieval": 67,
+    "evaluation": 241,
+    "applications": 236,
+    "runtime": 86,
+    "safety": 130,
+    "context": 31
+  },
+  "prompt_sha256": "9ad7b7bf19517d74f1809e3a9f250d2c042c5a30a2b880e57aaf84e4b68dd27b",
+  "records_sha256": "b57402ea256128001e11c27ab6a87f45dd10c82d3bd2abb741a90d973f17af60"
+}

@@ -1,0 +1,32 @@
+{
+  "abstract": "Agentic prompts like CLAUDE.md grow without bound in real repositories, stopping only when history ends or someone rewrites the file wholesale. We trace this to imperfect recall: appending an instruction is always cheap, but once an instruction's latent reasoning is gone, deleting it without risking a regression costs O(2^|D|) in a prompt of |D| instructions. Successive edits destroy that latent reasoning, additions outrun deletions and prompts grow until agents become non-functional -- catastrophic remembering. First, we characterize this phenomenon across 247,694 instruction lifetimes in 1,867 repositories: agentic prompts grow nearly monotonically, more than tripling over their lifetime (+226%) at +4.7 net instructions per commit. Deletion hazard decays geometrically with instruction age, consistent with imperfect recall and with no other rival we test. Then, we show that prompt comments can halt the growth: in verifiable worlds built by inverting IFEval, comments encoding latent reasoning remove 99.3% of excess size (+211.3% to +1.4%). Finally, we show comments yield smaller real-world and coding-convention prompts than existing context maintainers, grow more effective with model capability and, at small scale, improve instruction-following in real repositories by 17.7%. If English is the new code, why don't we have comments yet?",
+  "arxiv_id": "2608.11095v2",
+  "authors": [
+    "Kushal Chakrabarti"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2608.11095v2",
+  "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.SE"
+  ],
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2608.11095v2",
+  "latest_seen_version": 2,
+  "paper_id": "2608.11095",
+  "paper_version_id": "2608.11095v2",
+  "published": "2026-08-11T16:00:55+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-20T08:02:09+00:00",
+  "url": "https://arxiv.org/abs/2608.11095v2"
+}

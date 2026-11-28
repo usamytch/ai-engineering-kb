@@ -1,0 +1,614 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The principal novelty is methodological: a shared harness isolates context-history and skill-library policies one component at a time, then combines the strongest average choices. The comparison of addressable per-attempt folding with rolling compaction is especially informative.",
+    "rationale": "The controlled folding result is consistent across the reported settings and behaviorally supported; the system comparison is strong under the stated iteration budget. Adoption should await replicated runs, compute-normalized comparisons, a factorial folding-by-deletion study, and evidence beyond sequential within-task benchmarks.",
+    "recommended_action": "read",
+    "usefulness": "High for teams designing long-horizon experimentation agents. The study suggests preserving individually retrievable attempt summaries and pruning persistently unused skills, while showing risks from rolling summaries, semantic merging, and permanent rules."
+  },
+  "claims": [
+    {
+      "claim": "The study isolates five memory mechanisms in one otherwise shared agent framework, changing one component at a time relative to recency truncation.",
+      "evidence": [
+        {
+          "block_id": "b00011-bc1748cc14",
+          "quote": "Starting from a minimal recency-truncation baseline, we isolate five memory mechanisms within an otherwise identical agent by changing exactly one component at a time"
+        }
+      ]
+    },
+    {
+      "claim": "Folding preserves separately addressable summaries and can restore selected full records, whereas compaction loses individual addressability.",
+      "evidence": [
+        {
+          "block_id": "b00042-78334ea06d",
+          "quote": "Folding represents every previous attempt using a compact diagnostic digest while allowing selected attempts to be unfolded in full."
+        },
+        {
+          "block_id": "b00048-6d53eab6a8",
+          "quote": "Unlike folding, compaction does not preserve individual attempts that can later be selected and expanded."
+        }
+      ]
+    },
+    {
+      "claim": "Deletion uses persistent non-selection as a relevance signal, while merging and promotion can respectively erase applicability details or preserve rules beyond their validity.",
+      "evidence": [
+        {
+          "block_id": "b00054-49c214647f",
+          "quote": "A skill is therefore removed after five consecutive iterations without selection."
+        },
+        {
+          "block_id": "b00099-5c781fd2d9",
+          "quote": "Merging consolidates semantically similar skills, but can weaken specific applicability conditions or implementation details."
+        },
+        {
+          "block_id": "b00099-5c781fd2d9",
+          "quote": "Promotion keeps lessons from earlier attempts as standing rules, even when the solution evolves and their original conditions no longer apply."
+        }
+      ]
+    },
+    {
+      "claim": "Backbone behavior materially moderates skill use, with large differences in how many stored skills reach each prompt.",
+      "evidence": [
+        {
+          "block_id": "b00101-0dd99188f1",
+          "quote": "gpt-oss-120b retrieves 6.4–7.1 skills per prompt across configurations, whereas gpt-6-luna retrieves 1.2–1.9 and gpt-6-sol retrieves 0.5–0.6."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00011-bc1748cc14",
+            "quote": "folding condenses each attempt into an expandable digest, and compaction aggregates older history into a running summary."
+          },
+          {
+            "block_id": "b00011-bc1748cc14",
+            "quote": "deletion prunes unused lessons, merging consolidates semantic duplicates, and promotion elevates proven skills into persistent standing rules."
+          }
+        ],
+        "text": "Five one-component comparisons: folding, compaction, deletion, merging, and promotion against recency truncation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00095-9e9d6a45c2",
+            "quote": "a No-Skill ablation in which the skill writer and picker are disabled."
+          }
+        ],
+        "text": "No-Skill disables the writer and picker to isolate the skill library’s value."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00256-08c91805ea",
+            "quote": "we evaluate it with 32K- and 128K-token context windows under gpt-6-luna and 100 iterations."
+          }
+        ],
+        "text": "A context-window comparison evaluates MLEvolver under two window sizes with gpt-6-luna."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00036-20ddab0bea",
+            "quote": "The baseline uses recency truncation."
+          },
+          {
+            "block_id": "b00038-ea3625f081",
+            "quote": "A discarded attempt cannot be retrieved later."
+          }
+        ],
+        "text": "Primary controlled baseline: recency truncation, which keeps the longest fitting suffix and permanently discards older attempts."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00109-18d3a5b54e",
+            "quote": "AIDE [Jiang et al., 2025] searches a tree of candidate solutions."
+          },
+          {
+            "block_id": "b00109-18d3a5b54e",
+            "quote": "maintains a program database organized into islands."
+          }
+        ],
+        "text": "System baselines: AIDE candidate-tree search and OpenEvolve’s island-organized program database."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-8e1ca986df",
+            "quote": "10 competitions from MLE-Bench"
+          },
+          {
+            "block_id": "b00224-c0c6f431fb",
+            "quote": "six low-complexity and four medium-complexity MLE-Bench competitions spanning tabular, text, audio, and vision tasks."
+          }
+        ],
+        "text": "MLE-Bench mechanism study: ten competitions, comprising six low-complexity and four medium-complexity tasks spanning tabular, text, audio, and vision data."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00188-371ce9c726",
+            "quote": "The subset contains 20 Level-1, 20 Level-2, and 10 Level-3 tasks and covers all 28 strata."
+          }
+        ],
+        "text": "KernelBench mechanism study: a stratified subset covering all computational strata and preserving the level distribution."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00111-ae727a81db",
+            "quote": "22 competitions in MLE-Bench Lite"
+          },
+          {
+            "block_id": "b00111-ae727a81db",
+            "quote": "50 problems in KernelBench Level 3, which covers full model architectures"
+          }
+        ],
+        "text": "MLEvolver comparison: MLE-Bench Lite and KernelBench Level 3."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00238-02059d8098",
+            "quote": "a do-nothing submission scores 0 and a gold-level one 100 regardless of the metric’s direction."
+          },
+          {
+            "block_id": "b00248-00d0526492",
+            "quote": "with wi=1 for low-complexity and wi=2 for medium-complexity competitions."
+          }
+        ],
+        "text": "MLE-Bench gold-normalized score maps chance to zero and the gold threshold to one hundred; medium-complexity tasks receive twice the weight."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-743c9e2af0",
+            "quote": "We report the geometric-mean speedup over PyTorch Eager"
+          },
+          {
+            "block_id": "b00171-e4dcb445be",
+            "quote": "We therefore use the median execution time to compute speedup"
+          }
+        ],
+        "text": "KernelBench uses geometric-mean speedup over PyTorch Eager, with median execution time used for speedup."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00113-88247e267d",
+            "quote": "We also report any-medal and gold-medal rates on MLE-Bench Lite"
+          },
+          {
+            "block_id": "b00113-88247e267d",
+            "quote": "we report fast1 and fast2, the percentages of problems with a correct kernel whose speedup over PyTorch Eager exceeds 1× and 2×"
+          }
+        ],
+        "text": "System metrics include any-medal and gold-medal rates plus fast1 and fast2."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00089-3c49763dfd",
+            "quote": "the new-best rate: the share of attempts whose score beats every earlier attempt of the same run."
+          },
+          {
+            "block_id": "b00096-7a83516eef",
+            "quote": "Skills picked per prompt"
+          },
+          {
+            "block_id": "b00096-7a83516eef",
+            "quote": "Share of offensive and defensive skills among the selected skills"
+          }
+        ],
+        "text": "Behavioral metrics include new-best rate, retrieved skills per prompt, and offensive-versus-defensive orientation."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00084-b8a360c68a",
+            "quote": "it cannot produce a consistent performance gain over the baseline."
+          }
+        ],
+        "text": "Compaction remained near baseline and regressed in individual settings."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00289-b95f6a2462",
+            "quote": "The final merged skill retains the general syntax advice but omits the specific expression recorded in skill 13."
+          },
+          {
+            "block_id": "b00289-b95f6a2462",
+            "quote": "fails with the same syntax error."
+          }
+        ],
+        "text": "Merging can remove task-specific details; one case reports recurrence of the same syntax error."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00292-78e2cd922d",
+            "quote": "It remains active after a neural network becomes the best solution, even though its LightGBM-specific condition no longer holds."
+          }
+        ],
+        "text": "Promoted rules can remain active after their applicability conditions cease to hold."
+      }
+    ]
+  },
+  "executive_summary": "The paper presents a controlled study of memory-harness choices for long-horizon autoresearch agents. In a shared loop, it compares recency truncation with context folding, compaction, skill deletion, merging, and promotion across two benchmarks and three backbones. Folding leads all six model–benchmark settings and averages an 8.6% relative gain; deletion is the strongest skill policy on average. Their combination, MLEvolver, outperforms AIDE and OpenEvolve under the stated iteration budget. The evidence is useful but lacks repeated-run uncertainty, compute-normalized accounting, public implementation artifacts, and a factorial test of folding–deletion interaction.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-465b25d322",
+          "quote": "Our study isolates memory mechanisms within linear, sequential refinement loops and leaves parallel scaling unexplored."
+        }
+      ],
+      "limitation": "External validity is limited to linear, sequential refinement; parallel scaling is untested."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-465b25d322",
+          "quote": "Interactive coding agents, such as Claude Code or Codex, are not evaluated."
+        }
+      ],
+      "limitation": "Interactive coding agents are excluded, limiting generalization to open-ended tool-use workflows."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-465b25d322",
+          "quote": "each task initializes an independent skill library."
+        },
+        {
+          "block_id": "b00129-465b25d322",
+          "quote": "leaving other evolutionary effects, such as cross-domain skill transfer and multi-task skill distillation, for future work."
+        }
+      ],
+      "limitation": "Independent task-local libraries leave cross-domain transfer and multi-task distillation unresolved."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-5ed54eecb4",
+          "quote": "Avg. Δ% is the mean of the six displayed changes."
+        }
+      ],
+      "limitation": "The supplied blocks report aggregate point estimates but do not state repeated seeds, confidence intervals, variance, or significance tests."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00111-ae727a81db",
+          "quote": "a 32K-token context window, and a budget of 100 iterations per run."
+        },
+        {
+          "block_id": "b00294-a2de77b4d4",
+          "quote": "context folding, compaction, merging, and promotion introduce additional prompts."
+        }
+      ],
+      "limitation": "The system comparison equalizes iterations and window size but does not establish equal token, wall-clock, or monetary budgets; some mechanisms introduce additional prompts."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-de8721566c",
+          "quote": "We combine them in MLEvolver and compare the resulting harness with AIDE and OpenEvolve"
+        }
+      ],
+      "limitation": "The combined result does not establish additivity or interaction because the supplied system comparison lacks folding-only and deletion-only arms."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The same seed and nominal iteration budget provide sufficient comparability, although auxiliary memory-operation costs are not reported in the supplied blocks.",
+      "Best-valid-attempt performance appropriately summarizes a long-horizon run.",
+      "Gold-normalized scores are comparable across heterogeneous competitions after anchoring and weighting.",
+      "The selected KernelBench subset represents the eligible benchmark frame after stratification and exclusions.",
+      "Model-produced digests, skills, and retrieval decisions are stable enough for aggregate comparison; stochastic replication is not described."
+    ],
+    "key_components": [
+      "A fixed loop with propose-new, refine-current, and debug-current operators; a skill picker, coder, evaluator, and skill writer.",
+      "A fixed coder context budget of 32,000 tokens in the mechanism study.",
+      "Context folding with per-attempt diagnostic digests and relevance-based expansion of selected full attempts.",
+      "Context compaction with a bounded running summary and recent tail, without separately addressable older attempts.",
+      "Deletion after five consecutive iterations without selection, semantic merging at a similarity threshold of 0.8, and promotion into standing rules.",
+      "Shared weak seed solutions; 100 iterations per MLE-Bench competition and 50 refinement iterations per KernelBench problem.",
+      "MLEvolver comparison against AIDE and OpenEvolve using gpt-6-sol, a 32K-token window, and 100 iterations."
+    ],
+    "overview": "The authors hold a common autoresearch loop fixed and alter one memory component at a time against recency truncation. Each iteration selects an action, retrieves task-local skills, generates and evaluates a solution, and writes lessons. Folding retains a digest for every attempt and selectively unfolds full records; compaction maintains one rolling summary plus a recent tail. Deletion removes persistently unused skills, merging consolidates embedding-near skills, and promotion converts selected skills into standing rules. MLEvolver combines folding and deletion."
+  },
+  "open_questions": [
+    "Would folding remain best under equal total inference tokens, wall-clock time, and monetary cost?",
+    "How sensitive is deletion to its inactivity threshold, and can reversible archival outperform permanent removal?",
+    "Does per-attempt addressability help parallel tree search and population evolution?",
+    "Can skills transfer across tasks without negative transfer or catalog bloat?",
+    "Are backbone differences caused by picker prompting, calibration, capability, or preference for defensive knowledge?",
+    "How stable are results across repeated seeds, alternative subsets, and other backbones?"
+  ],
+  "problem": {
+    "importance": "Harness choices determine whether agents retain useful successes and failures or lose them through truncation, over-compression, and noisy retrieval. Isolating these effects helps separate harness quality from model quality.",
+    "scope": "The study covers within-task, linear sequential refinement on MLE-Bench and KernelBench using gpt-oss-120b, gpt-6-luna, and gpt-6-sol. It does not establish results for parallel search, interactive coding agents, cross-task transfer, or multi-task skill distillation.",
+    "statement": "Long-horizon autoresearch agents accumulate an attempt history that can exceed the context window and a skill library that can become redundant and noisy. Existing systems bundle memory with search, prompting, and tools, obscuring each mechanism’s contribution."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Recency truncation and rolling compaction in the same loop, with identical tasks, seeds, backbone, and total token budget.",
+      "hypothesis": "Folding retains an advantage over recency truncation and compaction when all methods receive equal total inference tokens, including summarization and retrieval calls.",
+      "primary_metric": "Paired task-level difference in final gold-normalized score and geometric-mean speedup, with total inference tokens and confidence intervals across repeated seeds.",
+      "stop_condition": "Support the hypothesis only if folding’s confidence interval excludes zero on both benchmark families without exceeding the shared token budget; otherwise treat the advantage as compute-confounded."
+    },
+    {
+      "baseline": "The fixed deletion policy and unmanaged skill library, using the same writer, picker, and tasks.",
+      "hypothesis": "Reversible skill archival with relevance-based restoration outperforms permanent deletion when lessons recur after long inactive periods.",
+      "primary_metric": "Final benchmark performance plus the rate at which archived skills are restored and subsequently participate in a new-best attempt.",
+      "stop_condition": "Stop if archival fails to improve mean performance after the preregistered task and seed count, or if its retrieval overhead exceeds the unmanaged library without measurable benefit."
+    },
+    {
+      "baseline": "A full factorial design with neither mechanism, folding only, deletion only, and both under identical inference and iteration budgets.",
+      "hypothesis": "Folding and deletion provide complementary rather than redundant gains.",
+      "primary_metric": "The folding-by-deletion interaction effect on paired final task performance, with context tokens, live library size, and new-best rate as secondary metrics.",
+      "stop_condition": "Claim complementarity only if the combined arm exceeds the stronger single-mechanism arm with a confidence interval excluding zero and no increase in the fixed total inference budget."
+    }
+  ],
+  "provenance": {
+    "block_count": 303,
+    "document_sha256": "7993141a3913912588baa70e160fb58fab4010f00bff7cebc73b56827dbf7d19",
+    "generated_at": "2026-11-28T17:42:42.862872+00:00",
+    "metadata_sha256": "da8e404947fcabed4ad97606584f6dd8477819bfdc2580d105bc180040de3b0f",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 1,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Detailed loop and memory-mechanism definitions, including deletion and merging thresholds.",
+      "Prompt-template figures for action selection, retrieval, implementation, distillation, folding, compaction, merging, and promotion.",
+      "Named benchmark subsets and competition composition.",
+      "KernelBench hardware and software environment.",
+      "KernelBench correctness, latency, sampling, exclusion, and anti-reward-hacking procedures.",
+      "MLE-Bench normalization, weighting, invalid-submission handling, and execution protocol."
+    ],
+    "assessment": "The benchmark construction and evaluation protocols are detailed, especially KernelBench sampling and reward-hacking defenses. End-to-end reproduction remains partial because implementation artifacts, full prompt text, stochastic settings, trajectories, and uncertainty estimates are absent.",
+    "missing": [
+      "No code repository, runnable package, model snapshots, or generated trajectories are identified.",
+      "No API parameters, decoding settings, agent-generation seeds, or repeated-run protocol are stated.",
+      "No confidence intervals, variance estimates, hypothesis tests, or task-level replicate counts are reported.",
+      "No complete inference-token, auxiliary-call, wall-clock, energy, or monetary cost accounting is supplied.",
+      "The exact prompt-template contents are not present as text in the supplied blocks.",
+      "Access conditions and reproduction paths for gpt-6-luna and gpt-6-sol are unspecified."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the strongest controlled comparison because the mechanisms use the shared loop and baseline. The supplied results do not report repeated-run dispersion or statistical uncertainty.",
+      "evidence": [
+        {
+          "block_id": "b00080-88bb18b8be",
+          "quote": "Folding achieves the highest performance among all evaluated mechanisms in all six settings, with an average relative improvement of 8.6% over the baseline."
+        },
+        {
+          "block_id": "b00080-88bb18b8be",
+          "quote": "Its gains range from 1.6% to 7.9% on MLE-Bench and 8.3% to 19.2% on KernelBench."
+        }
+      ],
+      "result": "Folding ranked first in all six model–benchmark settings and averaged an 8.6% relative improvement over recency truncation. Its gains ranged from 1.6% to 7.9% on MLE-Bench and from 8.3% to 19.2% on KernelBench."
+    },
+    {
+      "context": "These behavioral measurements support, but do not prove, the proposed mechanism: separately accessible compressed records correlate with broader history access, lower prompt occupancy, and more later-stage improvements.",
+      "evidence": [
+        {
+          "block_id": "b00092-0aaf5871d7",
+          "quote": "The baseline retains an average of 6.2 recent attempts in full and discards earlier history."
+        },
+        {
+          "block_id": "b00092-0aaf5871d7",
+          "quote": "retaining records of 42.0 past attempts on average while allowing the agent to recover full records when needed."
+        },
+        {
+          "block_id": "b00092-0aaf5871d7",
+          "quote": "approximately 12.1k context tokens on average, compared with 18.4k for the baseline."
+        },
+        {
+          "block_id": "b00091-6159d3ab7c",
+          "quote": "After the first 10% of iterations, when more past attempts have accumulated"
+        },
+        {
+          "block_id": "b00091-6159d3ab7c",
+          "quote": "folding achieves the highest average new-best rate at 12.0%, compared with 10.2% for the baseline and 9.7% for compaction."
+        }
+      ],
+      "result": "Folding retained 42.0 past attempts on average with approximately 12.1k context tokens, versus 6.2 full recent attempts and 18.4k tokens for the baseline. After the first 10% of iterations, its new-best rate was 12.0%, compared with 10.2% for baseline and 9.7% for compaction."
+    },
+    {
+      "context": "This ablation separates the benefit of recording and retrieving lessons from active curation. Deletion’s advantage is an average and should not be read as universal without per-task uncertainty.",
+      "evidence": [
+        {
+          "block_id": "b00097-4bbfc47ba6",
+          "quote": "Introducing an unmanaged skill library improves average performance by 2.1% over No-Skill"
+        },
+        {
+          "block_id": "b00097-4bbfc47ba6",
+          "quote": "deletion yielding the largest average improvement at 4.1%, followed by promotion at 3.0% and merging at 2.2%."
+        }
+      ],
+      "result": "An unmanaged skill library improved performance by 2.1% over No-Skill. Additional management improved over the unmanaged baseline, with deletion at 4.1%, promotion at 3.0%, and merging at 2.2%."
+    },
+    {
+      "context": "All harnesses used gpt-6-sol, a 32K-token window, and 100 iterations. This supports practical superiority under that budget, but the comparison lacks folding-only and deletion-only combined-protocol arms.",
+      "evidence": [
+        {
+          "block_id": "b00116-86934b99de",
+          "quote": "MLEvolver earns medals in 16 of 22 MLE-Bench Lite competitions (72.7%)"
+        },
+        {
+          "block_id": "b00116-86934b99de",
+          "quote": "On KernelBench Level 3, MLEvolver reaches 94% on fast1"
+        },
+        {
+          "block_id": "b00116-86934b99de",
+          "quote": "on 31 of 50 problems (62%), more than twice as many as AIDE and more than four times as many as OpenEvolve."
+        },
+        {
+          "block_id": "b00111-ae727a81db",
+          "quote": "All three harnesses use gpt-6-sol, a 32K-token context window, and a budget of 100 iterations per run."
+        }
+      ],
+      "result": "MLEvolver earned medals in 16 of 22 MLE-Bench Lite competitions, a 72.7% rate, and reached 94% fast1 on KernelBench Level 3. At fast2 it succeeded on 31 of 50 problems, or 62%."
+    },
+    {
+      "context": "Compaction used approximately the same average context as folding but had a lower later-stage new-best rate, suggesting that compression volume alone does not explain folding’s advantage.",
+      "evidence": [
+        {
+          "block_id": "b00084-b8a360c68a",
+          "quote": "Compaction yields little improvement in final task performance on average, with a mean relative gain of 0.3%."
+        },
+        {
+          "block_id": "b00084-b8a360c68a",
+          "quote": "lowers it from 93.2 to 91.6 for gpt-6-sol."
+        },
+        {
+          "block_id": "b00084-b8a360c68a",
+          "quote": "decreases it from 1.17× to 1.16× for gpt-oss-120b."
+        },
+        {
+          "block_id": "b00093-46aeaa5dee",
+          "quote": "Compaction also uses approximately 12.1k tokens on average, but it achieves a lower later-stage new-best rate."
+        }
+      ],
+      "result": "Compaction was a consequential negative result: its mean relative gain was only 0.3%, and it regressed in some settings, including MLE-Bench with gpt-6-sol and KernelBench with gpt-oss-120b."
+    }
+  ],
+  "title": "Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00294-a2de77b4d4",
+          "quote": "context folding, compaction, merging, and promotion introduce additional prompts."
+        }
+      ],
+      "uncertainty": "How much of folding’s advantage comes from representation quality versus extra model calls, retrieval policy, or effective inference compute?",
+      "why_it_matters": "If auxiliary inference drives the gain, a cheaper baseline might close the gap under equal token or cost budgets."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-5ed54eecb4",
+          "quote": "Avg. Δ% is the mean of the six displayed changes."
+        },
+        {
+          "block_id": "b00224-c0c6f431fb",
+          "quote": "Selection was based on data diversity and did not use configuration rankings."
+        }
+      ],
+      "uncertainty": "Are aggregate gains robust to stochastic variation and task selection?",
+      "why_it_matters": "The supplied blocks do not expose repeated-run dispersion, so smaller skill-management gains may be unstable."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00052-61dfd0e12d",
+          "quote": "Deletion removes skills that remain unused for a sustained period."
+        },
+        {
+          "block_id": "b00054-49c214647f",
+          "quote": "A skill is therefore removed after five consecutive iterations without selection."
+        }
+      ],
+      "uncertainty": "Does deletion remove lessons that become useful again after a long period of non-selection?",
+      "why_it_matters": "A fixed inactivity threshold may improve average catalog quality while harming nonstationary searches with recurring strategies."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-de8721566c",
+          "quote": "Context folding and skill deletion deliver the largest average gains"
+        },
+        {
+          "block_id": "b00105-de8721566c",
+          "quote": "We combine them in MLEvolver"
+        }
+      ],
+      "uncertainty": "Do folding and deletion contribute independently, synergistically, or redundantly in MLEvolver?",
+      "why_it_matters": "Without a factorial comparison, the combined result cannot be attributed cleanly."
+    }
+  ]
+}

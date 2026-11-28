@@ -1,0 +1,632 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High conceptual novelty. The paper names a specific maintenance failure mode, derives a survival-theoretic signature, connects it to instruction-level repository histories, and introduces a maintainer-only structured comment channel with controlled ablations.",
+    "rationale": "The controlled inverse-IFEval result is large and well targeted, and the observational analysis is unusually extensive. Yet the strongest external-validity claims rest on narrow model/task settings, LLM judging, retrospective comment reconstruction, single-step pruning, and one-seed experiments. A monitored prospective trial is justified; broad adoption or unattended deletion is not.",
+    "recommended_action": "watch",
+    "usefulness": "High practical relevance for teams maintaining persistent agent instructions. The comment schema is actionable and the evidence supports recording hypotheses, triggering failures, refutation conditions, and subsequent outcomes. Automated pruning should remain experimental and human-reviewed."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s theory predicts linear, unbounded prompt growth when latent-reasoning recoverability decays geometrically, because a persistent fraction of additions is never deleted.",
+      "evidence": [
+        {
+          "block_id": "b00047-4320c7156c",
+          "quote": "Under geometric decay the sum converges, whatever the excess process"
+        },
+        {
+          "block_id": "b00049-bef7e24d26",
+          "quote": "a fraction S∞ of every instruction ever written is never deleted"
+        }
+      ]
+    },
+    {
+      "claim": "The observational signature favors imperfect recall over the tested staleness, relevance-drift, content-fragility, and effort-dilution explanations, but does not itself establish causality.",
+      "evidence": [
+        {
+          "block_id": "b00062-a280bc8b67",
+          "quote": "consistent with imperfect recall and with no other rival we test."
+        },
+        {
+          "block_id": "b00066-f4e05a1d0a",
+          "quote": "Although indicative, this evidence is correlational"
+        }
+      ]
+    },
+    {
+      "claim": "Structured comments work by preserving instruction-specific hypotheses and observed outcomes for later maintainers, while remaining invisible to the executor.",
+      "evidence": [
+        {
+          "block_id": "b00224-5dd81bc0a5",
+          "quote": "An addition’s comment records its round, one checkable hypothesis about the hidden requirement with its evidence"
+        },
+        {
+          "block_id": "b00225-3707407fd3",
+          "quote": "The harness strips every comment before the executor reads the prompt"
+        }
+      ]
+    },
+    {
+      "claim": "The controlled evidence attributes the benefit to comments that are both written and read and that contain relevant, structured latent reasoning rather than merely comment-shaped text.",
+      "evidence": [
+        {
+          "block_id": "b00089-2d0acff339",
+          "quote": "Controls and ablations trace the gain to agentic maintainers writing and reading back its latent reasoning."
+        },
+        {
+          "block_id": "b00116-3c28860a56",
+          "quote": "low-information, poorly structured or misleading latent reasoning forfeits the gain"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00089-2d0acff339",
+            "quote": "write comments but never read them forfeit 53.6% of that gain"
+          }
+        ],
+        "text": "Writing comments without reading them removes much of the gain, testing whether persistence alone is sufficient."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00089-2d0acff339",
+            "quote": "read unrelated comments shrink just as far (−0.2%) but lose 5.1pp of constraint satisfaction"
+          }
+        ],
+        "text": "Unrelated comments can reduce size while harming satisfaction, testing relevance of recorded reasoning."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00246-d66302a421",
+            "quote": "a free-form narrative in its place (Freeform) gives back 99.4% of it"
+          },
+          {
+            "block_id": "b00246-d66302a421",
+            "quote": "removing a single field raises excess"
+          }
+        ],
+        "text": "Free-form comments and field-removal ablations test the structured schema and specific historical information."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00244-f35763ecfd",
+            "quote": "Showing them to the executor as well costs size and buys no constraint satisfaction"
+          }
+        ],
+        "text": "Inline exposure tests whether comments should also reach the executor."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00231-d658ac8ec4",
+            "quote": "With each add or delete, supply ‘cause‘"
+          }
+        ],
+        "text": "No-comment maintainer, where operations identify their target but preserve no latent-reasoning comment."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-81204b3073",
+            "quote": "comments are absent (None), written but never read (WriteOnly), another task’s (ShuffledNoise) or their own (PromptComments)"
+          },
+          {
+            "block_id": "b00241-255cd16fe3",
+            "quote": "FixedNoise reads generic comments drawn from a fixed pool."
+          }
+        ],
+        "text": "WriteOnly, ShuffledNoise, and FixedNoise controls distinguish writing, reading, relevance, and generic comment-shaped context."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00081-02c00de36b",
+            "quote": "A leave-one-out evaluation further identifies the minimum verified cover DV"
+          }
+        ],
+        "text": "IFEval reference instructions and a leave-one-out verified minimum cover provide executor and size reference points."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00098-39a4279893",
+            "quote": "We further add two context management baselines: ACE (Zhang et al., 2025) adds items"
+          },
+          {
+            "block_id": "b00098-39a4279893",
+            "quote": "Dynamic Cheatsheet (Suzgun et al., 2025) curates the whole list each round"
+          }
+        ],
+        "text": "ACE-style and Dynamic Cheatsheet context maintainers are adapted to binding directives."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00101-8fd353aab8",
+            "quote": "Dpre repository maintainers (pre-rewrite)"
+          },
+          {
+            "block_id": "b00101-8fd353aab8",
+            "quote": "Dpost repository maintainers (post-rewrite)"
+          }
+        ],
+        "text": "Actual pre-rewrite and post-rewrite repository prompts benchmark agentic pruning against human or existing repository maintenance."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00142-c30a421629",
+            "quote": "The corpus is 1,867 repositories, 1,801 multi-version files, 299,440 tracked transitions and 247,694 spells"
+          }
+        ],
+        "text": "Public GitHub agentic-prompt corpus containing repository histories, multi-version files, tracked transitions, and instruction spells."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00073-e8b06b5a70",
+            "quote": "Inverting IFEval (Zhou et al., 2023) makes it observable."
+          },
+          {
+            "block_id": "b00076-f3dc759f6f",
+            "quote": "Its verifiers become the world’s hidden constraint set"
+          }
+        ],
+        "text": "Inverse-IFEval worlds built by hiding the original instructions, retaining their verifiers as hidden constraints, and supplying a lossy task objective."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00095-f4f0a0cd0a",
+            "quote": "We invert WildIFEval (Lior et al., 2026) and CodeIF (Yan et al., 2025) the same way"
+          }
+        ],
+        "text": "Inverted WildIFEval for real user-request constraints and inverted CodeIF for coding conventions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00261-331042f727",
+            "quote": "We score 680 task–instruction pairs from 37 tasks on 11 real agentic prompts."
+          }
+        ],
+        "text": "A selected live-repository set comprising tasks and agentic prompts around wholesale rewrites."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-d14d5802a8",
+            "quote": "constraint satisfaction, the expected E⁡[qc]"
+          }
+        ],
+        "text": "Constraint satisfaction: expected or observed share of hidden constraints met."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-d14d5802a8",
+            "quote": "excess size, |Dt||D⋆|−1"
+          }
+        ],
+        "text": "Excess size relative to the minimum or reference cover; lower is better."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00057-4138f42163",
+            "quote": "leaving 40,355 tracked deletions"
+          },
+          {
+            "block_id": "b00063-e6560a7331",
+            "quote": "The hazard decays geometrically."
+          }
+        ],
+        "text": "Instruction count, growth per commit, rewrite frequency, and deletion hazard over instruction age."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00096-a1d015b827",
+            "quote": "maintainer tokens per round."
+          }
+        ],
+        "text": "Maintainer tokens per round for context-management efficiency comparisons."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00090-d7a92010e8",
+            "quote": "No arm approaches the 85.6% satisfied by D⋆"
+          }
+        ],
+        "text": "No maintenance arm approaches the reference cover’s satisfaction, indicating that comments improve maintenance but do not solve learning from censored feedback."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00242-753b0550af",
+            "quote": "FixedNoise 5.3 +147.9±79.9 42.6±4.9"
+          },
+          {
+            "block_id": "b00089-2d0acff339",
+            "quote": "lose 5.1pp of constraint satisfaction"
+          }
+        ],
+        "text": "Generic or unrelated comment content does not reproduce the full size-and-satisfaction benefit."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00244-f35763ecfd",
+            "quote": "prompts end at +28.5% excess against −0.1% with comments stripped"
+          },
+          {
+            "block_id": "b00244-f35763ecfd",
+            "quote": "at a constraint-satisfaction difference of −1.7±3.4pp."
+          }
+        ],
+        "text": "Exposing comments to the executor increases excess size without a satisfaction gain."
+      }
+    ]
+  },
+  "executive_summary": "The paper proposes “catastrophic remembering”: prompt instructions persist because the reasoning needed to delete them safely becomes unrecoverable. Repository histories show strong growth and an age-declining deletion hazard, but this evidence is observational. Controlled inverse-IFEval experiments provide the strongest support: maintainer-only structured comments nearly eliminate excess size at matched satisfaction. Smaller tests on real prompts, code conventions, and repositories are encouraging but rely heavily on one seed, LLM judges, reconstructed comments, and narrow task/model settings. The mechanism is novel and operationally useful, but evidence supports a monitored trial rather than broad automated deletion.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00179-21ca59950c",
+          "quote": "Section 3 is observational"
+        },
+        {
+          "block_id": "b00066-f4e05a1d0a",
+          "quote": "this evidence is correlational"
+        }
+      ],
+      "limitation": "The repository-history mechanism evidence is observational; rejecting tested rivals does not rule out unmeasured confounding or establish that imperfect recall caused each deletion pattern."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00180-718a7d0413",
+          "quote": "small, stationary worlds: covers of two or three instructions, 51 rounds, one model family and dense, verifiable feedback."
+        },
+        {
+          "block_id": "b00180-718a7d0413",
+          "quote": "Task drift, rarely triggered instructions and executor upgrades lie outside them"
+        }
+      ],
+      "limitation": "The controlled mechanism test uses small stationary worlds, tiny covers, one model family, and dense verifiable feedback, excluding task drift, rare instructions, and executor upgrades."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00182-7c3d63909b",
+          "quote": "the 51-round headline, capacity tiers, comment ablations, coding-convention suites and live-repository prune run one."
+        }
+      ],
+      "limitation": "Several headline and transfer experiments use only one seed, limiting confidence in stability across stochastic runs."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00182-7c3d63909b",
+          "quote": "a single maintenance step, with comments reconstructed from history rather than written at addition per protocol"
+        }
+      ],
+      "limitation": "The real-repository study is a single maintenance step with retrospectively reconstructed comments, not a prospective test of comments written when instructions are added."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00182-7c3d63909b",
+          "quote": "LLM judges, not code verifiers, score WildIFEval, CodeIF and the live tasks."
+        },
+        {
+          "block_id": "b00271-219aa7a342",
+          "quote": "Those disagreements turn mostly on whether an instruction applies"
+        }
+      ],
+      "limitation": "WildIFEval, CodeIF, and live-repository outcomes depend on LLM judges rather than mechanical verifiers; applicability disagreements remain a source of measurement uncertainty."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00183-6e929c4243",
+          "quote": "no result speaks to non-English instructions, system prompts or agent skill files."
+        }
+      ],
+      "limitation": "The conclusions do not cover non-English instructions, system prompts, or agent skill files."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00135-b658b45cb9",
+          "quote": "automated deletion from latent reasoning will remove instructions whose latent reasoning was real."
+        },
+        {
+          "block_id": "b00135-b658b45cb9",
+          "quote": "Deployments should keep a person in the deletion path and exclude safety-relevant instructions."
+        }
+      ],
+      "limitation": "Automated deletion is safety-sensitive because reconstructed reasoning can be wrong; human review and exclusion of safety-relevant instructions are required deployment safeguards."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Deleting an instruction safely generally requires recovering its latent reason and establishing that it is excess.",
+      "Latent-reasoning recoverability declines geometrically with instruction age, while the excess process is otherwise left free.",
+      "Instruction matching, rewrite censoring, and clause-level segmentation are adequate proxies for instruction birth and death.",
+      "Inverse benchmark worlds approximate prompt maintenance despite stationary tasks, small covers, and relatively dense feedback.",
+      "LLM judges can provide sufficiently arm-blind constraint scoring where mechanical verification is unavailable.",
+      "Structured comments preserve useful causal history without influencing execution because they are stripped before the executor sees the prompt."
+    ],
+    "key_components": [
+      "Formalizes prompt maintenance as learning a minimum instruction cover under censored, stochastic feedback and measures both constraint satisfaction and excess size.",
+      "Segments repository prompts into individual instructions, matches them across versions, censors mass rewrites and migrations as competing risks, and estimates age-dependent deletion hazards.",
+      "Constructs inverse-IFEval worlds by hiding reference instructions, retaining hidden verifiers, and replacing the original request with a lossy task objective.",
+      "Separates comments from executable instructions: maintainers read structured hypotheses and outcomes, while the executor receives only the comment-stripped prompt.",
+      "Compares PromptComments with no comments, write-only comments, unrelated or generic comment noise, ACE-style maintenance, Dynamic Cheatsheet, actual repository rewrites, and verified reference covers.",
+      "Extends evaluation to WildIFEval and CodeIF using arm-blind LLM judging, then reconstructs comments from pre-rewrite histories for a one-step real-repository pruning study."
+    ],
+    "overview": "The work combines a formal survival model, longitudinal repository mining, and controlled assignment of a maintainer-only comment channel. It models each instruction as having latent reasoning whose recoverability decays with age, derives unbounded expected growth under geometric decay, tracks clause-level imperatives through commit histories, and compares observed deletion hazards with rival mechanisms. For causal testing, it hides benchmark instructions while retaining their verifiers, lets fresh maintainers reconstruct prompts from censored feedback, and varies whether structured reasoning comments are written and later read. It then transfers the comparison to real-request, coding-convention, and repository-pruning settings."
+  },
+  "open_questions": [
+    "Do prospectively written comments retain their benefit over months of task drift, executor upgrades, and changes in repository ownership?",
+    "How should comments be validated or expired when their recorded hypothesis diverges from current code and requirements?",
+    "Can non-LLM or hybrid verification replace LLM judges for coding conventions and live repository tasks?",
+    "Which schema fields are indispensable under adequately powered, multi-seed ablations?",
+    "Can rehearsal, regularization, retrieval, or explicit decision records outperform structured comments at equal maintenance cost?",
+    "What deletion policy safely separates ordinary conventions from security, compliance, and other safety-critical instructions?"
+  ],
+  "problem": {
+    "importance": "Accumulation is consequential because excess binding instructions consume context and may reduce instruction-following, whereas wholesale rewrites can remove still-needed constraints. A maintenance method must therefore reduce size without degrading constraint satisfaction.",
+    "scope": "The empirical scope is public GitHub CLAUDE.md, AGENTS.md, and copilot-instructions.md histories, controlled inverse-IFEval worlds, WildIFEval and CodeIF adaptations, and a small real-repository pruning study. The paper explicitly excludes conclusions about non-English instructions, system prompts, and agent skill files.",
+    "statement": "Agentic context files accumulate binding instructions because adding a rule is cheap, while safely removing one requires knowing why it was introduced and whether its covered requirement still matters."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Randomize comparable repositories or project modules to structured PromptComments versus ordinary uncommented maintenance, with the same maintainer and executor versions and human approval for deletions.",
+      "hypothesis": "Prospectively writing structured latent-reasoning comments reduces long-run prompt growth without reducing repository-task instruction satisfaction under realistic task drift.",
+      "primary_metric": "Difference between arms in instruction-count growth per maintenance event, jointly tested with a non-inferiority margin for mechanically verified or blinded-human constraint satisfaction.",
+      "stop_condition": "Stop for harm if the comment arm crosses the prespecified satisfaction non-inferiority margin or causes any confirmed deletion of a safety-critical instruction; otherwise conclude after the preregistered horizon and sample size."
+    },
+    {
+      "baseline": "Multi-seed factorial ablation comparing the full schema with free-form notes and variants removing subsequent performance, refutation conditions, or ruled-out hypotheses.",
+      "hypothesis": "The structured schema outperforms free-form notes because outcome history and ruled-out hypotheses prevent successors from extending failed explanations.",
+      "primary_metric": "Excess size at matched constraint satisfaction, with family-wise corrected paired confidence intervals across worlds and seeds.",
+      "stop_condition": "Stop when confidence intervals are narrow enough to distinguish the minimum practically important excess-size difference, or when no schema field shows benefit over free-form notes at the preregistered power target."
+    },
+    {
+      "baseline": "For each selected repository, compare the pre-rewrite file, actual post-rewrite file, uncommented pruning, automatically reconstructed comments, and human-corrected reconstructed comments.",
+      "hypothesis": "Human-validated comment reconstruction can support safe pruning of large real prompts better than both actual rewrites and uncommented agentic pruning.",
+      "primary_metric": "Prospective task-level constraint satisfaction over subsequent commits, with secondary measures of instructions removed, regressions, and human review time.",
+      "stop_condition": "Stop immediately on a safety-relevant regression; otherwise stop after the preregistered repository count and follow-up window, rejecting the hypothesis if the corrected-comment arm does not beat uncommented pruning while remaining non-inferior to the pre-rewrite file."
+    }
+  ],
+  "provenance": {
+    "block_count": 271,
+    "document_sha256": "2786561aa18cab793aacebc23e7244fe8ccd0b2232abbddd8e274d529cdfabcf",
+    "generated_at": "2026-11-28T17:42:40.313363+00:00",
+    "metadata_sha256": "6065aa5cf0e448fbe5397c5cfcdaa6e31d8e997583a09c82150c9dd9f304c68f",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The paper states that code and derived per-instruction tables are released.",
+      "Package versions are frozen in a canonical env.lock, and model routes or snapshots are listed.",
+      "The corpus pipeline’s compute configuration and controlled experiment’s call, token, and model-hour costs are reported.",
+      "Prompts, comment schema, verifier families, sampling details, estimator families, seed counts, and bootstrap procedures are described in the supplied blocks.",
+      "A generator script reportedly emits tables, figures, and reported numbers from canonical experimental artifacts."
+    ],
+    "assessment": "Reproducibility is unusually well documented at the methodological level: versions, model routes, compute, prompts, estimators, seeds, and data-release boundaries are stated. However, the supplied material does not identify the actual artifact location or immutable revision, and live proprietary model APIs plus one-seed experiments constrain exact replication. The appropriate status is partial rather than strong.",
+    "missing": [
+      "No repository URL, artifact URL, commit identifier, or archival identifier for the released code and derived tables appears in the supplied blocks.",
+      "API default decoding parameters are not enumerated, so future provider defaults may not reproduce canonical behavior.",
+      "Several central experiments have only one seed, leaving run-to-run robustness under-characterized.",
+      "Public repository contents are not redistributed, so reconstruction depends on external histories remaining available.",
+      "The supplied blocks do not provide executable verification logs or independent reproduction results."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is broad longitudinal evidence that growth is common, but it is descriptive rather than a causal test of imperfect recall.",
+      "evidence": [
+        {
+          "block_id": "b00052-1dc9e68124",
+          "quote": "Our corpus spans 1,867 GitHub repositories and 247,694 instruction lifetimes"
+        },
+        {
+          "block_id": "b00054-81a4adde86",
+          "quote": "more than triples (+226%, Figure 1(b)), a net +4.7 instructions per commit outside mass rewrites."
+        }
+      ],
+      "result": "Across 1,867 repositories and 247,694 instruction lifetimes, prompt instruction counts more than tripled over file lifetimes, increasing by +226% and a net +4.7 instructions per commit outside mass rewrites."
+    },
+    {
+      "context": "This is the principal mechanistic field signature. File-size controls and alternative hazard families strengthen it, but the paper correctly treats the repository analysis as correlational.",
+      "evidence": [
+        {
+          "block_id": "b00063-e6560a7331",
+          "quote": "b=0.222±0.024, a latent-reasoning half-life of 3.1 commits and, by Equation 5, 74.5% of instructions never deleted."
+        },
+        {
+          "block_id": "b00063-e6560a7331",
+          "quote": "The geometric form fits at Rw2=0.815, the best of the five hazard shapes we fit"
+        }
+      ],
+      "result": "The deletion hazard fell geometrically with age: the fitted decay was b=0.222±0.024, corresponding to a 3.1-commit latent-reasoning half-life; the geometric fit reached Rw2=0.815 and implied that 74.5% of instructions are never deleted."
+    },
+    {
+      "context": "This is the strongest controlled comparison because it holds satisfaction equal while sharply reducing prompt size. It covered 51 rounds and 184 worlds but used one seed.",
+      "evidence": [
+        {
+          "block_id": "b00241-255cd16fe3",
+          "quote": "51 rounds, 184 worlds, one seed"
+        },
+        {
+          "block_id": "b00242-753b0550af",
+          "quote": "None 6.6 +211.3±105.3 44.0±4.9"
+        },
+        {
+          "block_id": "b00242-753b0550af",
+          "quote": "PromptComments 2.2 +1.4±22.1 44.0±4.7"
+        }
+      ],
+      "result": "In the long-horizon controlled experiment, PromptComments ended at +1.4±22.1% excess size versus +211.3±105.3% without comments, while both arms achieved 44.0% final constraint satisfaction."
+    },
+    {
+      "context": "This is the most deployment-relevant result, but also the most preliminary: comments were reconstructed retrospectively, pruning occurred in a single maintenance step, and two LLM judges supplied the scores.",
+      "evidence": [
+        {
+          "block_id": "b00100-0f401c6369",
+          "quote": "680 task–instruction pairs over 11 worlds, scored on every arm by two reasoning judges; one seed."
+        },
+        {
+          "block_id": "b00101-8fd353aab8",
+          "quote": "None agentic maintainer (no comments) 104.7 37.6"
+        },
+        {
+          "block_id": "b00101-8fd353aab8",
+          "quote": "PromptComments agentic maintainer (with comments) 92.4 44.2"
+        }
+      ],
+      "result": "In the real-repository pruning study, comments reduced the mean prompt from 104.7 to 92.4 instructions and raised satisfaction from 37.6% to 44.2% versus uncommented pruning; the study covered 680 task–instruction pairs over 11 worlds and used one seed."
+    }
+  ],
+  "title": "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00066-f4e05a1d0a",
+          "quote": "this evidence is correlational"
+        },
+        {
+          "block_id": "b00179-21ca59950c",
+          "quote": "rejects the rivals we test"
+        }
+      ],
+      "uncertainty": "Whether geometric deletion-hazard decay uniquely identifies loss of latent reasoning in real repositories.",
+      "why_it_matters": "The tested rivals fit worse, but an unmodeled process correlated with instruction age could produce a similar signature, affecting the causal interpretation of the field data."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00116-3c28860a56",
+          "quote": "code comments are notoriously unfaithful"
+        },
+        {
+          "block_id": "b00116-3c28860a56",
+          "quote": "misleading latent reasoning forfeits the gain"
+        }
+      ],
+      "uncertainty": "Whether comments remain faithful and useful over long, drifting development histories.",
+      "why_it_matters": "The proposed cure can itself become stale or misleading, potentially licensing unsafe deletion rather than preventing it."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00100-0f401c6369",
+          "quote": "over 11 worlds, scored on every arm by two reasoning judges; one seed."
+        },
+        {
+          "block_id": "b00182-7c3d63909b",
+          "quote": "The live-repository prune is also a single maintenance step"
+        }
+      ],
+      "uncertainty": "Whether the real-repository satisfaction gains generalize beyond the small selected sample and current model/judge combination.",
+      "why_it_matters": "This determines whether the method improves actual coding behavior rather than only benchmark prompt size."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00090-d7a92010e8",
+          "quote": "a ceiling that we surmise is set by learning from censored feedback, not by comments."
+        }
+      ],
+      "uncertainty": "Whether the low satisfaction ceiling reflects censored feedback, maintainer capability, executor limitations, or benchmark construction.",
+      "why_it_matters": "If comments only optimize size under a low learning ceiling, additional mechanisms may be required before deployment."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "abstract": "Harness evolution offers a path to improving coding agents without updating model weights. However, existing methods can overfit their evolution benchmarks, producing gains that fail to carry over to new tasks. To address this challenge, we introduce Transferable Harness Evolution (TransHarness), which evolves harness intervention policies from same-task success-failure contrasts. These policies couple execution-context triggers with diagnostic guidance, enabling task-dependent checks and corrections beyond the source executions. Cross-task replay and independent semantic selection retain policies that intervene selectively and ground corrections in current-task evidence rather than source-specific solutions. We further curate an independent evolution set for cross-distribution transfer and conduct a cross-benchmark evaluation covering multiple strong models and a range of lightweight and mature harnesses. Experiments show that, with only 300 source trajectories from outside the test distribution, TransHarness further improves strong agents across distinct target benchmarks, demonstrating transferable harness evolution beyond benchmark overfitting. Specifically, TransHarness achieves state-of-the-art scores of 76.4% on DeepSWE v1.1 and 95.5% on Terminal-Bench 2.1, surpassing the strongest baseline model, GPT-6 Astra, by 2.4 and 5.6 percentage points, respectively.",
+  "arxiv_id": "2611.33757v1",
+  "authors": [
+    "Tianze Xia",
+    "Zimo Wang",
+    "Heng Tong",
+    "Zhaoxiang Liu",
+    "Shiguo Lian",
+    "Fan Huang",
+    "Wenyu Liu",
+    "Yunchao Wei",
+    "Xinggang Wang"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2611.33757v1",
+  "categories": [
+    "cs.AI"
+  ],
+  "comment": "22 pages, 8 figures, including references and appendices",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2611.33757v1",
+  "latest_seen_version": 1,
+  "paper_id": "2611.33757",
+  "paper_version_id": "2611.33757v1",
+  "published": "2026-11-25T04:15:25+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "TransHarness: From Benchmark Overfitting to Transferable Harness Evolution",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-25T04:15:25+00:00",
+  "url": "https://arxiv.org/abs/2611.33757v1"
+}

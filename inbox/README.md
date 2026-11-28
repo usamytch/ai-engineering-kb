@@ -2,7 +2,7 @@
 
 Inbox содержит **кандидатов на разбор**, а не проверенные рекомендации.
 
-Последняя подборка: [возвращаемся к чтению — ноябрь 2026](2026-W47/reading-guide.md).
+Последняя подборка: [20–28 ноября 2026 — выжимки и маршрут чтения](2026-W48/reading-guide.md).
 
 - `YYYY-Www/index.md` — экран ручного triage одной ISO-недели;
 - `YYYY-Www/manifest.json` — полный machine-readable discovery snapshot;

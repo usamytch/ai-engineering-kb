@@ -1,0 +1,578 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The strongest novelty is the joint framing of write-time and serve-time memory decisions around future response utility, combined with retained-source indexing, request-independent replay, and feedback-updated serving priority. The paper itself distinguishes this from prior work by claiming that earlier systems do not maintain an updatable utility estimate on each memory.",
+    "rationale": "The paper presents a coherent design and broad comparative evidence, including useful-versus-harmful paired analysis and meaningful negative results. It is not yet an adopt recommendation because reproduction details are weak, no ablation establishes which mechanism drives the gains, and the claimed utility loop is evaluated only as part of the full system.",
+    "recommended_action": "read",
+    "usefulness": "Potentially high for persistent assistants and multi-session task agents. The strongest practical evidence is on implicit preferences, cross-domain personalization, deep task chains, and evidence coverage under constrained context. Adoption risk remains because the gains are not decomposed by component and the feedback loop has unresolved credit assignment."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s central conceptual claim is that memory should be evaluated by the response outcome it enables, not only by fidelity to past dialogue.",
+      "evidence": [
+        {
+          "block_id": "b00008-b56c788c07",
+          "quote": "The value of memory thus lies in the response it enables, which we call its utility."
+        },
+        {
+          "block_id": "b00020-367e0f39b2",
+          "quote": "This objective captures whether the served memory improves or hurts task performance, or leaves it unchanged."
+        }
+      ]
+    },
+    {
+      "claim": "Leto addresses the memorization and serving gaps through source-backed indexing, request-independent replay, and outcome-informed selection.",
+      "evidence": [
+        {
+          "block_id": "b00009-9deefa412d",
+          "quote": "Leto preserves access to conversation details through memory indexing so that information remains available even when its utility is not apparent at write time."
+        },
+        {
+          "block_id": "b00009-9deefa412d",
+          "quote": "memory replay draws on this index ahead of the request to anticipate the context the agent needs beyond what the request states."
+        },
+        {
+          "block_id": "b00009-9deefa412d",
+          "quote": "a utility loop feeds this evidence back to refine subsequent memory selection."
+        }
+      ]
+    },
+    {
+      "claim": "Retention and serving are intentionally decoupled, so a low initial utility forecast does not permanently discard information.",
+      "evidence": [
+        {
+          "block_id": "b00039-8c995d87a8",
+          "quote": "A low forecast does not delete the memory. The fact and its source remain in the store."
+        },
+        {
+          "block_id": "b00039-8c995d87a8",
+          "quote": "Retention and serving are separate decisions, which allows serving priorities to change as feedback accumulates."
+        }
+      ]
+    },
+    {
+      "claim": "The utility index is a practical selection heuristic, not a causal or counterfactual estimate of an individual memory’s contribution.",
+      "evidence": [
+        {
+          "block_id": "b00045-60bff5111b",
+          "quote": "The utility index is a heuristic serving priority, not an estimate of Equation 1."
+        },
+        {
+          "block_id": "b00041-d85986fc31",
+          "quote": "These signals provide evidence of memory utility without directly measuring an individual memory’s contribution to the outcome."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00052-5f4994c117",
+            "quote": "We compare Leto with six memory systems: Mem0 (Chhikara et al., 2025), LangMem11 1 https://github.com/langchain-ai/langmem, Hindsight (Latimer et al., 2025), Letta (Packer et al., 2023), Zep"
+          },
+          {
+            "block_id": "b00052-5f4994c117",
+            "quote": "and Memobase22 2 https://github.com/memodb-io/memobase."
+          }
+        ],
+        "text": "Six compared memory systems: Mem0, LangMem, Hindsight, Letta, Zep, and Memobase."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00052-5f4994c117",
+            "quote": "a RAG baseline that retains the complete history and retrieves raw conversation chunks by embedding similarity to the current request"
+          }
+        ],
+        "text": "RAG retains the complete history and retrieves raw conversation chunks by embedding similarity to the request."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-b40eeeab13",
+            "quote": "No Memory supplies no memory from earlier sessions, and Standalone is the benchmark’s own agent given the complete history in its context."
+          }
+        ],
+        "text": "No Memory supplies no earlier-session memory; Standalone receives the complete history in context."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-fbdb2acb7c",
+            "quote": "PrefEval 1,000 One item Accuracy"
+          }
+        ],
+        "text": "PrefEval: personalization benchmark with 1,000 graded items and one memory store per item."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-fbdb2acb7c",
+            "quote": "PERMA C-S / C-M 423 / 157 One user MCQ Accuracy, Comp."
+          }
+        ],
+        "text": "PERMA clean single-domain and clean multi-domain conditions: personalization benchmark with 423 and 157 graded units, respectively, sharing one user store."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-fbdb2acb7c",
+            "quote": "MemoryArena 4,850a One chain PS, SR"
+          },
+          {
+            "block_id": "b00115-fbe975628b",
+            "quote": "Travel 1,869 traveler-rounds; shopping 900 purchase steps; search 1,641 questions; math 354 and physics 86 subtasks."
+          }
+        ],
+        "text": "MemoryArena: 4,850 graded units across shopping, travel, search, math, and physics, with one store per task chain."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-fbdb2acb7c",
+            "quote": "LoCoMo 1,540 One conversation Accuracy"
+          }
+        ],
+        "text": "LoCoMo: long-context benchmark with 1,540 questions and one store per conversation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-fbdb2acb7c",
+            "quote": "LongMemEvalS 500 One question Accuracy"
+          }
+        ],
+        "text": "LongMemEvalS: long-context benchmark with 500 questions and one store per question."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-b8b6297058",
+            "quote": "four error types and accuracy (Acc.). Unaware: preference-unaware violation; Halluc.: hallucination; Incons.: inconsistency; Unhelp.: unhelpful response."
+          }
+        ],
+        "text": "PrefEval reports preference-following accuracy and four error categories: preference-unaware violation, hallucination, inconsistency, and unhelpful response."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-b8b6297058",
+            "quote": "PERMA type-3 (%): C-S / C-M: clean single- / multi-domain; Comp.: completion; MS: memory score (1–4), PERMA’s fidelity measure"
+          }
+        ],
+        "text": "PERMA reports multiple-choice accuracy, task completion, and a memory fidelity score under clean single-domain and multi-domain conditions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00065-c277c981d2",
+            "quote": "MemoryArena progress score (PS) and success rate (SR) in percent"
+          },
+          {
+            "block_id": "b00065-c277c981d2",
+            "quote": "Overall columns average the five environments equally."
+          }
+        ],
+        "text": "MemoryArena reports progress score and success rate; overall values equally average the environments."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00083-d873161b73",
+            "quote": "Tokens: average tokens of retrieved memory per question"
+          },
+          {
+            "block_id": "b00083-d873161b73",
+            "quote": "Recall: evidence recall (%), measured for the memory systems. Acc.: accuracy (%)."
+          }
+        ],
+        "text": "Long-context evaluation reports answer accuracy, retrieved tokens per question, and lexical evidence recall for memory systems."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00118-886c354306",
+            "quote": "A unit that passes with memory and fails under No Memory has positive utility in Equation 1 and counts as useful; the reverse is harmful"
+          }
+        ],
+        "text": "Paired useful and harmful rates compare each system with No Memory on the same graded units."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-5cc6b2837e",
+            "quote": "This advantage does not extend to C-S completion, where RAG performs best."
+          }
+        ],
+        "text": "Leto does not lead clean single-domain PERMA completion; RAG performs best."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00081-da38bb730e",
+            "quote": "It is 2.79 percentage points lower than RAG on LoCoMo"
+          },
+          {
+            "block_id": "b00124-42463dce0b",
+            "quote": "The LoCoMo difference from RAG is concentrated in single-hop questions"
+          }
+        ],
+        "text": "Leto is below RAG on LoCoMo overall, with the gap concentrated in single-hop questions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00121-94a315d4cc",
+            "quote": "LongMemEval Accuracy 2.00 1.20 1.60 1.20 1.80 1.40 1.60 0.60 2.20"
+          },
+          {
+            "block_id": "b00122-a806c80a99",
+            "quote": "Harmful rates against No Memory"
+          }
+        ],
+        "text": "Leto has a higher harmful rate than No Memory on some units, including LongMemEval, despite positive net utility overall."
+      }
+    ]
+  },
+  "executive_summary": "The paper reframes agent memory as prediction of future response utility rather than faithful reconstruction of past dialogue. Leto retains conversations behind atomic-fact indexes, prepares standing user and task context before requests, and adjusts serving priority from outcome signals. It leads the compared memory systems across personalization, long-horizon, and long-context evaluations, with especially strong PrefEval and evidence-recall results. The evidence is broad but does not isolate the three mechanisms, and the utility feedback is only a coarse heuristic rather than causal attribution. Reproduction is limited by missing implementation, prompt, model, and hyperparameter details in the supplied text.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "Leto trades storage and write-time computation for the ability to recover what extraction did not predict would matter."
+        },
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "Extraction coverage therefore remains the bound on how far the memorization gap can be closed."
+        }
+      ],
+      "limitation": "Retaining every conversation increases storage and write-time computation, while retrieval still depends on fact-extraction coverage."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "at the cost of context that a given request may not need."
+        },
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "The profile and task state are generated summaries that can misstate what the conversations established."
+        }
+      ],
+      "limitation": "Standing context consumes tokens even when irrelevant, and generated profiles or task states may misrepresent prior conversations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "an outcome is shared by every memory served for that response."
+        },
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "an unnecessary memory can be rewarded and a correct one penalized. A memory that is never served never earns an observation."
+        }
+      ],
+      "limitation": "Feedback is assigned jointly to all memories served for a response, creating credit-assignment errors and leaving never-served memories without observations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "what Leto learns about a memory’s utility is specific to the agent and the tasks it was observed on."
+        }
+      ],
+      "limitation": "Learned utility is agent- and task-specific, so transfer to other agents or distributions is unresolved."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "the approach addresses what to memorize and what to serve but not how the agent uses what it is served"
+        }
+      ],
+      "limitation": "The system changes memory selection but cannot ensure that the downstream agent uses useful context."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Atomic-fact extraction provides sufficient links for later requests to reach relevant source spans.",
+      "Lexically detected confirmations, uses, and corrections are useful proxies for memory utility.",
+      "A shared outcome assigned to every served memory provides a useful serving signal despite lacking individual attribution.",
+      "Standing profiles and task-state summaries preserve the facts and qualifications needed by future responses.",
+      "Utility learned with the evaluated agent and task distribution remains useful for subsequent interactions in that setting."
+    ],
+    "key_components": [
+      "Memory indexing: atomic, self-contained facts point to retained source spans; revisions supersede prior facts without deleting them, preserving historical access.",
+      "Memory replay: a request-independent user profile carries standing preferences and constraints, while task rendering combines current entity state with ordered session summaries.",
+      "Utility loop: an initial forecast is updated from positive or negative interaction signals; a threshold gates retrieval and higher-index memories receive priority when context is constrained.",
+      "Paired outcome framing: system utility is defined relative to the same agent operating without memory, allowing useful, harmful, and unchanged outcomes to be separated."
+    ],
+    "overview": "Leto separates retention from serving. It retains each conversation, extracts atomic facts as searchable keys, and links each fact to its source span. Before a request, memory replay rewrites a concise user profile and renders current task state. At request time, retrieved fact sources and standing context compete within a token budget. Each memory receives an initial utility index; interaction outcomes update that index, which gates and prioritizes later serving. The paper explicitly describes this index as a heuristic rather than an estimator of the formal counterfactual utility objective."
+  },
+  "open_questions": [
+    "How much of the performance gain comes separately from retained-source indexing, profile rewrite, task rendering, and utility-based gating?",
+    "Does feedback improve future selection over a fixed initial forecast when evaluated on a chronological, held-out interaction stream?",
+    "How sensitive are accuracy, harmful rate, token use, storage, and write-time cost to the utility threshold, forecast weight, and token budget?",
+    "Can individual-memory credit assignment outperform the shared-outcome update without increasing instability?",
+    "How well do utility indices transfer across agent models, task domains, and users?",
+    "What fraction of failures arises from fact extraction, source retrieval, summary distortion, utility gating, or downstream failure to use supplied context?"
+  ],
+  "problem": {
+    "importance": "A faithful memory may still fail to improve an agent, and relevant information may even hurt when redundant, unused, or misleading. The proposed outcome-relative objective makes improvement over the same agent without memory the central criterion.",
+    "scope": "The work addresses what an LLM agent memorizes and serves across sessions. It evaluates personalization, interdependent long-horizon tasks, and question answering over long histories; it does not solve how the downstream agent attends to or uses served memory.",
+    "statement": "External-memory systems decide what to retain and serve before knowing the eventual response, while fidelity to prior conversation does not establish whether the response receives the context it needs. The paper distinguishes a memorization gap, where required information is no longer stored, from a serving gap, where stored information is omitted from the served context."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "An otherwise identical Leto variant with fixed initial utility scores and no feedback updates; also compare an ungated variant that serves retrieved memory by similarity alone.",
+      "hypothesis": "Outcome-updated utility gating improves net task utility beyond source-backed indexing and standing replay alone.",
+      "primary_metric": "Paired useful rate minus harmful rate against No Memory on a chronological held-out interaction stream, with retrieved tokens reported as a secondary cost metric.",
+      "stop_condition": "Reject the hypothesis if the feedback-updated system does not improve the paired net-utility metric over both baselines with a predeclared confidence interval excluding no improvement."
+    },
+    {
+      "baseline": "Full Leto versus leave-one-component-out variants for source spans, profile rewrite, and task rendering, with token budgets held constant.",
+      "hypothesis": "Source-backed atomic indexing, profile rewrite, and task rendering contribute to different scenarios rather than one component explaining all gains.",
+      "primary_metric": "Scenario-specific change in PrefEval accuracy, PERMA multi-domain completion, MemoryArena progress score, and long-context evidence recall.",
+      "stop_condition": "Stop after each component has a powered comparison on every relevant benchmark; treat a component as unsupported if removing it causes no reliable degradation in its predicted scenario."
+    },
+    {
+      "baseline": "The paper’s shared-outcome utility update using the same initial forecasts, retrieval candidates, agent, and context budget.",
+      "hypothesis": "Explicit credit assignment to individual memories reduces harmful serving compared with assigning one response outcome to every served memory.",
+      "primary_metric": "Harmful rate against No Memory, accompanied by net utility and task accuracy to detect over-pruning.",
+      "stop_condition": "Reject the new updater if harmful rate does not decrease or if its reduction is accompanied by a predeclared unacceptable loss in net utility or task accuracy."
+    }
+  ],
+  "provenance": {
+    "block_count": 131,
+    "document_sha256": "dd23bcea3b878bbf190d7f37b65361c799274c348098922fee15877c53b89992",
+    "generated_at": "2026-11-28T17:23:50.323091+00:00",
+    "metadata_sha256": "1361741530135cebe5b927260843b83fe708daec080d7abf6d8306978c4cfd07",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied paper names public repository links for LangMem and Memobase baselines.",
+      "Benchmark names, graded-unit counts, store scopes, principal metrics, and aggregate result tables are supplied.",
+      "The utility update, threshold gate, source-backed fact indexing, profile rewrite, and task rendering are described conceptually."
+    ],
+    "assessment": "The supplied text supports conceptual reimplementation and comparison of reported aggregate outcomes, but not faithful end-to-end reproduction. Critical serving hyperparameters, prompts, implementation artifacts, and uncertainty estimates are absent. Benchmark configurations are said to follow benchmark or system documentation, which leaves substantial behavior outside the supplied record.",
+    "missing": [
+      "No Leto code or repository is identified in the supplied metadata or document blocks.",
+      "Exact prompts, extraction and consolidation procedures, profile/task-state templates, embedding model, chunking setup, token budgets, threshold, forecast weight, and initial-forecast procedure are not fully specified.",
+      "The exact agent models are not consistently documented for every benchmark and method in the supplied blocks.",
+      "Random seeds, run counts, variance estimates, confidence intervals, significance tests, hardware, runtime, storage cost, and write-time cost are not reported.",
+      "No component ablation isolates memory indexing, profile rewrite, task rendering, or the utility loop."
+    ],
+    "status": "weak"
+  },
+  "results": [
+    {
+      "context": "This is the clearest controlled advantage over another memory system. The availability analysis supports the mechanism qualitatively but uses lexical overlap as a proxy and does not isolate which Leto component produced the gain.",
+      "evidence": [
+        {
+          "block_id": "b00058-1c0b9e4a42",
+          "quote": "Leto achieves 60.5% accuracy, exceeding the strongest compared system Hindsight by 16.3 percentage points."
+        },
+        {
+          "block_id": "b00058-1c0b9e4a42",
+          "quote": "Leto also reduces preference-unaware violations to 19.1%, compared with 33.8% under Hindsight."
+        }
+      ],
+      "result": "On PrefEval, Leto achieves 60.5% preference-following accuracy, exceeding Hindsight by 16.3 percentage points; preference-unaware violations fall to 19.1% versus 33.8% for Hindsight."
+    },
+    {
+      "context": "The result supports cross-domain profile aggregation more strongly than a universal personalization advantage. It also provides a consequential negative result that narrows the claim.",
+      "evidence": [
+        {
+          "block_id": "b00068-5cc6b2837e",
+          "quote": "Leto completes 76.5% of tasks averaged over the two conditions, 3.1 points above Memobase."
+        },
+        {
+          "block_id": "b00068-5cc6b2837e",
+          "quote": "This advantage does not extend to C-S completion, where RAG performs best."
+        }
+      ],
+      "result": "On PERMA, Leto completes 76.5% of tasks averaged across the two clean conditions, 3.1 points above Memobase, but its advantage does not hold for clean single-domain completion, where RAG is best."
+    },
+    {
+      "context": "The increasing gain with chain position is consistent with the intended task-state mechanism, but it is observational evidence because no component ablation is supplied.",
+      "evidence": [
+        {
+          "block_id": "b00074-4dedbe8bc9",
+          "quote": "Leto achieves the highest overall PS (32.01%) and SR (18.33%) among all compared methods."
+        },
+        {
+          "block_id": "b00076-72db921198",
+          "quote": "In shopping it rises from 1.3 percentage points at the first purchase to 7.3 points at the sixth."
+        },
+        {
+          "block_id": "b00076-72db921198",
+          "quote": "In search it rises from zero at the first question to approximately 14 points at the eighth"
+        }
+      ],
+      "result": "On MemoryArena, Leto records the highest overall progress score of 32.01% and success rate of 18.33%. In shopping, its gain over No Memory rises from 1.3 points at the first purchase to 7.3 at the sixth; in search it rises from zero initially to approximately 14 points at the eighth question."
+    },
+    {
+      "context": "This shows a favorable accuracy–context tradeoff rather than uniform superiority: raw-history retrieval remains stronger on LoCoMo overall.",
+      "evidence": [
+        {
+          "block_id": "b00081-da38bb730e",
+          "quote": "71.82% on LoCoMo and 73.20% on LongMemEval."
+        },
+        {
+          "block_id": "b00081-da38bb730e",
+          "quote": "It is 2.79 percentage points lower than RAG on LoCoMo and 6.80 points higher on LongMemEval."
+        },
+        {
+          "block_id": "b00081-da38bb730e",
+          "quote": "RAG retrieves about 1.7× and eight times as many tokens."
+        }
+      ],
+      "result": "For long-context understanding, Leto reaches 71.82% accuracy on LoCoMo and 73.20% on LongMemEval. It trails RAG by 2.79 points on LoCoMo but leads it by 6.80 points on LongMemEval, while RAG retrieves about 1.7× and eight times as many tokens, respectively."
+    },
+    {
+      "context": "The result both supports source-backed fact indexing and identifies extraction coverage as a concrete failure mode.",
+      "evidence": [
+        {
+          "block_id": "b00085-9b8e5da543",
+          "quote": "Leto has the highest recall on both benchmarks, 86.58% on LoCoMo and 95.38% on LongMemEval."
+        },
+        {
+          "block_id": "b00085-9b8e5da543",
+          "quote": "Approximately 40% of those answered correctly by RAG but not by Leto have an evidence message that no extracted fact points to"
+        }
+      ],
+      "result": "Leto obtains evidence recall of 86.58% on LoCoMo and 95.38% on LongMemEval, but approximately 40% of single-hop items answered by RAG and missed by Leto lack any extracted fact pointing to an evidence message."
+    }
+  ],
+  "title": "Leto: Utility-Centric Agent Memory",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00023-70e9cab776",
+          "quote": "Leto manages memory through three mechanisms, memory indexing and memory replay followed by the utility loop."
+        },
+        {
+          "block_id": "b00045-60bff5111b",
+          "quote": "The utility index is a heuristic serving priority, not an estimate of Equation 1."
+        }
+      ],
+      "uncertainty": "The causal contribution of the utility loop is unknown.",
+      "why_it_matters": "Without a no-feedback or fixed-priority ablation, the results may be driven mainly by retaining sources and always serving profiles or task state rather than by outcome-based adaptation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00041-d85986fc31",
+          "quote": "detected in the conversation by lexical rules."
+        },
+        {
+          "block_id": "b00041-d85986fc31",
+          "quote": "without directly measuring an individual memory’s contribution to the outcome."
+        }
+      ],
+      "uncertainty": "The lexical outcome signals may be noisy and cannot identify the contribution of an individual memory.",
+      "why_it_matters": "System behavior could reinforce irrelevant memories or suppress helpful ones, especially when many memories are served together."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-dc0d79d041",
+          "quote": "The same served memory can help one agent and not another"
+        }
+      ],
+      "uncertainty": "Generalization across agents is untested in the supplied evidence.",
+      "why_it_matters": "A priority learned for one model may not benefit another model that attends to or interprets memory differently."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00076-72db921198",
+          "quote": "Letta holds the larger gain in shopping"
+        },
+        {
+          "block_id": "b00065-c277c981d2",
+          "quote": "Overall columns average the five environments equally."
+        }
+      ],
+      "uncertainty": "The reported average advantages may conceal environment-specific weaknesses.",
+      "why_it_matters": "MemoryArena results show that different methods can lead individual environments, so deployment value depends on the intended task mix."
+    }
+  ]
+}

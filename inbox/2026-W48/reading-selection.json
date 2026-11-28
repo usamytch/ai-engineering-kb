@@ -1,0 +1,101 @@
+{
+  "selection_basis": "Editorial selection from current titles and abstracts, refined after complete screening and full-text review. AI drafts, not human approval.",
+  "papers": [
+    {
+      "id": "2611.33005v1",
+      "reason": "Evaluate utility-driven memory selection, raw-history baselines and the feedback loop."
+    },
+    {
+      "id": "2611.29155v1",
+      "reason": "Separate information lost at memory construction from retrieval and readout failures."
+    },
+    {
+      "id": "2611.30230v1",
+      "reason": "Test compatibility of independently distilled memory writers and retrieval policies."
+    },
+    {
+      "id": "2611.32194v1",
+      "reason": "Audit authenticated user intent across compaction and the limits of request-derived authorization."
+    },
+    {
+      "id": "2611.31307v1",
+      "reason": "Examine persistent insider poisoning through successful collaboration records."
+    },
+    {
+      "id": "2611.29804v1",
+      "reason": "Inspect what commercial-agent memory audits actually establish about storage, disclosure and deletion."
+    },
+    {
+      "id": "2611.28374v1",
+      "reason": "Study project state, chronology and collaborator-specific views beyond evidence retrieval."
+    },
+    {
+      "id": "2611.30243v1",
+      "reason": "Distinguish finding evidence, delivering it, correcting a prior answer and finishing the response."
+    },
+    {
+      "id": "2611.30190v1",
+      "reason": "Check how judgment rules and paired labels change estimated agent improvements."
+    },
+    {
+      "id": "2611.30742v1",
+      "reason": "Assess trajectory-dependent judge errors and the conditions for valid adaptive auditing."
+    },
+    {
+      "id": "2611.33757v1",
+      "reason": "Test whether evolved harness guidance transfers to independent benchmarks."
+    },
+    {
+      "id": "2611.33943v1",
+      "reason": "Inspect grader dependence, sampling noise and leakage in skill-gating evaluations."
+    },
+    {
+      "id": "2611.34147v1",
+      "reason": "Compare model-directed context editing with harness compaction and count cache costs."
+    },
+    {
+      "id": "2611.31586v1",
+      "reason": "Separate task completion from durable correction, disclosure and state preservation."
+    },
+    {
+      "id": "2611.31590v1",
+      "reason": "Study effect magnitude and verification during professional editing, beyond knowing tools."
+    },
+    {
+      "id": "2611.34920v1",
+      "reason": "Evaluate shared voice sessions with per-user authority, privacy and joint task success."
+    },
+    {
+      "id": "2611.32954v1",
+      "reason": "Inspect lossless KV compression across storage tiers and realistic serving workloads."
+    },
+    {
+      "id": "2611.33612v1",
+      "reason": "Compare procedural memories of failures and successes under online continual evaluation."
+    },
+    {
+      "id": "2610.31778v2",
+      "reason": "Read the new version and compare it with the v1 reviewed in W47; do not count it as a new paper."
+    },
+    {
+      "id": "2611.34762v1",
+      "reason": "Examine memory use-time errors and intervention via activation steering and knowledge editing."
+    },
+    {
+      "id": "2611.31668v1",
+      "reason": "Audit loss of stated-versus-inferred user attributes when compaction changes language."
+    },
+    {
+      "id": "2611.29727v1",
+      "reason": "Read the preregistered negative result: verified rule admission without held-out improvement."
+    },
+    {
+      "id": "2611.28244v1",
+      "reason": "Compare accessible experiment records, rolling summaries and deletion of unused skills in a shared harness."
+    },
+    {
+      "id": "2608.11095v2",
+      "reason": "Inspect the revised empirical and causal case for preserving rationale when maintaining growing instruction files."
+    }
+  ]
+}

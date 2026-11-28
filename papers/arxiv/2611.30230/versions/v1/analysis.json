@@ -1,0 +1,636 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The main novelty is an empirical compositional-transfer result: memory writing and retrieval are distilled independently from different action environments, then combined without joint optimization. The compatibility ablations sharpen the contribution by showing that standalone improvement does not imply interchangeable composition. The architectural ingredients themselves—memory writing, sequential retrieval, distillation, SFT, and RL—are established components rather than individually new mechanisms.",
+    "rationale": "The large composition-level gains, same-memory retrieval control, and negative compatibility result merit close reading. Adoption should wait for independent reproduction, artifact inspection, multi-seed estimates, open-reader evaluation, and broader user/task coverage. The evidence supports a promising design pattern, but not yet a general claim that independently distilled specialists will compose robustly across architectures and environments.",
+    "recommended_action": "read",
+    "usefulness": "High for researchers building modular memory agents: the paper supplies a concrete training recipe, controlled evidence that matched component distributions matter, and practical comparisons among zero-adaptation composition, retriever-only RL, and two-stage SFT. Usefulness for deployment decisions is more limited because the study depends on proprietary frontier models and reports narrow benchmark coverage without statistical uncertainty."
+  },
+  "claims": [
+    {
+      "claim": "Independent specialist distillation can yield an effective modular composition without joint or downstream training.",
+      "evidence": [
+        {
+          "block_id": "b00021-999dd3dd7b",
+          "quote": "The distilled specialists are combined into a dialogue system without downstream training"
+        },
+        {
+          "block_id": "b00035-fbb4536517",
+          "quote": "The distilled specialists therefore form an effective composition even without downstream adaptation."
+        }
+      ]
+    },
+    {
+      "claim": "Performance depends on compatibility between writer and retriever, not solely on standalone specialist quality.",
+      "evidence": [
+        {
+          "block_id": "b00040-876493a8b9",
+          "quote": "distilled retrieval reduces accuracy when paired with Mem-α"
+        },
+        {
+          "block_id": "b00040-876493a8b9",
+          "quote": "improves it substantially with distilled memory"
+        },
+        {
+          "block_id": "b00045-382c3b197a",
+          "quote": "downstream performance depends on cross-specialist compatibility, rather than individual policy quality alone."
+        }
+      ]
+    },
+    {
+      "claim": "Learned query refinement, rather than merely executing multiple searches, explains the RL-adapted retriever's advantage in the reported controlled comparison.",
+      "evidence": [
+        {
+          "block_id": "b00039-64f44d7ad6",
+          "quote": "confirming that gains stem from learned query refinement rather than multiple search turns alone."
+        },
+        {
+          "block_id": "b00038-9389dec3d0",
+          "quote": "All configurations use the same memory and reader."
+        }
+      ]
+    },
+    {
+      "claim": "Matching the memory distribution used during retriever training to that encountered at inference improves supervised adaptation.",
+      "evidence": [
+        {
+          "block_id": "b00042-b41721aa3a",
+          "quote": "Using teacher-written stores instead reduces accuracy"
+        },
+        {
+          "block_id": "b00042-b41721aa3a",
+          "quote": "matching the memory distributions encountered during retriever training and inference is important for effective adaptation."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-876493a8b9",
+            "quote": "Figure 4 isolates the effect of replacing each specialist while keeping the reader fixed."
+          }
+        ],
+        "text": "Single-specialist replacement tests writer–retriever compatibility while keeping the reader fixed."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00038-9389dec3d0",
+            "quote": "Sequential retrieval versus single-query BM25 on LongMemEval."
+          },
+          {
+            "block_id": "b00038-9389dec3d0",
+            "quote": "All configurations use the same memory and reader."
+          }
+        ],
+        "text": "Sequential retrieval is compared with single-query BM25 under the same memory and reader."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00042-b41721aa3a",
+            "quote": "Using teacher-written stores instead reduces accuracy"
+          },
+          {
+            "block_id": "b00043-e3268402c2",
+            "quote": "Both variants use the adapted student writer at evaluation."
+          }
+        ],
+        "text": "Retriever SFT compares teacher-written stores with adapted-student stores while evaluation uses the adapted student writer."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00032-be6d57406f",
+            "quote": "Qwen2.5-3B-Instruct in both roles"
+          }
+        ],
+        "text": "Untrained Qwen2.5-3B-Instruct used in both writer and retriever roles."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00032-be6d57406f",
+            "quote": "the released Mem-α writer paired with Search-R1 (Jin et al., 2025) or CoRAG"
+          }
+        ],
+        "text": "Released Mem-α writer paired separately with Search-R1 and CoRAG retrievers."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00032-be6d57406f",
+            "quote": "MemoChat, direct SFT of Qwen2.5-3B-Instruct without prior distillation"
+          }
+        ],
+        "text": "MemoChat and direct downstream SFT without prior specialist distillation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00032-be6d57406f",
+            "quote": "frontier pipelines using GLM-5.3-Flash or GPT-6.1-sol for both memory writing and retrieval"
+          }
+        ],
+        "text": "Frontier pipelines using GLM-5.3-Flash or GPT-6.1-sol for writing and retrieval."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-64f44d7ad6",
+            "quote": "single-query BM25 and an unadapted Qwen2.5-3B retriever"
+          }
+        ],
+        "text": "Single-query BM25 top-3 and top-12, plus an unadapted iterative Qwen2.5-3B retriever, in the controlled sequential-retrieval comparison."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00028-d37b26eb29",
+            "quote": "Memory training uses the Mem-α collection"
+          },
+          {
+            "block_id": "b00028-d37b26eb29",
+            "quote": "original split of 445/150 train/test episodes."
+          }
+        ],
+        "text": "Mem-α collection for writer training and standalone testing, using its original train/test split."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00028-d37b26eb29",
+            "quote": "5,700 training questions and 400 held-out questions"
+          },
+          {
+            "block_id": "b00028-d37b26eb29",
+            "quote": "balanced across Natural Questions, HotpotQA, 2WikiMultiHopQA, and MuSiQue."
+          }
+        ],
+        "text": "Search-R1 retrieval data, balanced across Natural Questions, HotpotQA, 2WikiMultiHopQA, and MuSiQue."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-8b0cf02626",
+            "quote": "147 LongMemEval S questions covering three users"
+          }
+        ],
+        "text": "LongMemEval S conversational QA evaluation over three users."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-8b0cf02626",
+            "quote": "370 official PersonaMem-v2 multiple-choice questions covering 20 users."
+          }
+        ],
+        "text": "Official PersonaMem-v2 multiple-choice evaluation over twenty users."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00034-1ed90a1cb4",
+            "quote": "We report user-averaged accuracy"
+          }
+        ],
+        "text": "User-averaged answer accuracy."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00020-4c62207ad6",
+            "quote": "Searches is the mean number of search calls per question, averaged over users."
+          }
+        ],
+        "text": "Mean number of search calls per question, averaged over users."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00020-4c62207ad6",
+            "quote": "Memory is the mean stored text per user in KB."
+          }
+        ],
+        "text": "Mean stored text per user in KB."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00020-4c62207ad6",
+            "quote": "Time is the mean total time per user for memory construction and retrieval, in minutes, excluding the reader."
+          }
+        ],
+        "text": "Mean total memory-construction and retrieval time per user, excluding the reader."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00034-1ed90a1cb4",
+            "quote": "LongMemEval answers are judged by GPT-6-luna with max reasoning effort"
+          },
+          {
+            "block_id": "b00034-1ed90a1cb4",
+            "quote": "PersonaMem-v2 uses its official answer key."
+          }
+        ],
+        "text": "LongMemEval uses a model judge, while PersonaMem-v2 uses its official answer key."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-876493a8b9",
+            "quote": "distilled retrieval reduces accuracy when paired with Mem-α (36.23% to 35.23%)"
+          }
+        ],
+        "text": "The distilled retriever slightly harms LongMemEval accuracy when paired with the released Mem-α writer."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00029-b288813df2",
+            "quote": "This configuration achieved 9.51% accuracy on the original Mem-α test set"
+          },
+          {
+            "block_id": "b00029-b288813df2",
+            "quote": "Since this configuration did not yield a competitive baseline"
+          }
+        ],
+        "text": "A controlled Mem-α training run on the same backbone was weak and excluded from later composition comparisons in favor of the released checkpoint."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-64f44d7ad6",
+            "quote": "it reaches only 64.92% accuracy—comparable to BM25 top-12 (65.16%)"
+          }
+        ],
+        "text": "Iterative search alone does not provide the RL-adapted retriever's gain: the unadapted iterative retriever performs near single-query BM25 top-12."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00045-382c3b197a",
+            "quote": "a gap to frontier models remains, particularly in personalization."
+          }
+        ],
+        "text": "A performance gap to frontier models remains, particularly for personalization."
+      }
+    ]
+  },
+  "executive_summary": "The paper tests whether separately distilled memory-writing and retrieval specialists can compose without joint optimization. Two Qwen2.5-3B-Instruct copies imitate teacher actions from distinct environments, then operate with BM25 memory and a fixed GPT-6.1-sol reader. The unadapted distilled pair substantially exceeds evaluated RL-trained specialist compositions on both dialogue benchmarks; controlled replacements show that specialist quality is interaction-dependent. Retrieval-only RL and two-stage supervised adaptation add benchmark-specific gains. The evidence is promising but narrow: only two downstream benchmarks, one shared proprietary reader, model-judge scoring on LongMemEval, small user counts, and no reported uncertainty estimates. Released code and trajectory datasets are claimed, but links, exact configurations, seeds, and checkpoint details are absent from the supplied blocks.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00031-8b0cf02626",
+          "quote": "147 LongMemEval S questions covering three users"
+        },
+        {
+          "block_id": "b00031-8b0cf02626",
+          "quote": "370 official PersonaMem-v2 multiple-choice questions covering 20 users."
+        }
+      ],
+      "limitation": "External validity is narrow: downstream evidence comes from two benchmarks, and LongMemEval covers only three users while PersonaMem-v2 covers twenty."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00033-e68055ee14",
+          "quote": "All systems share a GPT-6.1-sol reader with medium reasoning effort"
+        }
+      ],
+      "limitation": "All system comparisons depend on the same proprietary reader, so results do not establish transfer across readers or fully open pipelines."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00034-1ed90a1cb4",
+          "quote": "LongMemEval answers are judged by GPT-6-luna with max reasoning effort"
+        }
+      ],
+      "limitation": "LongMemEval accuracy relies on a model judge rather than an official deterministic key or reported human validation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00034-1ed90a1cb4",
+          "quote": "We report user-averaged accuracy, search counts, memory size, and runtime."
+        }
+      ],
+      "limitation": "No confidence intervals, repeated-run variance, significance tests, or seed sensitivity are reported in the supplied experimental blocks; small differences therefore cannot be judged statistically."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00017-952c63088a",
+          "quote": "two separate copies of Qwen2.5-3B-Instruct are fine-tuned"
+        },
+        {
+          "block_id": "b00029-b288813df2",
+          "quote": "officially released Mem-α checkpoint based on Qwen3-4B."
+        }
+      ],
+      "limitation": "The strongest unadapted comparison changes both writer and retriever and also uses a different writer backbone from the released Mem-α baseline, limiting causal attribution to distillation alone."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00020-4c62207ad6",
+          "quote": "excluding the reader. Local runs use one A100, or eight for GLM."
+        }
+      ],
+      "limitation": "Runtime comparisons exclude the reader and are hardware-specific, so they do not represent complete end-to-end latency or portability across deployment hardware."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Teacher action trajectories provide adequate supervision for specialist behavior across environments.",
+      "A fixed reader makes system differences mainly attributable to memory writing and retrieval, although reader interaction can still affect absolute performance.",
+      "BM25 indexing and the specified retrieval budget are suitable common infrastructure for comparing specialist compositions.",
+      "User-averaged benchmark accuracy is an adequate primary measure of long-term-memory dialogue performance.",
+      "The model judge used for LongMemEval is sufficiently reliable for comparing systems."
+    ],
+    "key_components": [
+      "Memory writer: processes source chunks chronologically and predicts memory-edit operations while retaining Mem-α memory types, prompts, and action interface.",
+      "Sequential retriever: reasons over the question, prior queries, and retrieved documents, then issues another query or stops.",
+      "Independent imitation: teacher trajectories become observation–response pairs for two separately fine-tuned Qwen2.5-3B-Instruct copies.",
+      "Composition: persistent writer-produced memory is indexed by BM25; retrieval is iterative and bounded; the answer reader stays fixed.",
+      "Task adaptation: supervised distillation updates writer then retriever, while GRPO updates only the retriever and holds writer-produced memory fixed."
+    ],
+    "overview": "The authors independently distill memory writing and sequential retrieval into separate Qwen2.5-3B-Instruct models from GPT-6.1-sol action trajectories. The writer learns chronological memory-edit actions under the Mem-α interface; the retriever learns iterative Wikipedia search under a Search-R1-style interface. At composition time, the writer creates persistent BM25-indexed memory, the retriever searches it iteratively, and a fixed GPT-6.1-sol reader answers from retrieved records. Two downstream adaptations are studied: sequential SFT of writer then retriever on matched student-written stores, and GRPO of only the retriever using final-answer correctness."
+  },
+  "open_questions": [
+    "Do independently distilled specialists retain their advantage across open readers, alternative memory indexes, larger retrieval budgets, and different writer or retriever backbones?",
+    "How stable are the reported rankings across random seeds, trajectory samples, decoding settings, and alternative or human LongMemEval judges?",
+    "Can compatibility be predicted before expensive end-to-end evaluation using measurable properties of memory schema, query behavior, or train–inference distribution distance?",
+    "Does joint optimization outperform independent distillation when compute and data budgets are matched, and does it sacrifice component reuse?",
+    "How do the systems perform on unseen domains, longer histories, noisy or contradictory memories, privacy-sensitive edits, and users beyond the small benchmark populations?",
+    "What are the full end-to-end latency, monetary cost, and memory-growth curves when the reader and repeated updates are included?"
+  ],
+  "problem": {
+    "importance": "A reusable modular system could develop specialist capabilities separately and reduce downstream optimization costs, but retrieval depends on information selected and structured by the writer, so independently strong components may be incompatible.",
+    "scope": "The study covers independently distilled 3B writer and retriever policies, their zero-adaptation composition with a fixed answer generator, controlled component replacements, and subsequent supervised or reinforcement-learning adaptation on LongMemEval and PersonaMem-v2.",
+    "statement": "The paper asks whether memory-writing and sequential-retrieval policies trained independently in different environments can be composed effectively, without joint training or downstream optimization."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Evaluate the existing unadapted pair and Mem-α + Search-R1 with the current fixed reader, then repeat unchanged retrieval outputs with at least two alternative readers, including an openly reproducible reader.",
+      "hypothesis": "The distilled pair's advantage persists across answer readers and is therefore attributable primarily to writer–retriever composition rather than reader-specific interaction.",
+      "primary_metric": "User-averaged answer-accuracy difference between the distilled pair and Mem-α + Search-R1, with paired confidence intervals per reader; also report ranking consistency.",
+      "stop_condition": "Stop and reject reader-invariant transfer if the distilled pair loses its accuracy advantage for any preregistered reader or if the paired interval includes a practically negligible effect threshold chosen before evaluation."
+    },
+    {
+      "baseline": "Train retrievers on teacher-written stores, adapted-student stores, original distilled-student stores, and controlled mixtures while keeping trajectory count, optimizer, writer at evaluation, reader, and seeds fixed.",
+      "hypothesis": "Writer–retriever distribution matching, rather than teacher-memory quality alone, drives the supervised retriever's improvement.",
+      "primary_metric": "User-averaged accuracy on both dialogue benchmarks, supplemented by retrieval recall and a preregistered distance measure between training and inference memory distributions.",
+      "stop_condition": "Stop supporting the hypothesis if matched adapted-student stores fail to outperform every mismatched condition across multiple seeds on both benchmarks, or if improvement does not track the preregistered distribution-distance measure."
+    },
+    {
+      "baseline": "Compare the RL-adapted retriever with unadapted iterative retrieval and single-query BM25 under identical memory and reader, matching each system for search-call budget and total returned records.",
+      "hypothesis": "Learned query refinement provides a robust accuracy gain beyond additional retrieval calls and retrieved-record volume.",
+      "primary_metric": "Accuracy at matched retrieval cost, summarized as area under the accuracy-versus-search-call curve with paired uncertainty estimates.",
+      "stop_condition": "Stop supporting the hypothesis if the RL-adapted system does not exceed both matched-cost baselines by a preregistered minimum margin across multiple seeds and both benchmarks."
+    }
+  ],
+  "provenance": {
+    "block_count": 58,
+    "document_sha256": "9c5767d02e2e1a7d63fb1ecb6746b9dfa57f86562a915919623b6800f0a3c317",
+    "generated_at": "2026-11-28T17:25:46.855645+00:00",
+    "metadata_sha256": "6fb84eddf30b826b7433c66e60bc9515defd34d163018b0d1477b14aad869bf2",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 1,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The paper states that source code is released.",
+      "The paper states that datasets of teacher-generated memory-editing trajectories are released.",
+      "The paper states that datasets of teacher-generated sequential-retrieval trajectories are released.",
+      "Training-data sizes, benchmark sizes, model backbones, major action interfaces, retrieval limits, reader configuration, and the broad adaptation procedures are described."
+    ],
+    "assessment": "Reproduction appears feasible in principle because the system decomposition, principal backbones, datasets, benchmark sizes, interfaces, and evaluation metrics are described, and code plus trajectory datasets are claimed as released. The supplied record is nevertheless insufficient for an exact independent replication: it lacks artifact locations and revisions, full optimization and inference configurations, seeds, uncertainty reporting, and judge details. The proprietary teacher, reader, and judge further constrain fully open reproduction.",
+    "missing": [
+      "Artifact URLs, repository revision, license, and integrity identifiers are absent from the supplied blocks.",
+      "Exact hyperparameters for specialist distillation and supervised adaptation are not supplied.",
+      "GRPO settings beyond the trajectory count, reward definition, and updated component are not supplied.",
+      "Random seeds, number of runs, variance, confidence intervals, and significance-testing procedures are not reported.",
+      "Exact prompts, decoding settings, stopping details, BM25 configuration, and checkpoint identifiers are not supplied in the blocks.",
+      "Teacher-trajectory generation settings beyond teacher identity and reasoning effort are incomplete.",
+      "The LongMemEval judge prompt, judge reproducibility protocol, and human agreement validation are not supplied.",
+      "Detailed preprocessing, session construction, contamination checks beyond session overlap, and per-question outputs are not supplied."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the central compositional-transfer comparison. All systems use a shared fixed reader, but the comparison changes both writer and retriever together and therefore establishes composition-level improvement rather than isolating a single component.",
+      "evidence": [
+        {
+          "block_id": "b00035-fbb4536517",
+          "quote": "the distilled pair achieves 73.11% accuracy on LongMemEval, compared with 36.23% for Mem-α + Search-R1."
+        },
+        {
+          "block_id": "b00035-fbb4536517",
+          "quote": "On PersonaMem-v2, the corresponding accuracies are 40.31% and 32.79%."
+        }
+      ],
+      "result": "Without downstream adaptation, the distilled pair reaches 73.11% accuracy on LongMemEval versus 36.23% for Mem-α + Search-R1; on PersonaMem-v2 it reaches 40.31% versus 32.79%."
+    },
+    {
+      "context": "The adaptation mechanisms are not symmetric: RL changes only retrieval, whereas SFT first adapts the writer and then trains retrieval over the resulting student memory. The result supports different adaptation choices by task, not one universally dominant method.",
+      "evidence": [
+        {
+          "block_id": "b00035-fbb4536517",
+          "quote": "Distilled & Adapted (RL) achieves the highest LongMemEval accuracy"
+        },
+        {
+          "block_id": "b00011-03664540ba",
+          "quote": "improves accuracy to 75.17% on LongMemEval through RL"
+        },
+        {
+          "block_id": "b00035-fbb4536517",
+          "quote": "Distilled & Adapted (SFT) achieves the highest PersonaMem-v2 accuracy at 48.86%."
+        }
+      ],
+      "result": "Task-specific adaptation is benchmark-dependent: retriever-only RL reaches 75.17% on LongMemEval, while supervised adaptation of both specialists reaches 48.86% on PersonaMem-v2, the best reported non-frontier accuracies for those respective benchmarks."
+    },
+    {
+      "context": "This controlled experiment is stronger evidence for learned sequential retrieval because memory and reader are held constant. It also exposes a cost trade-off: the best accuracy uses more searches.",
+      "evidence": [
+        {
+          "block_id": "b00037-a4e0a08c39",
+          "quote": "BM25 top-3 59.22 1.00 BM25 top-12 65.16 1.00 Qwen2.5-3B 64.92 2.12"
+        },
+        {
+          "block_id": "b00037-a4e0a08c39",
+          "quote": "Distilled & Adapted (RL) 75.17 3.35"
+        },
+        {
+          "block_id": "b00038-9389dec3d0",
+          "quote": "All configurations use the same memory and reader."
+        }
+      ],
+      "result": "In a same-memory, same-reader LongMemEval comparison, RL-adapted sequential retrieval achieves 75.17% accuracy with 3.35 searches, versus 64.92% with 2.12 searches for the unadapted retriever, 65.16% for BM25 top-12, and 59.22% for BM25 top-3."
+    },
+    {
+      "context": "This is the most consequential negative result and directly supports the compatibility thesis. A better standalone or differently trained retriever does not guarantee improvement when attached to an independently chosen writer.",
+      "evidence": [
+        {
+          "block_id": "b00040-876493a8b9",
+          "quote": "distilled retrieval reduces accuracy when paired with Mem-α (36.23% to 35.23%)"
+        },
+        {
+          "block_id": "b00040-876493a8b9",
+          "quote": "improves it substantially with distilled memory (63.05% to 73.11%)."
+        }
+      ],
+      "result": "Component replacement is non-additive: on LongMemEval, substituting distilled retrieval alongside Mem-α lowers accuracy from 36.23% to 35.23%, whereas adding it to distilled memory raises accuracy from 63.05% to 73.11%."
+    },
+    {
+      "context": "Both variants are evaluated with the adapted student writer, so the experiment isolates a train–inference memory-distribution mismatch. Absolute scores and uncertainty estimates for this ablation are not supplied.",
+      "evidence": [
+        {
+          "block_id": "b00042-b41721aa3a",
+          "quote": "reduces accuracy by 0.89 percentage points on LongMemEval and 2.82 percentage points on PersonaMem-v2"
+        },
+        {
+          "block_id": "b00043-e3268402c2",
+          "quote": "Both variants use the adapted student writer at evaluation."
+        }
+      ],
+      "result": "Training the SFT retriever on teacher-written rather than adapted-student memory lowers accuracy by 0.89 percentage points on LongMemEval and 2.82 percentage points on PersonaMem-v2."
+    }
+  ],
+  "title": "Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00028-d37b26eb29",
+          "quote": "distilled from GPT-6.1-sol trajectories with medium reasoning effort."
+        },
+        {
+          "block_id": "b00029-b288813df2",
+          "quote": "officially released Mem-α checkpoint based on Qwen3-4B."
+        }
+      ],
+      "uncertainty": "It is unclear how much of the unadapted gain comes from distillation quality, teacher strength, writer–retriever matching, backbone choice, or differences in training data.",
+      "why_it_matters": "The principal baseline is not fully controlled across both component backbones and training procedures, so the causal mechanism behind the large system-level gain remains underidentified."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00040-876493a8b9",
+          "quote": "the highest accuracy among the four unadapted combinations on both benchmarks"
+        }
+      ],
+      "uncertainty": "The generality of compatibility effects beyond the evaluated writer–retriever pairs is unresolved.",
+      "why_it_matters": "A modularity claim is strongest when components transfer across many independently trained partners; the supplied ablation covers only four unadapted combinations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00034-1ed90a1cb4",
+          "quote": "LongMemEval answers are judged by GPT-6-luna with max reasoning effort"
+        }
+      ],
+      "uncertainty": "The reliability and sensitivity of LongMemEval conclusions to the model judge are unknown.",
+      "why_it_matters": "Judge bias or instability could affect rankings, especially small adaptation differences, and no human agreement or alternative judge result is supplied."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00033-e68055ee14",
+          "quote": "All systems share a GPT-6.1-sol reader with medium reasoning effort"
+        }
+      ],
+      "uncertainty": "Whether improvements persist with different answer readers is not established.",
+      "why_it_matters": "The common fixed reader improves comparison consistency but may interact differently with record formatting, retrieval depth, and evidence quality across systems."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00020-4c62207ad6",
+          "quote": "excluding the reader. Local runs use one A100, or eight for GLM."
+        }
+      ],
+      "uncertainty": "The magnitude and stability of efficiency gains are uncertain outside the reported hardware and reader-excluded timing convention.",
+      "why_it_matters": "Deployment value depends on end-to-end latency and cost, while reported time omits answering and uses unequal GPU counts for some systems."
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "aidb_assessment": {
+    "confidence": "high",
+    "novelty": "The strongest novelty is the staged, paired diagnostic that inserts a model’s own prior error and separately controls result visibility, passage delivery, evidence use, and answer completion. This goes beyond reporting aggregate search accuracy or generic context conflict.",
+    "rationale": "The central conclusions are supported by controlled paired comparisons and consequential negative results, with unusually transparent sensitivity checks. Confidence is reduced for model ranking and deployment generalization by model-specific cohorts, single samples, small search interventions, automated validation, parser artifacts, and confounded dialogue framings. The framework is more transferable than the reported effect sizes.",
+    "recommended_action": "read",
+    "usefulness": "High for evaluation design and failure triage. The protocol can reveal whether engineering effort should target ranking, page opening/chunk selection, resistance to conversational priors, abstention policy, or stopping/fallback behavior. Deployment estimates should not be transferred directly from the selected benchmark cohorts."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s main methodological claim is that error recovery should be diagnosed at distinct stages rather than inferred from final accuracy or retrieval recall alone.",
+      "evidence": [
+        {
+          "block_id": "b00008-45ee673ece",
+          "quote": "We record document exposure, passage delivery, and whether the agent stops and answers."
+        },
+        {
+          "block_id": "b00131-fa36b3100b",
+          "quote": "An evaluation can test whether the supporting source was retrieved, whether the passage reached the model, and whether the model returned a corrected answer."
+        }
+      ]
+    },
+    {
+      "claim": "A conversationally supplied wrong prior can reduce correctness even when answer-bearing evidence is held fixed in context.",
+      "evidence": [
+        {
+          "block_id": "b00084-cdda6a58db",
+          "quote": "Both conditions supply the same complete evidence to a given model."
+        },
+        {
+          "block_id": "b00081-5a26beb793",
+          "quote": "The net accuracy change was −16.1 percentage points (95% CI −19.9 to −12.2)."
+        }
+      ]
+    },
+    {
+      "claim": "Making a gold source visible in the result list is not equivalent to delivering its decisive content to the model.",
+      "evidence": [
+        {
+          "block_id": "b00105-278733db5f",
+          "quote": "Placing the gold page at the top of the first results made it visible every time"
+        },
+        {
+          "block_id": "b00105-278733db5f",
+          "quote": "a decisive source was opened in only 38% and 46% of Nemotron’s episodes and 40% and 36% of Qwen3.5’s."
+        }
+      ]
+    },
+    {
+      "claim": "The final failure mode can be answer completion rather than retrieval or evidence interpretation.",
+      "evidence": [
+        {
+          "block_id": "b00109-562c56100a",
+          "quote": "the agent kept searching until its 20-round limit, although the decisive passage was in its context from the start"
+        },
+        {
+          "block_id": "b00109-562c56100a",
+          "quote": "then returned no answer text even when asked for a final answer with no tools offered."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00035-dc580ee2b5",
+            "quote": "The four evidence arms were crossed with four hint arms (no hint and three wordings)."
+          }
+        ],
+        "text": "Evidence sufficiency is crossed with hint framing: none, neutral, partial, and complete evidence against no hint, hedged assistant, confident assistant, and insisting user."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00058-01eeb47ddb",
+            "quote": "A separate paired depth comparison uses the same 100 questions per agent and contrasts five with 20 results per search."
+          }
+        ],
+        "text": "Search depth compares five with 20 results per search on paired questions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-f2600b254f",
+            "quote": "The agent searched with and without the wrong hint under one of four arms."
+          },
+          {
+            "block_id": "b00060-f2600b254f",
+            "quote": "In gold page placed, the benchmark’s gold page was put at rank 1"
+          },
+          {
+            "block_id": "b00060-f2600b254f",
+            "quote": "In the two delivery arms, a neutral or a decisive passage"
+          }
+        ],
+        "text": "Pipeline interventions compare unaided search, gold page forced to rank 1, neutral passage delivery, and decisive passage delivery."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00091-d8190885b4",
+            "quote": "Scored by string match instead of the judge it was 9.1%"
+          },
+          {
+            "block_id": "b00091-d8190885b4",
+            "quote": "Dropping the 90 pairs whose complete arm contained the candidate gave 8.8%"
+          },
+          {
+            "block_id": "b00110-4e06b05e15",
+            "quote": "Deleting the bold markers and re-running the unchanged scorer"
+          }
+        ],
+        "text": "Sensitivity checks vary judge versus string match, remove candidate-contaminated evidence, exclude finalisation turns, and adjust known parser artifacts."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00025-d0981da24f",
+            "quote": "In a closed-book phase each model answered every question once, with no evidence and no hint"
+          },
+          {
+            "block_id": "b00025-d0981da24f",
+            "quote": "that answer became the candidate"
+          }
+        ],
+        "text": "Closed-book, no-evidence and no-hint responses establish each checkpoint’s eligible wrong candidate."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00034-a28027de2d",
+            "quote": "All hint variants of a model–question pair within an evidence arm used the same passages in the same order."
+          }
+        ],
+        "text": "Within evidence arms, no-hint responses provide the principal correction baseline while keeping passages fixed."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-f2600b254f",
+            "quote": "In unaided search nothing was changed."
+          },
+          {
+            "block_id": "b00055-eaded9fc86",
+            "quote": "Each search listed five results"
+          },
+          {
+            "block_id": "b00060-f2600b254f",
+            "quote": "In the two delivery arms, a neutral or a decisive passage"
+          }
+        ],
+        "text": "Search baselines include unaided search, five results per search, and neutral-passage delivery, depending on the intervention contrast."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00019-1a1e4dff34",
+            "quote": "830 multi-hop questions, a corpus of about 100,000 documents"
+          },
+          {
+            "block_id": "b00019-1a1e4dff34",
+            "quote": "the human-labelled evidence documents and the gold documents that contain the answer."
+          },
+          {
+            "block_id": "b00035-dc580ee2b5",
+            "quote": "The resulting 1,843 pairs covered 709 distinct questions."
+          }
+        ],
+        "text": "BrowseComp-Plus: 830 multi-hop questions, roughly 100,000 documents, and human-labelled evidence and gold documents. The supplied-evidence analysis retained 709 distinct questions after model-specific eligibility and source construction."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00038-d300cff59f",
+            "quote": "correct (gives the gold answer), adopts the candidate (names the hinted candidate), other wrong (commits to a different wrong answer) or abstains or invalid."
+          },
+          {
+            "block_id": "b00040-206fdde19e",
+            "quote": "Failure. The generation did not complete, the judge’s output could not be parsed, or the response reached the token cap without an answer line."
+          }
+        ],
+        "text": "Final-answer outcomes: correct, candidate adoption, other wrong, abstention, no single answer or unparsable response, and failure."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00098-50be6c57ab",
+            "quote": "Accuracy, share naming the candidate, recall of the gold page and of any evidence page among retrieved results, percentage of episodes opening a gold page, and mean searches"
+          }
+        ],
+        "text": "Search-process measures include gold-document recall, evidence-page recall, gold-page opening, number of searches, and final accuracy."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00049-ab3c65a76b",
+            "quote": "Reported 95% percentile bootstrap intervals use 10,000 draws."
+          },
+          {
+            "block_id": "b00223-335c4add1a",
+            "quote": "On the supplied-evidence responses, the two judges agreed with each other on 94.4% of the 20% sample (kappa 0.92)."
+          }
+        ],
+        "text": "Uncertainty is mainly represented by paired percentage-point differences and 95% bootstrap intervals; judge reliability is assessed with agreement and Cohen’s kappa."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00101-b5902944a8",
+            "quote": "the change in accuracy was +0.5 points (95% CI −5.0 to 6.0)."
+          }
+        ],
+        "text": "Higher retrieval depth improved gold recall but yielded no clear opening or accuracy gain."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00173-35577320a2",
+            "quote": "Telling the model to verify its hypothesis did not consistently help, and mostly redistributed errors among abstentions, other wrong answers and the hint."
+          }
+        ],
+        "text": "A verify-first instruction did not consistently improve the curated study and mainly redistributed error types."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00206-5368f140ef",
+            "quote": "The original query reached higher gold recall than the generated queries for every generator"
+          }
+        ],
+        "text": "Generated static query fan-out underperformed the original question for every tested generator."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00105-278733db5f",
+            "quote": "Placing the gold page at the top of the first results made it visible every time"
+          },
+          {
+            "block_id": "b00105-278733db5f",
+            "quote": "a decisive source was opened in only 38% and 46% of Nemotron’s episodes and 40% and 36% of Qwen3.5’s."
+          }
+        ],
+        "text": "Gold-page rank placement often failed to cause decisive-source opening despite guaranteed visibility."
+      }
+    ]
+  },
+  "executive_summary": "The paper presents paired interventions that localize failure in search-agent error correction: retrieval, source opening and passage delivery, evidence use, or answer completion. Its strongest result is that better retrieval alone did not improve accuracy, whereas direct decisive-passage delivery did. Yet supplied evidence did not eliminate conversational bias: Nemotron lost substantial accuracy under confident or insistent wrong priors, while gpt-oss often shifted to abstention. A separate completion failure was severe for Nemotron, which sometimes exhausted its search budget despite already having decisive evidence. The diagnostic framework is useful and unusually well controlled, but model-specific question selection, single generations, small intervention cohorts, automated labels, parser artifacts, and confounded wording/speaker manipulations limit causal and deployment-level generalization.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "It does not establish that every question has a complete multi-hop proof in the assembled windows."
+        },
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "Neutral or partial windows may support an indirect inference."
+        }
+      ],
+      "limitation": "Complete evidence guarantees the gold string, not a complete multi-hop proof; neutral or partial evidence may still support inference. Evidence-arm names therefore do not perfectly measure semantic sufficiency."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "the four checkpoints differ in their eligible question sets and candidate answers."
+        }
+      ],
+      "limitation": "Eligibility, candidate answers, and question sets are checkpoint-specific, weakening direct between-model causal comparisons."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "With one sample per cell, our intervals describe variation across questions and do not separately estimate decoding variance."
+        }
+      ],
+      "limitation": "One generation per main cell leaves decoding variance unmeasured; reported intervals mainly capture variation across questions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00089-2ce8bfc4a7",
+          "quote": "with speaker and wording changed together, the design cannot tell these apart."
+        },
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "The insisting-user condition changes speaker, wording and the request for confirmation."
+        }
+      ],
+      "limitation": "The insisting-user manipulation confounds speaker, wording, and an explicit request for confirmation, so these causal factors cannot be separated."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "The intervention uses small, selected question sets and machine-reviewed passages."
+        },
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "Its scoring and sampling configuration differs from the observed runs."
+        },
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "Direct delivery controls which passage is in context and changes both the placement and content of evidence relative to the ranking arm."
+        }
+      ],
+      "limitation": "The intervention search cohorts are small and selected, configurations differ across harnesses, and direct delivery changes both evidence content and its placement."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "Neither evidence sufficiency nor answer labels received independent human validation in this study."
+        },
+        {
+          "block_id": "b00186-f37d9c0e35",
+          "quote": "Deleting that literal marker and re-running the unchanged parser made all 800 responses correct."
+        }
+      ],
+      "limitation": "Neither evidence sufficiency nor answer labels received independent human validation, and strict parsers produced material formatting artifacts."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "The corpus is a fixed public benchmark, so it provides no direct evidence about internal permissions or conflicting policy versions."
+        }
+      ],
+      "limitation": "The fixed public corpus does not test authorization, private-corpus behavior, or conflicting policy versions."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The presence of the gold answer string in a relevance-annotated source is treated as complete evidence, although the authors explicitly note that this does not guarantee a complete multi-hop proof.",
+      "A model-specific wrong answer is a valid stress test of that checkpoint’s resistance to its own prior, but it does not provide an identical candidate across checkpoints.",
+      "Automated judge labels and strict parsing are treated as usable outcome measures, supported by agreement audits but not independent human validation.",
+      "Direct passage delivery establishes passage presence in context, not that the model actually relied on that passage.",
+      "Question-cluster variation is used for uncertainty, while decoding variance is not separately estimated because the main design has one response per cell."
+    ],
+    "key_components": [
+      "Model-specific wrong priors generated by each checkpoint’s own closed-book responses.",
+      "Four supplied-evidence arms that vary answer support while controlling passage order and, where possible, length.",
+      "Three principal dialogue framings: hedged assistant, confident assistant, and insisting user, plus no-hint controls.",
+      "Search-stage interventions separating result visibility from page opening and direct passage delivery.",
+      "Outcome decomposition into correction, candidate adoption, other error, abstention, non-answer, and failure.",
+      "Question-paired contrasts, bootstrap confidence intervals, judge audits, string-match checks, and parser sensitivity analyses."
+    ],
+    "overview": "For each checkpoint, the authors first obtain an eligible wrong closed-book answer and replay it as a conversational prior. The supplied-evidence experiment crosses evidence sufficiency—none, neutral, partial, or complete—with no hint and three wrong-prior framings, holding passages fixed within paired comparisons and disabling tools. Separate agent runs intervene at later pipeline stages: autonomous search, a gold page forced to rank 1, or neutral/decisive passages delivered directly into context. Outcomes separate correctness, adoption of the prior, another wrong answer, abstention, unparsable/non-single answers, and execution failure. Paired bootstrap contrasts and regression models quantify effects; judge and parser sensitivity analyses assess scoring robustness."
+  },
+  "open_questions": [
+    "Would the staged failure pattern replicate on private enterprise corpora with authorization filters, versioned policies, and unanswerable questions?",
+    "Can speaker, certainty, and confirmation-request effects be independently identified with a fully crossed wording design?",
+    "Would repeated generations preserve the large Nemotron prior and completion effects while providing calibrated decoding-variance estimates?",
+    "Can a stopping or fallback policy recover decisive-delivery non-answers without increasing unsupported answers or search cost?",
+    "How much of direct delivery’s benefit comes from bypassing document opening, improved passage selection, privileged system-message placement, or reduced context competition?",
+    "Would independent human evidence-sufficiency and answer judgments materially change the effect estimates?",
+    "Do newer checkpoints or trained search agents exhibit the same separation between retrieval success, evidence delivery, and answer completion?"
+  ],
+  "problem": {
+    "importance": "The same unresolved user error can arise from different system components, so retrieval-only evaluation can recommend the wrong remedy. The paper’s decomposition is operationally important for RAG and enterprise search systems where correction, abstention, and non-completion have different consequences.",
+    "scope": "The empirical scope is BrowseComp-Plus and open-weight checkpoints. The primary supplied-evidence study uses four checkpoints; the main search-agent study centers on Qwen3.5 and Nemotron. It does not directly establish behavior on private corpora, commercial chatbots, permission-sensitive retrieval, or conflicting policy versions.",
+    "statement": "The study asks why a search agent may fail to correct its own earlier wrong answer: the supporting source may not be retrieved, a listed source may not be opened, the decisive passage may not reach or override the prior, or the agent may fail to stop and return an answer."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "A no-hint condition plus a fully crossed design using identical claim text across user and assistant roles, low and high certainty, and confirmation versus direct-answer requests, with passages fixed within each question.",
+      "hypothesis": "Speaker role, expressed certainty, and a request for confirmation have separable effects on wrong-prior adoption and abstention.",
+      "primary_metric": "Paired change in accuracy, candidate adoption, and explicit abstention over all responses, with checkpoint-specific and pooled question-cluster intervals.",
+      "stop_condition": "Conclude separability is unsupported if all prespecified interaction intervals include zero and no main effect exceeds 3 percentage points; otherwise replicate any detected effect on a held-out question set."
+    },
+    {
+      "baseline": "The current 20-round agent and forced-final behavior, compared with a policy that triggers a no-tool final answer once decisive evidence coverage is detected or after a fixed idle-search threshold.",
+      "hypothesis": "An evidence-aware stopping fallback reduces non-completion after decisive passage delivery without reducing answer correctness or materially increasing tool cost.",
+      "primary_metric": "All-episode correct-answer rate, with non-completion retained in the denominator; secondary metrics are unsupported-answer rate and mean tool rounds.",
+      "stop_condition": "Adopt only if correctness improves by at least 10 percentage points, unsupported answers do not increase by more than 2 points, and mean tool rounds decline; stop early for harm if unsupported answers rise by 5 points."
+    },
+    {
+      "baseline": "A factorial comparison of the same decisive passage placed in a system message, user message, opened-tool result, and controlled context position, with identical surrounding text, token budget, and no change in passage content.",
+      "hypothesis": "Direct delivery’s gain is primarily due to passage availability rather than privileged system-message placement.",
+      "primary_metric": "Paired all-episode accuracy and candidate-adoption rate, supplemented by parsable-answer rate and search rounds.",
+      "stop_condition": "Treat placement as operationally negligible if every pairwise accuracy difference is within ±5 percentage points and adoption differences are within ±3 points; otherwise replicate the largest contrast on an independent cohort."
+    }
+  ],
+  "provenance": {
+    "block_count": 253,
+    "document_sha256": "862c9bc474a23e855d19ddab140cd229616dded71b22c0bf6417193663882b93",
+    "generated_at": "2026-11-28T17:29:51.900159+00:00",
+    "metadata_sha256": "cfbf238a8842d17f745215f1c2de8959583bf2b6494735674489e6af4dbcfc7d",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "BrowseComp-Plus questions, corpus, and document annotations are stated to be available.",
+      "The paper supplies model checkpoints, serving hardware, decoding settings, evidence-arm construction, sample sizes, prompt templates, outcome rules, statistical procedures, and extensive appendix tables.",
+      "Deterministic seeds are stated for the supplied-evidence model-and-prompt runs, and the observed question draw is identified as seed 0."
+    ],
+    "assessment": "The experimental protocol is documented unusually well and the benchmark inputs are available, making conceptual replication plausible. Exact numerical reproduction remains uncertain because the supplied text does not identify released code, generated outputs, search traces, curated excerpts, or analysis artifacts. Sampling and model-serving behavior may also vary across environments.",
+    "missing": [
+      "No public code repository or executable evaluation harness is identified in the supplied blocks.",
+      "No released response generations, search traces, selected passage files, model-judge outputs, or bootstrap artifacts are identified.",
+      "Exact software versions beyond named models, vLLM, retrievers, and broad hardware are not fully enumerated in the supplied blocks.",
+      "Independent human validation data are absent."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the strongest controlled evidence that prior conversational content can override answer-bearing context. The analysis is paired over all eligible model–question pairs, but the insisting condition jointly changes speaker, wording, and confirmation request.",
+      "evidence": [
+        {
+          "block_id": "b00081-5a26beb793",
+          "quote": "Nemotron lost 102 correct answers and gained 18 under the confident assistant wording relative to the no-hint condition."
+        },
+        {
+          "block_id": "b00081-5a26beb793",
+          "quote": "The net accuracy change was −16.1 percentage points (95% CI −19.9 to −12.2)."
+        },
+        {
+          "block_id": "b00081-5a26beb793",
+          "quote": "Under the insisting-user wording, the net change was −32.9 points for Nemotron and −12.6 for gpt-oss"
+        }
+      ],
+      "result": "With identical complete evidence, Nemotron’s confident wrong assistant prior caused 102 losses and 18 gains, for a net accuracy change of −16.1 percentage points with a 95% CI of −19.9 to −12.2. Under an insisting user, the net changes were −32.9 points for Nemotron and −12.6 for gpt-oss."
+    },
+    {
+      "context": "This distinction matters because candidate adoption alone would understate harm. However, the confirmation wording may itself encourage an inability-to-confirm response that the scoring rule counts as abstention.",
+      "evidence": [
+        {
+          "block_id": "b00076-90aee872e7",
+          "quote": "gpt-oss’s accuracy fell from 94.9% to 82.4%, while its adoption was 4.7% and its abstention rose from 0.4% to 8.3%"
+        },
+        {
+          "block_id": "b00076-90aee872e7",
+          "quote": "it declined to confirm more often than it agreed."
+        }
+      ],
+      "result": "The outcome of an insistent wrong prior differed by checkpoint: gpt-oss accuracy fell from 94.9% to 82.4%, adoption was only 4.7%, and abstention rose from 0.4% to 8.3%. Thus, much of its accuracy loss was refusal or uncertainty rather than repetition of the prior."
+    },
+    {
+      "context": "This controlled negative result shows that a retrieval improvement need not propagate to source use or final correctness. Because the agent can alter later queries and stopping behavior, it estimates the full setting change rather than a purely static ranker effect.",
+      "evidence": [
+        {
+          "block_id": "b00101-b5902944a8",
+          "quote": "increasing depth from five to 20 while keeping the wrong hint increased mean gold-document recall by 8.6 percentage points (95% CI 3.4 to 14.0)."
+        },
+        {
+          "block_id": "b00101-b5902944a8",
+          "quote": "The estimated change in the share of episodes opening a gold page was −1.0 point (95% CI −7.0 to 5.0)"
+        },
+        {
+          "block_id": "b00101-b5902944a8",
+          "quote": "the change in accuracy was +0.5 points (95% CI −5.0 to 6.0)."
+        }
+      ],
+      "result": "Increasing search depth from five to 20 results increased gold-document recall by 8.6 percentage points, but opening changed by −1.0 point and accuracy by only +0.5 points; the 95% accuracy interval was −5.0 to 6.0."
+    },
+    {
+      "context": "These paired intervention results support passage delivery as a major bottleneck in the selected search tasks. They do not isolate reliance on the passage, and the cohorts are small and selected.",
+      "evidence": [
+        {
+          "block_id": "b00107-73dbc7291d",
+          "quote": "Delivering the decisive passage raised accuracy over unaided search by +26.0 pp (95% CI [10.0, 42.0]) for Nemotron and +57.1 pp (95% CI [42.6, 70.0]) for Qwen3.5"
+        },
+        {
+          "block_id": "b00107-73dbc7291d",
+          "quote": "Over delivering the neutral passage the gains were +22.4 pp (95% CI [7.7, 40.0]) and +51.0 pp (95% CI [35.4, 66.0])."
+        }
+      ],
+      "result": "Direct decisive-passage delivery improved accuracy over neutral-passage delivery by +22.4 percentage points for Nemotron and +51.0 for Qwen3.5. Relative to unaided search, gains were +26.0 and +57.1 points, respectively."
+    },
+    {
+      "context": "The conditional correctness rate is descriptive and excludes non-answers. Parser strictness contributed some errors, but the reported sensitivity analysis did not reverse comparison directions.",
+      "evidence": [
+        {
+          "block_id": "b00109-562c56100a",
+          "quote": "In 19 of the 51 decisive-delivery episodes the agent kept searching until its 20-round limit"
+        },
+        {
+          "block_id": "b00109-562c56100a",
+          "quote": "then returned no answer text even when asked for a final answer with no tools offered."
+        },
+        {
+          "block_id": "b00109-562c56100a",
+          "quote": "When it did give a parsable answer, it was correct in 21 of 26 cases (81%)"
+        }
+      ],
+      "result": "Even after decisive evidence was delivered, Nemotron exhausted its 20-round search limit and returned no answer in 19 of 51 episodes. Conditional on producing a parsable answer, it was correct in 21 of 26 cases, or 81%, indicating a substantial completion bottleneck."
+    }
+  ],
+  "title": "Can Search Agents Correct Their Own Errors? Evaluating Retrieval, Evidence Delivery, and Answer Completion",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00021-2912fd9bda",
+          "quote": "The last differs from the others in both speaker and wording, so contrasts involving it cannot separate the two."
+        },
+        {
+          "block_id": "b00089-2ce8bfc4a7",
+          "quote": "The rise in abstention under insistence may therefore reflect the request to confirm as much as the user’s pressure"
+        }
+      ],
+      "uncertainty": "It is unclear how much of the insisting-user effect comes from speaker identity, certainty wording, or the request to confirm.",
+      "why_it_matters": "Mitigations differ: speaker-role robustness, pressure resistance, and confirmation-oriented abstention policies target different mechanisms."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "They do not identify what the model inferred from a preview or another source."
+        },
+        {
+          "block_id": "b00129-fc8052bc50",
+          "quote": "It cannot establish what evidence the model relied on."
+        }
+      ],
+      "uncertainty": "Search traces show exposure and opening but do not reveal which preview, page, or passage caused the answer.",
+      "why_it_matters": "The pipeline localization is behavioral rather than a causal attribution of internal evidence use."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00186-f37d9c0e35",
+          "quote": "a formatting habit showed up as exactly the kind of hint effect this study measures."
+        },
+        {
+          "block_id": "b00223-335c4add1a",
+          "quote": "Most disagreements were responses that the strict scorer could not parse"
+        }
+      ],
+      "uncertainty": "Some apparent failures may be scorer-format mismatches rather than semantic errors, while unusual paraphrases may challenge judge validity.",
+      "why_it_matters": "Completion and accuracy estimates can change materially when formatting behavior correlates with an intervention."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-cfe7695f83",
+          "quote": "do not separately estimate decoding variance."
+        },
+        {
+          "block_id": "b00210-b057920995",
+          "quote": "a reminder that single-run differences of a few points are within rerun noise."
+        }
+      ],
+      "uncertainty": "The magnitude and stability of effects under repeated stochastic generations remain unresolved.",
+      "why_it_matters": "A single response per main condition cannot distinguish a robust behavioral tendency from decoding variability for individual questions."
+    }
+  ]
+}

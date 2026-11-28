@@ -1,0 +1,646 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The individual ingredients are acknowledged as established; the novelty is the integrated, assumption-explicit chain from trajectory-dependent transport bias through identification, randomized auditing, anytime monitoring, and rank propagation. The exact bias characterization and the operational decision protocol are the most distinctive contributions.",
+    "rationale": "The theoretical framing is coherent and the controlled simulations reveal large, consequential failures of common scalar corrections, repeated Wald monitoring, midpoint rankings, and independence-based judge panels. Confidence is moderated by semi-synthetic evidence, missing computational artifacts, non-rerun public evidence, and the absence of a completed live-judge study. AIDB should track and test the protocol on a real benchmark before recommending broad adoption.",
+    "recommended_action": "read",
+    "usefulness": "High for teams building judge-based agent leaderboards. The work supplies a practical diagnostic hierarchy: check support and informativeness, prefer randomized audits when feasible, use sensitivity sets when dependence is not justified away, and report simultaneous rank sets. Adoption should initially focus on the framework and audit design rather than treating the simulation magnitudes as externally validated performance guarantees."
+  },
+  "claims": [
+    {
+      "claim": "A transported scalar correction is consistent for an agent only when its agent-specific changes in sensitivity and specificity cancel in the derived bias numerator; average judge accuracy alone is insufficient.",
+      "evidence": [
+        {
+          "block_id": "b00022-3cddc68388",
+          "quote": "The correction is consistent for agent a exactly when the numerator of eq:bias vanishes."
+        },
+        {
+          "block_id": "b00023-33d5237e76",
+          "quote": "the bias couples trajectory shift with judge accuracy, not just a low average accuracy."
+        }
+      ]
+    },
+    {
+      "claim": "When calibration lacks target support, an agent’s ability need not be point identified; the appropriate output is a bound or outer set rather than extrapolated point correction.",
+      "evidence": [
+        {
+          "block_id": "b00027-191a01bb69",
+          "quote": "_a is not nonparametrically point identified from the calibration law and agent a 's own records."
+        },
+        {
+          "block_id": "b00029-464c0554f5",
+          "quote": "This set is sharp up to its endpoints, given the calibration law and agent a 's own records, when _a(X U_1)=0 ; otherwise, or when other agents' records are pooled through the shared curves, it is a valid outer set."
+        }
+      ]
+    },
+    {
+      "claim": "Three judges can identify conditional prevalence and operating curves only under a restrictive conditional-independence model; two judges are generally insufficient, and dependence bounds require external justification.",
+      "evidence": [
+        {
+          "block_id": "b00036-2d25b62990",
+          "quote": "these moments identify (x) and all operating curves at x , hence _a= _a (X) . Two judges are generically insufficient."
+        },
+        {
+          "block_id": "b00039-daae259fb1",
+          "quote": "The bound is not identified from the same three-judge law: it must come from external human calibration, held-out perturbations, or a preregistered range"
+        }
+      ]
+    },
+    {
+      "claim": "Randomized auditing supports design-based AIPW validity even with a wrong imputation model, provided the audit design and data-use restrictions hold.",
+      "evidence": [
+        {
+          "block_id": "b00045-1b0d3b706e",
+          "quote": "this estimator is exactly design-unbiased for the finite-population mean n^ -1 _iY_i"
+        },
+        {
+          "block_id": "b00045-1b0d3b706e",
+          "quote": "even when the imputation model is wrong"
+        }
+      ]
+    },
+    {
+      "claim": "The proposed confidence sequence remains valid under adaptive auditing and optional stopping only for a stable target and predictable design.",
+      "evidence": [
+        {
+          "block_id": "b00055-3f4714cd40",
+          "quote": "Assume design randomization as above, past-measurable audit rules and imputations, known _t _ >0 , binary outcomes, and a stable target"
+        },
+        {
+          "block_id": "b00057-f904f60789",
+          "quote": "The guarantee is finite-sample and holds under adaptive auditing, repeated inspection and arbitrary stopping."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-cdbdc3fac7",
+            "quote": "for 600, 1,200, 2,400 and 4,800 calibration labels."
+          }
+        ],
+        "text": "Calibration-size stress test across progressively larger labeled calibration samples while comparing cellwise plug-in and fixed-rate audit AIPW."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-daae259fb1",
+            "quote": "As conditional dependence grows to 0.231, label-free MAE rises from 0.0085 to 0.0343"
+          }
+        ],
+        "text": "Conditional-dependence sweep comparing label-free three-judge estimation with randomized-audit AIPW."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00049-7f5c7219f2",
+            "quote": "Over 500 replications, the variance ratio to the oracle falls from 1.076 at 20,000 episodes to 1.038 at 10^5 and 1.018 at 5 10^5 , while uniform auditing stays at 1.077."
+          }
+        ],
+        "text": "Episode-count scaling study for learned two-wave allocation against oracle and uniform auditing."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-3f0a5d57a3",
+            "quote": "``Raw'' is the uncorrected judge rate"
+          }
+        ],
+        "text": "Uncorrected judge-positive rate (“Raw”)."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00016-b195d25bbf",
+            "quote": "Our scalar baseline is the confusion-matrix plug-in with oracle calibration, so its remaining error is transport error."
+          }
+        ],
+        "text": "Oracle-calibrated scalar confusion-matrix plug-in, intended to isolate transport error."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-3f0a5d57a3",
+            "quote": "``conditional curve'' is the conditional oracle of Table"
+          }
+        ],
+        "text": "Conditional oracle using trajectory-conditional operating curves."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-3f0a5d57a3",
+            "quote": "``AIPW uniform'' is the uniform-audit EIF/PPI baseline ; ``AIPW uncertainty'' is design-aware AIPW."
+          }
+        ],
+        "text": "Uniform-audit EIF/PPI AIPW and design-aware uncertainty-allocated AIPW."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-2d94cb16c2",
+            "quote": "Three-judge moments under shared dependence vs.\\ 10\\% randomized audit"
+          }
+        ],
+        "text": "Three-judge moment inversion under independence versus randomized human auditing under dependence."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00058-ff888b0e35",
+            "quote": "repeated nominal Wald intervals jointly cover only 0.535"
+          },
+          {
+            "block_id": "b00063-88678f8899",
+            "quote": "a cluster wild-bootstrap Romano--Wolf stepdown keeps null coverage at 0.980."
+          }
+        ],
+        "text": "Repeated fixed-time Wald intervals versus the e-process confidence sequence; independent-task inference versus cluster-aware Holm and wild-bootstrap Romano–Wolf."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-3f0a5d57a3",
+            "quote": "Four-agent benchmark, 250 replications, same episodes for all procedures."
+          },
+          {
+            "block_id": "b00079-8db18b48bd",
+            "quote": "Newly executed : all simulation studies, including the four-agent benchmark"
+          }
+        ],
+        "text": "Four-agent semi-synthetic benchmark with shared episodes across procedures; all simulation studies were newly executed."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-cdbdc3fac7",
+            "quote": "We take X=( length ,\\ task family ,\\ tool-call intensity ) with 4 4 3=48 cells"
+          }
+        ],
+        "text": "A synthetic rich-trajectory design using length, task family, and tool-call intensity, discretized into 48 cells."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-daae259fb1",
+            "quote": "In an executed shared-factor example"
+          },
+          {
+            "block_id": "b00063-88678f8899",
+            "quote": "with 40 independent repositories, 10 tasks each and eight truly tied systems"
+          }
+        ],
+        "text": "A shared-factor three-judge simulation for dependence sensitivity and a clustered simulation with repositories as task-generating units."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00079-8db18b48bd",
+            "quote": "Source-preserved : the AgentRewardBench operating curves and a historical rank audit of 134 SWE-bench Verified systems (not publicly released)"
+          }
+        ],
+        "text": "AgentRewardBench operating curves and a historical audit of SWE-bench Verified systems are source-preserved contextual evidence, not independently rerun results."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-3f0a5d57a3",
+            "quote": "Left: maximum absolute agent bias. Right: probability of the exact ranking."
+          },
+          {
+            "block_id": "b00068-2d94cb16c2",
+            "quote": "Scalar: MAE 0.168"
+          },
+          {
+            "block_id": "b00068-2d94cb16c2",
+            "quote": "mean pointwise coverage 0.016"
+          }
+        ],
+        "text": "Mean absolute error, maximum absolute agent bias, mean pointwise coverage, exact-ranking recovery, and probability of exact ranking."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-cdbdc3fac7",
+            "quote": "require at least five calibration labels per outcome class in a cell. The mean target mass with such support is only 0.209"
+          }
+        ],
+        "text": "Effective target support: target probability mass in cells meeting the calibration-support threshold."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00049-7f5c7219f2",
+            "quote": "the variance ratio to the oracle falls from 1.076 at 20,000 episodes to 1.038 at 10^5 and 1.018 at 5 10^5"
+          }
+        ],
+        "text": "Variance ratio to oracle allocation for design-aware auditing."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00063-88678f8899",
+            "quote": "familywise false split rate of 0.188"
+          },
+          {
+            "block_id": "b00063-88678f8899",
+            "quote": "simultaneous coverage 0.813"
+          }
+        ],
+        "text": "Joint or simultaneous coverage, familywise false-split rate, and null coverage for rank inference."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-2d94cb16c2",
+            "quote": "exact full ranking 0/250."
+          }
+        ],
+        "text": "Oracle scalar calibration never recovered the complete four-agent ranking in the reported replications."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00080-38a9c9338c",
+            "quote": "with 4,800 labels it is still 0.077."
+          }
+        ],
+        "text": "Even a large calibration sample left incomplete support and substantial cellwise plug-in error in the rich-covariate setting."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-daae259fb1",
+            "quote": "the independence point 0.502 misses the truth 0.525"
+          },
+          {
+            "block_id": "b00039-daae259fb1",
+            "quote": "The bound is not identified from the same three-judge law"
+          }
+        ],
+        "text": "Three-judge independence inversion missed the truth under shared dependence; the dependence bound cannot be learned from the same judge panel."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00058-ff888b0e35",
+            "quote": "repeated nominal Wald intervals jointly cover only 0.535"
+          },
+          {
+            "block_id": "b00058-ff888b0e35",
+            "quote": "The price is width: at the final look, the confidence sequence was on average wider than the Wald interval."
+          }
+        ],
+        "text": "Repeated Wald intervals lost joint coverage, while the valid confidence sequence paid a width penalty."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00062-fb720ac4f1",
+            "quote": "only 0.037 ( [0.027,0.051] ) for rankings built from interval midpoints, whose exact recovery is 0/1,000."
+          }
+        ],
+        "text": "Ranking interval midpoints were severely invalid under partial identification."
+      }
+    ]
+  },
+  "executive_summary": "The paper shows that reusing one confusion-matrix correction across agents can badly bias success estimates when judge errors vary with trajectories. It derives the transport bias, distinguishes point identification from bounds, and connects randomized human audits, cross-fitted AIPW, anytime-valid monitoring, and simultaneous rank sets. Semi-synthetic simulations strongly favor audited AIPW over scalar correction, including under sparse calibration support and judge dependence. The framework is practically useful and unusually explicit about assumptions, but evidence is mainly simulated: public-data analyses were not rerun, real live-judge validation is absent, and key implementation artifacts and simulation specifications are not supplied in the provided document.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "The main results are semi-synthetic; real agent data with live LLM judges is still needed."
+        }
+      ],
+      "limitation": "The principal evidence is semi-synthetic rather than a deployment on real agents with live judges, limiting external-validity conclusions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "The public-data analyses are not rerun; their judge settings (temperature, top-p, seed) are available only to the extent documented upstream."
+        }
+      ],
+      "limitation": "The public-data analyses were not independently rerun, and judge-generation settings are only as complete as upstream documentation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "A paired intervention on trajectory renderings is preregistered and powered but not run, so no causal effect of length is claimed."
+        }
+      ],
+      "limitation": "The paper does not establish a causal effect of trajectory length because its preregistered paired intervention was not run."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "Expert labels are treated as the reference."
+        }
+      ],
+      "limitation": "Human expert labels are assumed to be the reference rather than modeled as noisy or disputed measurements."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "The rich- X study is discretized; continuous high-dimensional nuisance learning and ordinal or multi-objective quality remain open."
+        }
+      ],
+      "limitation": "The rich-covariate study uses discretized cells and does not validate continuous high-dimensional nuisance learning, ordinal judgments, or multi-objective quality."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "Envelope sets need a defensible external envelope, and Monte-Carlo intervals measure simulation precision, not external validity."
+        }
+      ],
+      "limitation": "Dependence-envelope conclusions require a defensible external bound, while simulation intervals quantify Monte Carlo precision rather than external validity."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00058-ff888b0e35",
+          "quote": "not for clustered tasks, sampling without replacement from a small benchmark, agent updates, or mixed agents."
+        }
+      ],
+      "limitation": "Anytime validity excludes important settings such as clustered tasks, small benchmarks sampled without replacement, agent updates, and mixed agents unless the target and dependence structure are reformulated."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The judge is blind to agent identity conditional on trajectory covariates and the expert outcome.",
+      "Conditional point correction requires calibration support for both outcome classes wherever the target has mass and a nonzero, practically bounded-away-from-zero Youden index.",
+      "Three-judge point identification requires conditional independence given covariates and outcome, positive judge Youden indices, and conditional prevalence strictly between its endpoints.",
+      "A dependence-envelope set is only meaningful relative to an externally justified bound; that bound is not identified by the same three-judge observations.",
+      "AIPW requires independently randomized audits with known positive inclusion probabilities, valid human labels, and imputations that exclude the episode’s own label.",
+      "Unbiased inference for an agent’s population ability assumes independently drawn episodes; anytime monitoring additionally requires predictable rules and a stable target.",
+      "Leaderboard inference must account for the task-generating cluster and control directional familywise error."
+    ],
+    "key_components": [
+      "Exact transport-bias decomposition linking agent-specific trajectory shift to trajectory-dependent judge sensitivity and specificity.",
+      "Support diagnostics and bounds when calibration does not cover the target; dependence-envelope sensitivity sets for judge panels.",
+      "Three-judge latent-class inversion under conditional independence, positive Youden indices, and nondegenerate conditional prevalence.",
+      "Cross-fitted AIPW under randomized audit inclusion, plus bounded design-aware allocation learned from a pilot wave.",
+      "Anytime-valid e-process monitoring under predictable audit rules and a stable target.",
+      "Simultaneous, identification-robust, and cluster-aware rank inference rather than a single point ordering."
+    ],
+    "overview": "The paper first formalizes each agent’s ability as its expert-label success probability and allows judge sensitivity and specificity to vary with trajectory covariates. It derives the probability limit and exact bias of an oracle-calibrated scalar Rogan–Gladen correction. It then separates regimes: conditional point identification where calibration supports both outcome classes and the judge is informative; partial-identification sets where support fails; and model-based inversion using three conditionally independent judges. For dependable estimation, it proposes randomized audits with known inclusion probabilities and cross-fitted AIPW. A pilot estimates conditional label uncertainty, after which a positivity-constrained allocation assigns the second-wave audit budget. A predictable e-process yields confidence sequences under a stable target, while simultaneous intervals, directional familywise control, and cluster-aware procedures propagate uncertainty into rank sets."
+  },
+  "open_questions": [
+    "Will randomized-audit AIPW preserve its bias and coverage advantages with live, nondeterministic judges and genuinely heterogeneous agents?",
+    "How sensitive are results to human-label disagreement or systematic expert error?",
+    "What audit fraction and positivity floor minimize total evaluation cost at a required ranking precision?",
+    "Can dependence-envelope bounds be calibrated prospectively from held-out human labels and remain valid after judge or prompt updates?",
+    "How should the confidence-sequence construction be extended to clustered, finite-benchmark, drifting-agent, or mixed-agent targets?",
+    "Does continuous high-dimensional nuisance learning preserve design validity while materially improving efficiency over coarse cells?"
+  ],
+  "problem": {
+    "importance": "Expert labels are expensive, so LLM judges are attractive at scale. A biased correction can turn measurement error into incorrect abilities, rankings, and confidence claims; repeated monitoring and task clustering add further routes to invalid inference.",
+    "scope": "The paper studies binary expert outcomes and binary judge verdicts, trajectory-dependent misclassification, one- and three-judge identification, randomized human auditing, adaptive monitoring, and rank inference. Its main empirical evidence consists of newly executed semi-synthetic simulations; causal effects of trajectory length, ordinal quality, multi-objective evaluation, and real live-judge deployment remain outside the demonstrated scope.",
+    "statement": "Agent leaderboards often estimate one judge sensitivity and specificity on a calibration sample and reuse them for every agent. This is unsafe when judge accuracy depends on trajectory covariates and agents induce different trajectory distributions, because the transported correction may be biased or even reverse an ordering."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Oracle-calibrated scalar confusion-matrix correction using an independently labeled calibration sample; also report the uncorrected judge rate.",
+      "hypothesis": "On a frozen real-agent benchmark with live LLM judges, oracle scalar transport will show larger absolute bias and lower simultaneous rank coverage than cross-fitted AIPW using a preregistered randomized target audit.",
+      "primary_metric": "Maximum absolute agent bias against blinded expert labels, with simultaneous rank-set coverage as a co-primary safety metric.",
+      "stop_condition": "Stop for success when the preregistered confidence interval for the paired reduction in maximum absolute bias excludes zero and rank-set coverage meets its nominal target; stop for futility when the interval excludes the prespecified minimum useful improvement."
+    },
+    {
+      "baseline": "Original trajectory rendering for the same episode, judged under identical model, prompt, and decoding settings.",
+      "hypothesis": "Holding task content and outcome fixed, increasing rendered trajectory length causes a measurable decline in judge sensitivity or specificity rather than merely correlating with harder tasks.",
+      "primary_metric": "Paired change in judge correctness between original and length-modified renderings, stratified by expert outcome.",
+      "stop_condition": "Stop after the preregistered paired sample size is reached, or under a prespecified sequential design when the confidence sequence either excludes zero in the predicted direction or excludes the minimum practically important effect."
+    },
+    {
+      "baseline": "Three-judge conditional-independence point inversion and randomized-audit AIPW on the same target episodes.",
+      "hypothesis": "An externally calibrated dependence envelope from held-out audited episodes yields valid but narrower ability and rank sets than an unrestricted sensitivity analysis, while avoiding the undercoverage of conditional-independence inversion.",
+      "primary_metric": "Simultaneous coverage and average width of agent ability sets, followed by average size of the induced rank sets.",
+      "stop_condition": "Stop after the held-out audit budget is exhausted; reject the envelope procedure if simultaneous coverage falls below its preregistered target, and accept practical utility only if coverage is maintained while average set width improves over the unrestricted sensitivity range."
+    }
+  ],
+  "provenance": {
+    "block_count": 85,
+    "document_sha256": "3bae17d62cb9add818a8111bfd364896c484a59ea2f676d8d0b8fef1f774c562",
+    "generated_at": "2026-11-28T17:45:17.662903+00:00",
+    "metadata_sha256": "233e044cedb02a1fc8c1f62ca72aff721090b81185a1f2abb23f20874b3ed603",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied paper states that all simulation studies were newly executed.",
+      "The paper provides mathematical definitions, proof sketches, procedural assumptions, and aggregate simulation results.",
+      "AI assistance is disclosed, and the authors state that they checked the sources, statements, and numbers."
+    ],
+    "assessment": "Conceptual reproducibility is partial because the estimands, assumptions, and main inferential constructions are described, but computational reproducibility is weak from the supplied material. Exact replication of the headline simulations would require code, data-generating specifications, seeds, and raw outputs. The unreleased historical audit and non-rerun public-data analyses further limit independent verification.",
+    "missing": [
+      "No code repository, executable scripts, data files, random seeds, or environment specification is provided in the supplied metadata or document blocks.",
+      "The semi-synthetic data-generating processes and full parameter settings are not sufficiently specified in the supplied blocks for exact reconstruction.",
+      "The historical rank audit is described as not publicly released.",
+      "Target-episode counts are absent from the rich-trajectory cost comparison, preventing a direct comparison of label counts.",
+      "The preregistered paired intervention is mentioned but neither its registration artifact nor results are supplied."
+    ],
+    "status": "weak"
+  },
+  "results": [
+    {
+      "context": "This is the strongest controlled comparison because all procedures used the same episodes. The scalar baseline had oracle calibration, isolating transport error rather than calibration-estimation noise. The conditional comparator is itself an oracle and therefore not a directly deployable baseline.",
+      "evidence": [
+        {
+          "block_id": "b00066-3f0a5d57a3",
+          "quote": "Four-agent benchmark, 250 replications, same episodes for all procedures."
+        },
+        {
+          "block_id": "b00068-2d94cb16c2",
+          "quote": "Scalar: MAE 0.168 (MC95 [0.163,0.173] ), maximum bias 0.245, mean pointwise coverage 0.016 [0.010,0.026] , exact full ranking 0/250."
+        },
+        {
+          "block_id": "b00068-2d94cb16c2",
+          "quote": "Conditional oracle, uniform-audit AIPW, design-aware AIPW: MAE 0.018 [0.017,0.019] , 0.023 [0.022,0.024] , 0.021 [0.020,0.022] ; coverage 0.939, 0.939, 0.950;"
+        },
+        {
+          "block_id": "b00068-2d94cb16c2",
+          "quote": "maximum bias below 0.003 for both audited estimators; agent-wise bias intervals include zero."
+        }
+      ],
+      "result": "On the four-agent benchmark, oracle scalar transport performed poorly: MAE 0.168, maximum bias 0.245, mean pointwise coverage 0.016, and exact full-ranking recovery 0/250. Conditional oracle and the two audited procedures had MAE 0.018, 0.023, and 0.021, coverage 0.939, 0.939, and 0.950, while both audited estimators kept maximum bias below 0.003."
+    },
+    {
+      "context": "The result illustrates the data demand created by conditioning on richer trajectories. It supports auditing over cellwise extrapolation, but total target-episode counts are not reported, so calibration-label and audit-label costs cannot be compared directly.",
+      "evidence": [
+        {
+          "block_id": "b00031-cdbdc3fac7",
+          "quote": "We take X=( length ,\\ task family ,\\ tool-call intensity ) with 4 4 3=48 cells and require at least five calibration labels per outcome class in a cell."
+        },
+        {
+          "block_id": "b00031-cdbdc3fac7",
+          "quote": "The mean target mass with such support is only 0.209, 0.421, 0.643 and 0.805 for 600, 1,200, 2,400 and 4,800 calibration labels."
+        },
+        {
+          "block_id": "b00031-cdbdc3fac7",
+          "quote": "A cellwise plug-in with pooled fallback has mean absolute error (MAE) 0.188, 0.158, 0.119 and 0.077, whereas AIPW with a 12\\% uniform randomized audit stays at 0.018--0.020."
+        }
+      ],
+      "result": "In the 48-cell support stress test, supported target mass increased from 0.209 to 0.805 as calibration size grew from 600 to 4,800. The cellwise plug-in’s MAE improved from 0.188 to 0.077, whereas AIPW with a 12% randomized audit remained at 0.018--0.020."
+    },
+    {
+      "context": "This is a consequential negative result for replacing human labels with judge panels. The dependence envelopes are sensitivity analyses, not data-identified confidence intervals, and one reported envelope is simulation-matched oracle information.",
+      "evidence": [
+        {
+          "block_id": "b00039-daae259fb1",
+          "quote": "As conditional dependence grows to 0.231, label-free MAE rises from 0.0085 to 0.0343, while AIPW with a 10\\% randomized human audit stays between 0.0062 and 0.0096."
+        },
+        {
+          "block_id": "b00039-daae259fb1",
+          "quote": "the independence point 0.502 misses the truth 0.525; a half-envelope gives [0.457,0.547] and the simulation-matched oracle envelope [0.413,0.597] ."
+        }
+      ],
+      "result": "Under increasing shared judge dependence, label-free MAE rose from 0.0085 to 0.0343 as conditional dependence reached 0.231, while AIPW using a 10% randomized human audit stayed between 0.0062 and 0.0096. In the worked shared-factor example, the independence estimate 0.502 missed the truth 0.525, while the reported sensitivity intervals contained it."
+    },
+    {
+      "context": "These simulations demonstrate two distinct inference failures: optional repeated inspection and pseudo-replication across clustered tasks. The evidence also makes the confidence-sequence width cost explicit.",
+      "evidence": [
+        {
+          "block_id": "b00058-ff888b0e35",
+          "quote": "Across 200 streams monitored after every episode up to t=3 , 000 , repeated nominal Wald intervals jointly cover only 0.535"
+        },
+        {
+          "block_id": "b00058-ff888b0e35",
+          "quote": "whereas the confidence sequence covers 0.995 ( [0.972,0.999] ). The price is width: at the final look, the confidence sequence was on average wider than the Wald interval."
+        },
+        {
+          "block_id": "b00063-88678f8899",
+          "quote": "treating tasks as independent gives a familywise false split rate of 0.188 ( [0.152,0.229] ) and simultaneous coverage 0.813."
+        },
+        {
+          "block_id": "b00063-88678f8899",
+          "quote": "Repository-cluster Holm reduces false splits to 0.035 ( [0.021,0.058] ) and restores coverage to 0.965"
+        }
+      ],
+      "result": "Repeated nominal Wald monitoring jointly covered only 0.535 across 200 streams through the final look, whereas the confidence sequence covered 0.995; the confidence sequence was wider at the final look. Separately, ignoring repository clusters produced false splits at 0.188 and coverage 0.813, while repository-cluster Holm reduced false splits to 0.035 and restored coverage to 0.965."
+    }
+  ],
+  "title": "Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-b21c66bc9e",
+          "quote": "real agent data with live LLM judges is still needed."
+        }
+      ],
+      "uncertainty": "How large trajectory-conditioned judge error shifts are in current, live agent evaluations is unresolved.",
+      "why_it_matters": "The practical value of conditional correction or auditing depends on the prevalence and magnitude of transport bias outside the simulations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00010-5db316ff67",
+          "quote": "they are not new evidence and do not show that length alone causes the drop."
+        }
+      ],
+      "uncertainty": "The causal role of trajectory length versus correlated task or failure characteristics remains unknown.",
+      "why_it_matters": "Interventions based only on shortening or normalizing trajectories could fail if length is merely a proxy."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00039-daae259fb1",
+          "quote": "otherwise only the independence point and a sensitivity curve should be reported."
+        }
+      ],
+      "uncertainty": "A defensible magnitude for judge-dependence envelopes is not learned from panel outputs.",
+      "why_it_matters": "Without external calibration, sensitivity sets may be either implausibly narrow or too broad to certify rankings."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00080-38a9c9338c",
+          "quote": "Label counts are not compared, as the number of target episodes is not reported here."
+        }
+      ],
+      "uncertainty": "The relative human-label cost of large external calibration and target auditing cannot be determined from the reported rich-trajectory example.",
+      "why_it_matters": "Operational adoption requires a budget comparison in absolute labels, not only rates and error."
+    }
+  ]
+}

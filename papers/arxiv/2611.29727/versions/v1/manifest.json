@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "article.html": {
+      "available": true,
+      "bytes": 157735,
+      "cached": false,
+      "error": null,
+      "fetched_at": "2026-11-28T17:37:21.347047+00:00",
+      "mime_type": "text/html",
+      "name": "article.html",
+      "path": ".aidb/artifacts/arxiv/2611.29727/v1/article.html",
+      "sha256": "b30184f0ec903e4b409df1f7174becc977ea9b32384edda488b0acbe1a9b2156",
+      "status": 200,
+      "url": "https://arxiv.org/html/2611.29727v1"
+    },
+    "paper.pdf": {
+      "available": true,
+      "bytes": 252875,
+      "cached": false,
+      "error": null,
+      "fetched_at": "2026-11-28T17:37:22.465723+00:00",
+      "mime_type": "application/pdf",
+      "name": "paper.pdf",
+      "path": ".aidb/artifacts/arxiv/2611.29727/v1/paper.pdf",
+      "sha256": "601b4bd6d80e2954b493c33cac899e8071667f4311c352a2f49031971bbe7c66",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2611.29727v1"
+    }
+  },
+  "base_id": "2611.29727",
+  "extraction": {
+    "block_count": 80,
+    "document_jsonl_sha256": "13e81eaf76c1658b6ac6389f84bbaaa752bb7dea2c114a27d16296c05e0ef9e3",
+    "document_markdown_sha256": "656eb2eee5c24d30feabef8a19ec0a651467eeba6460045c9926a9ab631e4332",
+    "extracted_at": "2026-11-28T17:37:22.487912+00:00",
+    "extractor_version": 1,
+    "source_format": "html"
+  },
+  "html_usable": true,
+  "path_key": "2611.29727",
+  "pipeline_version": 1,
+  "policy": "normal",
+  "schema_version": 1,
+  "source": "arxiv",
+  "summary": {
+    "analysis_sha256": "59f126a2147a6b7a3b431faeb15416d94121d392a912f2a2aaf895772b85a2ff",
+    "document_jsonl_sha256": "13e81eaf76c1658b6ac6389f84bbaaa752bb7dea2c114a27d16296c05e0ef9e3",
+    "generated_at": "2026-11-28T17:38:53.725055+00:00",
+    "metadata_sha256": "2dc3af7096d925369dcb354df130033e7f2e06083a6b42d17ffdb0b508e3207e",
+    "pipeline_version": 1,
+    "profile": "deep",
+    "prompt_sha256": "753fcae4b2a63db5542a73036bb295579dfa0096727f5dbedfc8c87462265258",
+    "provider": "codex-exec:configured-default",
+    "schema_sha256": "8c703ea226fda477d6522236d796e523af9dc6dc2110cbf27fa7b645a7487ecd",
+    "status": "ai-draft",
+    "summary_sha256": "ab947dba43b34150b5afa43bdafef18c6bd6b837da317b0c55d8ae3cf07744d5"
+  },
+  "updated_at": "2026-11-28T17:38:53.728940+00:00",
+  "version_id": "2611.29727v1",
+  "version_tag": "v1"
+}

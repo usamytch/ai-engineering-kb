@@ -1,0 +1,45 @@
+{
+  "abstract": "Real editing requests describe a look, not the steps to reach it, so an agent that serves them must judge how much of each tool the look takes. Existing benchmarks do not measure this: their tasks either state the tools and values, or leave the amount open and are scored by VLM judges that pass more than half of half- and triple-strength results. We introduce GoldiBench, a benchmark of 500 editing tasks in five professional applications (darktable, RawTherapee, GIMP, Inkscape, Blender), solvable by writing a program or by operating the GUI. Each task pairs a START image with a TARGET rendered from a hidden program, so the amount is fixed by a known target; the agent's edit is re-rendered and compared with TARGET, and the same task is posed with the tools and values, the tools only, or the goal only, separating operation from effect judgement. Across 25 open, GUI and closed models, agents operate well (99-100% with programs from 4B up when told the values) but fall off a cliff when they must judge the amount: given only the tools, the best model passes 19% of the tasks with programs and 33% through the GUI, and scale does not close the gap. Manuals barely help; the measured TARGET-START difference more than doubles the pass rate, but the same difference shown as an image does not for open models. Allowed four renders, agents almost always stop after the first; forced to compare, the strong models double their pass rate. Agents know the tools, but neither read nor check the amount.",
+  "arxiv_id": "2611.31590v1",
+  "authors": [
+    "Wang Yang",
+    "Xinpeng Li",
+    "Yanyan Zhang",
+    "Chaoda Song",
+    "Shouren Wang",
+    "Debargha Ganguly",
+    "Vikash Singh",
+    "Chuang Ma",
+    "Xiaoran Cai",
+    "Kai Ye",
+    "Xiaotian Han",
+    "Vipin Chaudhary"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2611.31590v1",
+  "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.CL",
+    "cs.SE"
+  ],
+  "comment": "20 pages. Project page: https://uservan.github.io/GoldiBench",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2611.31590v1",
+  "latest_seen_version": 1,
+  "paper_id": "2611.31590",
+  "paper_version_id": "2611.31590v1",
+  "published": "2026-11-23T21:37:22+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "GoldiBench: Right Tools, Wrong Amount -- Benchmarking Agents on Effect Judgement in Professional Editing",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-23T21:37:22+00:00",
+  "url": "https://arxiv.org/abs/2611.31590v1"
+}

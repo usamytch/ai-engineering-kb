@@ -1,0 +1,636 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High at the systems-integration level: the paper combines a GPU-friendly lossless KV code with allocator-aware capacity realization in external tiers and the GPU pool, direct paged decompression, fused decode attention, and asynchronous transfer scheduling. Related lossless compressors cover subsets of this path, but the paper positions LoomKV as an end-to-end hierarchy-wide design.",
+    "rationale": "The controlled comparisons, capacity-equivalence controls, ablations, second workload, and exactness tests make the central mechanism credible. A watch recommendation rather than immediate adoption reflects missing artifacts, single-node H800 concentration, an unavailable internal trace, untested distributed modes, and pool-backend constraints. A reproducible release and cross-hardware validation could justify adoption.",
+    "recommended_action": "watch",
+    "usefulness": "High for long-context, multi-turn, and agent-serving deployments whose bottleneck is measurable cache capacity. The operating-regime guidance is actionable: tier mode for external misses, pool mode for GPU queues or dual pressure, and no compression when capacity is ample. Near-cliff gains are substantial, but applicability depends on workload reuse, supported shapes, and hardware."
+  },
+  "claims": [
+    {
+      "claim": "The paper claims that lossless compression addresses two distinct capacity bottlenecks without changing stored KV bits.",
+      "evidence": [
+        {
+          "block_id": "b00007-1d368a22c8",
+          "quote": "First, external cache capacity determines how much previously computed KV can be retained for reuse."
+        },
+        {
+          "block_id": "b00007-1d368a22c8",
+          "quote": "Second, GPU KV capacity limits how many long requests can run concurrently."
+        },
+        {
+          "block_id": "b00048-2db82728c2",
+          "quote": "Compression preserves every bit of the stored KV."
+        }
+      ]
+    },
+    {
+      "claim": "The paper claims that compressed external tiers are capacity-equivalent to proportionally larger raw tiers.",
+      "evidence": [
+        {
+          "block_id": "b00143-7d6457f095",
+          "quote": "A compressed cache tier behaves like a raw tier with 1.4× its capacity—the inverse of the 0.71 stored ratio."
+        },
+        {
+          "block_id": "b00149-860a34e5b3",
+          "quote": "Replotting every run by raw-equivalent DRAM plus SSD bytes (dividing tier mode’s physical bytes by 0.709 on Qwen3 and 0.707 on GLM-4) collapses both modes onto a single curve on both models."
+        }
+      ]
+    },
+    {
+      "claim": "The paper claims that pool mode turns compression into usable GPU token capacity while preserving fixed-size page-table management.",
+      "evidence": [
+        {
+          "block_id": "b00066-59787cdaa6",
+          "quote": "Pool mode preserves the engine’s fixed-size page-table layout so GPU memory management stays unchanged"
+        },
+        {
+          "block_id": "b00155-f4f9f36742",
+          "quote": "Pool mode fits 1.31–1.34× as many KV tokens in the same GPU budget"
+        }
+      ]
+    },
+    {
+      "claim": "The paper distinguishes exact tier-mode output preservation from pool mode’s numerically accurate but differently rounded attention.",
+      "evidence": [
+        {
+          "block_id": "b00170-6d87b7abbc",
+          "quote": "greedy decoding outputs with compressed tiers match raw-tier outputs by SHA-1 hash"
+        },
+        {
+          "block_id": "b00171-a1e50cfd10",
+          "quote": "Because the fused kernel accumulates attention outputs in a different floating-point summation order from FA3, final logits differ only at rounding precision"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00131-1bc3622c56",
+            "quote": "two-level 3+3 (3.20 bits/high byte) beats every alternative"
+          },
+          {
+            "block_id": "b00131-1bc3622c56",
+            "quote": "Panel (b) justifies per-head codebooks"
+          }
+        ],
+        "text": "Code-design ablation compares two-level coding with ZipServ, a single-level escape code, ALP-RD, and SplitZip-style coding, and studies codebook granularity."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00153-d306eeb63a",
+            "quote": "replacing exact-length allocation with 0.90-size fixed slots shrinks L1 gain to 1.11× and drops 640 GB goodput from 13.5 to 8.4 req/min."
+          }
+        ],
+        "text": "Exact-length allocation ablation shows that fixed slots fail to convert the full byte saving into cache capacity."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00138-2bf4d766f7",
+            "quote": "with one load buffer, every PCIe copy waits for the prior decompression"
+          },
+          {
+            "block_id": "b00138-2bf4d766f7",
+            "quote": "Rotating four load buffers cuts latency to 90 ms"
+          }
+        ],
+        "text": "Load-buffer ablation tests synchronization hiding under GPU contention."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00161-d1a95d8ad5",
+            "quote": "Shared-budget pages yield 1.38× raw blocks—versus 1.33× if reserving the worst-case 2 KB per record and 1.42× for ideal zero-slack packing."
+          }
+        ],
+        "text": "GPU-page allocation compares shared budgets, worst-case reservation, and ideal packing."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00119-78dbf4af1f",
+            "quote": "The raw BF16 baseline runs unmodified LMCache; the lossy baseline configures vLLM with uncompressed FP8 KV"
+          }
+        ],
+        "text": "Unmodified LMCache with raw BF16 KV; uncompressed FP8 KV as a lossy capacity baseline."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00119-78dbf4af1f",
+            "quote": "benchmark LoomKV’s kernels against SplitZip, ExANS, and three nvCOMP compressors (ANS, Bitcomp, LZ4), and compare offline sizes with ZipServ and ZipFusion."
+          }
+        ],
+        "text": "Kernel baselines: raw copy, SplitZip, ExANS, nvCOMP ANS, Bitcomp, LZ4, plus offline-size comparisons with ZipServ and ZipFusion."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00140-f8bcb0214f",
+            "quote": "compares our fused BF16 decode kernel against FA3"
+          },
+          {
+            "block_id": "b00140-f8bcb0214f",
+            "quote": "and FlashInfer [16] at full GPU clock."
+          }
+        ],
+        "text": "FA3 and FlashInfer for pool-mode decode-attention timing and FA3 for numerical comparison."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00120-e26adb2537",
+            "quote": "replaying the 393 Claude Code sessions of cc-traces [24] as session trees with subagents and recorded think times"
+          },
+          {
+            "block_id": "b00120-e26adb2537",
+            "quote": "prompts reach 254K tokens (median 89K)."
+          }
+        ],
+        "text": "AgentX replay of cc-traces: session trees with subagents and recorded think times; the primary end-to-end workload."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00166-df04e7642b",
+            "quote": "This trace replays an internal AI IDE service open-loop over three hours (5,098 requests at 0.47 req/s; mean prompt 68K, p99 192K; mean output 505 tokens)"
+          }
+        ],
+        "text": "A production-derived internal AI IDE open-loop trace used as the second workload."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00127-9dd8e675e8",
+            "quote": "Across all nine models, LoomKV stores BF16 KV at 0.70–0.71 of its raw size"
+          },
+          {
+            "block_id": "b00129-025168770f",
+            "quote": "prose, source code, Chinese chat, math, synthetic needles, and random tokens at 0.706–0.709 BF16"
+          }
+        ],
+        "text": "Compression-ratio evaluation over nine Qwen, Llama, and GLM models, plus domain and long-context probes."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00171-a1e50cfd10",
+            "quote": "End-to-end accuracy agrees on GSM8K [32] and 32K–128K RULER [33] multi-key needles and five-hop variable tracking"
+          }
+        ],
+        "text": "GSM8K and RULER tasks used to compare pool-mode accuracy with FA3 and lossy FP8 KV."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00121-a8bbb49a6b",
+            "quote": "goodput (requests/min meeting engine TTFT ≤2 s and inter-token latency (ITL) ≤40 ms), hit rate (share of prompt tokens served from cache), and throughput (prompt tokens/s)."
+          },
+          {
+            "block_id": "b00157-04e701ff2c",
+            "quote": "Wait /s"
+          }
+        ],
+        "text": "Goodput, engine TTFT, inter-token latency, hit rate, prompt throughput, queue length, and running-request count."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00133-116ec999b9",
+            "quote": "TABLE II: Stored Ratio and Throughput (Raw-Equivalent GB/s)"
+          }
+        ],
+        "text": "Stored ratio and raw-equivalent compression/decompression throughput for kernel evaluation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00137-32d9cdd3cf",
+            "quote": "Table II benchmarks single-GPU throughput with byte-for-byte verification."
+          },
+          {
+            "block_id": "b00171-a1e50cfd10",
+            "quote": "against an FP64 reference, mean absolute decode error matches FA3"
+          },
+          {
+            "block_id": "b00171-a1e50cfd10",
+            "quote": "within one standard error, paired McNemar p≥0.42"
+          }
+        ],
+        "text": "Byte-level verification, output hashes, mean absolute decode error against an FP64 reference, task accuracy, and paired statistical testing."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00174-6fb8929e89",
+            "quote": "When raw tiers and the raw pool already hold the working set without queueing, compression adds no capacity benefit and costs up to 2.2% of throughput."
+          }
+        ],
+        "text": "Compression offers no capacity benefit when raw tiers and the raw pool already fit the working set, and it can reduce throughput."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00140-f8bcb0214f",
+            "quote": "only 1×32K rises to 1.23×"
+          },
+          {
+            "block_id": "b00141-4771e01d9c",
+            "quote": "On FP8 KV, however, the fused kernel loses its lead at the cap (0.98–1.15× FlashInfer and 1.21–1.30× FA3 above 32K tokens)."
+          }
+        ],
+        "text": "One pool-kernel shape is slower than FlashInfer, and FP8 pool mode loses its kernel lead at the power cap."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00161-d1a95d8ad5",
+            "quote": "Raw LMCache is omitted at 28 GB because its runs stalled"
+          },
+          {
+            "block_id": "b00161-d1a95d8ad5",
+            "quote": "a vLLM small-pool scheduling artifact."
+          }
+        ],
+        "text": "Raw LMCache at the tighter GPU budget was omitted because runs stalled, limiting the completeness of that comparison."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00137-32d9cdd3cf",
+            "quote": "LZ4 finds no byte-level matches in interleaved BF16 (ratio 1.0005, stored raw)."
+          }
+        ],
+        "text": "LZ4 produced essentially no compression on the tested interleaved BF16 representation."
+      }
+    ]
+  },
+  "executive_summary": "LoomKV is a lossless KV-cache compression system for external DRAM/SSD tiers and the GPU pool, integrated with LMCache and unmodified vLLM. Its calibrated code stores BF16 KV at about 70–71% of raw size across nine models. Controlled AgentX experiments show capacity equivalence: compressed tiers follow the performance curve of raw tiers enlarged by the inverse stored ratio, while compressed GPU pages increase usable token capacity. Gains are large near cache-capacity and concurrency cliffs, but compression adds up to 2.2% throughput cost when capacity already suffices. Evidence is unusually broad for a systems paper, including end-to-end workloads, kernel comparisons, ablations, repeats, and accuracy checks. Adoption confidence remains moderated by single-node H800-only evaluation, untested distributed architectures, constrained pool-mode shapes, and absent release artifacts in the supplied material.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "Our evaluation covers single-node serving at TP 1 and TP 2 over PCIe."
+        },
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "Pipeline and expert parallelism, multi-engine shared cache servers, multi-head latent attention (MLA), and FP4 KV remain untested"
+        }
+      ],
+      "limitation": "The evaluation is restricted to single-node PCIe serving and low tensor-parallel degrees; distributed cache-server and broader parallelism behavior is unknown."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "Pool mode’s current backend supports BF16 and FP8 KV, 128-dimension heads, GQA group sizes up to 8, and 128-token blocks."
+        }
+      ],
+      "limitation": "Pool mode currently supports a narrow set of KV formats and attention shapes, limiting immediate portability."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "FP8 pool mode yields limited end-to-end gain"
+        },
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "shared pages must be sized for the hardest-to-compress layer (0.906 ratio versus 0.838 mean)"
+        },
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "the FP8 fused kernel runs slower than FA3 at the power cap."
+        }
+      ],
+      "limitation": "FP8 pool-mode gains are structurally constrained by worst-layer page sizing and slower fused attention under the tested power cap."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00118-3a4369bfec",
+          "quote": "The server has 1 TB of DRAM, 15 TB of SSD, and two H800 GPUs (80 GB, 700 W)."
+        },
+        {
+          "block_id": "b00118-3a4369bfec",
+          "quote": "Unless noted, we serve Qwen3-30B-A3B-Instruct at TP 2"
+        },
+        {
+          "block_id": "b00118-3a4369bfec",
+          "quote": "alongside GLM-4-9B-Chat-1M"
+        }
+      ],
+      "limitation": "The main end-to-end evidence uses one server configuration dominated by H800 GPUs, two principal models, and two long-context workloads; generalization to other accelerators, shorter prompts, and other serving stacks is unresolved."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00048-2db82728c2",
+          "quote": "The fused attention kernel uses a different summation order from the original backend, so its outputs may differ slightly due to floating-point rounding"
+        }
+      ],
+      "limitation": "Pool mode does not promise bit-identical results relative to FA3; it changes floating-point accumulation order and therefore requires backend validation."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Model-specific static codebooks remain representative after calibration; the paper tests domain and context-length stability but does not prove it for arbitrary models or distribution shifts.",
+      "Capacity benefits require saved bytes to reduce allocator reservations; exact-length objects or shared-budget pages are therefore integral rather than incidental optimizations.",
+      "Tier and pool modes should be selected from the active bottleneck: external-cache misses, an internal engine queue, both, or neither.",
+      "The main capacity-equivalence conclusions assume the tested LMCache/vLLM allocation, eviction, write-through, and scheduling behavior."
+    ],
+    "key_components": [
+      "A two-level fixed-width code with per-head, per-layer K/V codebooks calibrated offline from one forward pass; raw fallback bounds worst-case storage.",
+      "TileStream separates byte classes into streams and adds grouped tile indexes so GPU warps can independently restore records directly into paged engine memory.",
+      "Exact-length tier allocation converts variable compressed lengths into actual DRAM/SSD capacity without changing byte-based eviction or prefetch policy.",
+      "FragPack orders values by tensor-core consumer fragments, pools variable-length budgets across GPU-page records, and maintains overflow plus a record map.",
+      "A fused pool-mode kernel stages records asynchronously, decompresses into registers, and immediately feeds tensor-core attention operations.",
+      "Deferred store-length readback and rotating GPU load buffers prevent handler-thread synchronization and GPU scheduling waits from serializing cache traffic."
+    ],
+    "overview": "LoomKV uses a static, calibrated per-head codebook. For BF16, it stores the low byte verbatim and encodes the high byte through a two-level fixed-width escape code. Tier mode uses TileStream records, exact-length DRAM/SSD objects, warp-parallel decompression directly into scattered GPU pages, and asynchronous length/read pipelines. Pool mode uses FragPack records packed into smaller shared-budget GPU pages and a fused kernel that decompresses into registers while computing decode attention."
+  },
+  "open_questions": [
+    "Will the authors release the LoomKV implementation, kernel code, codebook generator, run configurations, and raw measurement logs?",
+    "How does LoomKV perform on other GPU generations, interconnects, CPU architectures, SSD devices, and power limits?",
+    "Can pool mode support additional head dimensions, block sizes, MHA, MLA, pipeline parallelism, and expert parallelism without losing its capacity or latency advantage?",
+    "What monitoring policy should automatically choose among tier mode, pool mode, and disabled compression without oscillation near a capacity cliff?",
+    "How often must codebooks be recalibrated after model fine-tuning or serving-distribution changes, and what fallback rate should trigger recalibration?"
+  ],
+  "problem": {
+    "importance": "Capacity misses force expensive prefill recomputation, while a full GPU pool creates request queues even when external-cache hits are high. A lossless design could expand both resources without model- and task-specific accuracy requalification.",
+    "scope": "The paper targets online KV storage across GPU memory, host DRAM, and SSD. It studies BF16 and FP8 KV, tiered single-node serving, and decode attention, but does not establish results for the distributed and architectural cases listed as untested.",
+    "statement": "LLM serving reuses long prompt prefixes through KV caches, but external-tier capacity determines whether reusable prefixes survive until reuse, while GPU-pool capacity independently limits concurrent long requests. Lossy compression can expand capacity but changes stored KV and may change outputs."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Raw BF16 LMCache/vLLM and LoomKV tier and pool modes on at least two additional GPU generations, using identical AgentX request schedules and matched physical KV budgets.",
+      "hypothesis": "LoomKV’s capacity-equivalence curve remains stable across accelerator generations even if its kernel-speed advantage changes.",
+      "primary_metric": "Goodput plotted against raw-equivalent capacity, accompanied by mean TTFT, prompt throughput, stored ratio, and decompression or fused-attention time.",
+      "stop_condition": "Stop after each configuration has enough repeated runs for a confidence interval narrow enough to distinguish a five-percent goodput difference, or reject the hypothesis if compressed and enlarged-raw curves diverge systematically beyond that margin."
+    },
+    {
+      "baseline": "Always-off, always-tier, and always-pool policies under a workload that transitions among ample capacity, external-tier pressure, GPU-pool pressure, and dual pressure.",
+      "hypothesis": "A runtime controller based on tier hit rate and engine queue length selects the best mode without paying compression overhead in unconstrained regimes.",
+      "primary_metric": "SLO-compliant requests per minute over the entire trace, with mode-switch count and throughput overhead reported as secondary metrics.",
+      "stop_condition": "Stop when all regimes have been visited repeatedly; reject the controller if it underperforms the best static policy by more than five percent overall or causes persistent switching without a bottleneck change."
+    },
+    {
+      "baseline": "Original static codebook, newly domain-calibrated codebook, generic fallback codebook, and raw storage across several fine-tuned checkpoints and adversarial token distributions.",
+      "hypothesis": "Static codebooks calibrated from one short pass remain capacity-safe after model fine-tuning and substantial workload-domain shift.",
+      "primary_metric": "Stored ratio including metadata, alignment, and raw fallback, measured per layer and over complete cache objects.",
+      "stop_condition": "Stop after every checkpoint-domain pair reaches long-context steady state; reject robustness if the original static codebook loses more than two percentage points of stored ratio versus domain calibration or materially increases raw fallback."
+    }
+  ],
+  "provenance": {
+    "block_count": 239,
+    "document_sha256": "e2e284a5120ecbe6d1da8a07e86b64f05f8469b726d6fa79a338c8f93357ab82",
+    "generated_at": "2026-11-28T17:39:47.172682+00:00",
+    "metadata_sha256": "77e7cda4051b6ed04b88ebeec1ff1f4a689a3d2f773c4e8d0ee9f3294a8f1c4a",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Detailed system architecture, record layouts, allocation rules, kernel dataflow, hardware and software versions, workload sizing, metric definitions, and repeat protocol are supplied.",
+      "AgentX and cc-traces are identified in the paper, and the paper states that the inference engine is unmodified vLLM with LMCache integration.",
+      "Tables report end-to-end and microbenchmark configurations, while accuracy checks describe byte verification, hashes, reference errors, and statistical tests."
+    ],
+    "assessment": "The methodological description is strong enough to understand and potentially reimplement the design, and experiment repetition is stated. Independent numerical reproduction is nevertheless only partial because the implementation and several exact inputs are absent from the supplied record.",
+    "missing": [
+      "No source-code repository, implementation archive, build instructions, configuration files, scripts, container image, or commit identifiers are provided in the supplied metadata or document blocks.",
+      "The internal AI IDE trace is not supplied, preventing independent reproduction of the second workload.",
+      "Calibration inputs, generated codebooks, exact request schedules, raw run outputs, confidence data for most comparisons, and energy measurements are not provided as artifacts.",
+      "The supplied material does not state artifact availability or licensing for LoomKV itself."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the central space result. Uniformity across the evaluated Qwen, Llama, and GLM models supports the capacity argument, although model families and hardware remain limited.",
+      "evidence": [
+        {
+          "block_id": "b00128-b3a2c12a49",
+          "quote": "calibrated TileStream records compress BF16 KV tightly and uniformly across all nine Qwen, Llama, and GLM models (0.705–0.709"
+        },
+        {
+          "block_id": "b00128-b3a2c12a49",
+          "quote": "compresses FP8 KV to 0.853–0.873."
+        },
+        {
+          "block_id": "b00128-b3a2c12a49",
+          "quote": "FragPack reaches slightly tighter BF16 ratios (0.700–0.705)"
+        }
+      ],
+      "result": "Across nine evaluated models, calibrated TileStream stores BF16 KV at 0.705–0.709 of raw size; FP8 records span 0.853–0.873, and FragPack BF16 spans 0.700–0.705."
+    },
+    {
+      "context": "The benefit is regime-dependent: it is strongest between the raw and compressed cliffs and tapers where both configurations fit or both miss the working set.",
+      "evidence": [
+        {
+          "block_id": "b00148-305d5ea28b",
+          "quote": "tier mode delivers 2.8–2.9× raw’s goodput at 640 GB and 2.7–3.6× across repeats at 480 GB, cutting mean engine TTFT by 1.9–3.1×"
+        },
+        {
+          "block_id": "b00149-860a34e5b3",
+          "quote": "tier mode at 880 GB physical (1241 raw-equivalent GB, serving 9.3–12.5 req/min across repeats) matches a proportionally enlarged 1231 GB raw control (10.7 req/min)"
+        },
+        {
+          "block_id": "b00148-305d5ea28b",
+          "quote": "Outside the cliff region, gains taper as expected (1.2–1.4× at 800 GB where raw recovers, and 1.3× at 400 GB where neither holds the working set)."
+        }
+      ],
+      "result": "Near LMCache’s external-tier capacity cliff, tier mode provides 2.7–3.6× raw goodput and lowers mean engine TTFT by 1.9–3.1×; raw-equivalent replots and enlarged raw controls support capacity equivalence rather than an unexplained kernel effect."
+    },
+    {
+      "context": "This isolates GPU-pool pressure because all compared runs retain a high external-tier hit rate. The result demonstrates a concurrency benefit, not merely better external caching.",
+      "evidence": [
+        {
+          "block_id": "b00155-f4f9f36742",
+          "quote": "Pool mode fits 1.31–1.34× as many KV tokens in the same GPU budget"
+        },
+        {
+          "block_id": "b00160-d47b611c12",
+          "quote": "Once admission rises to S=12, the raw pool runs out of pages"
+        },
+        {
+          "block_id": "b00160-d47b611c12",
+          "quote": "delivers 1.5× raw’s goodput (matching raw’s best result at S=8)"
+        },
+        {
+          "block_id": "b00160-d47b611c12",
+          "quote": "At S=16, both pools queue, yet pool mode runs 14.0 concurrent requests against raw’s 11.1 and delivers 2.5× its goodput."
+        }
+      ],
+      "result": "With ample external tiers, pool mode raises usable GPU capacity by 1.31–1.34×; at admission 12 it delivers 1.5× raw goodput and matches raw’s best admission-8 result, while at admission 16 it delivers 2.5× raw goodput."
+    },
+    {
+      "context": "This second workload strengthens external validity beyond AgentX, but it remains a single internal trace on the same model and node class.",
+      "evidence": [
+        {
+          "block_id": "b00166-df04e7642b",
+          "quote": "Tier mode nearly restores total hit rate (0.86 vs. 0.87)—cutting mean TTFT by 5.6× and lifting goodput by 1.24×"
+        },
+        {
+          "block_id": "b00166-df04e7642b",
+          "quote": "raising goodput by 1.59× over raw"
+        },
+        {
+          "block_id": "b00166-df04e7642b",
+          "quote": "outperforming even the large raw reference despite having one-third the DRAM and one-quarter the SSD"
+        }
+      ],
+      "result": "On the production-derived AI IDE trace with both levels constrained, tier mode improves goodput by 1.24× and pool mode by 1.59× over raw; pool mode also surpasses the larger raw reference despite using one-third of its DRAM and one-quarter of its SSD."
+    },
+    {
+      "context": "This is consequential operationally: the paper recommends disabling compression when neither capacity level is constrained.",
+      "evidence": [
+        {
+          "block_id": "b00168-06d377c2c3",
+          "quote": "Where raw tiers already hold the working set, compression costs at most 2.2% of throughput."
+        },
+        {
+          "block_id": "b00170-6d87b7abbc",
+          "quote": "greedy decoding outputs with compressed tiers match raw-tier outputs by SHA-1 hash"
+        },
+        {
+          "block_id": "b00171-a1e50cfd10",
+          "quote": "mean absolute decode error matches FA3 (3.1×10−5 vs. 3.1×10−5 on BF16; 3.0×10−5 vs. 5.1×10−4 on FP8"
+        }
+      ],
+      "result": "When raw capacity already suffices, tier compression costs up to 2.2% throughput. Tier mode is bit-exact end to end, whereas pool mode is lossless in storage but only matches the reference attention numerically because its summation order differs."
+    }
+  ],
+  "title": "LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00135-69e2cbff79",
+          "quote": "One H800, Qwen3-30B-A3B KV"
+        },
+        {
+          "block_id": "b00141-4771e01d9c",
+          "quote": "Under sustained AgentX serving, both H800 GPUs sit at their 700 W power cap in over 99% of busy samples."
+        }
+      ],
+      "uncertainty": "Whether the measured compression ratio and fused-kernel advantage persist on other accelerator generations and memory systems.",
+      "why_it_matters": "The design’s benefit depends on balancing reduced bytes against decompression, attention, PCIe, and scheduling costs; those balances are hardware-specific."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00177-841853231e",
+          "quote": "Pipeline and expert parallelism, multi-engine shared cache servers, multi-head latent attention (MLA), and FP4 KV remain untested"
+        }
+      ],
+      "uncertainty": "How capacity equivalence behaves with distributed cache servers, pipeline or expert parallelism, and non-GQA attention forms.",
+      "why_it_matters": "These are common scale-out deployment patterns, and pool mode includes a custom attention backend whose mapping and coordination may require redesign."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00061-a69a1e56da",
+          "quote": "Codebooks remain static after server startup"
+        },
+        {
+          "block_id": "b00061-a69a1e56da",
+          "quote": "calibrates model-specific codebooks offline from a single 1024-token forward pass"
+        }
+      ],
+      "uncertainty": "How robust offline calibration remains under model updates, fine-tunes, unusual activation distributions, or workloads beyond those tested.",
+      "why_it_matters": "A ratio regression can shrink usable capacity or increase raw fallback, and the paper’s static-codebook argument is empirical rather than universal."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00122-dbc0542d42",
+          "quote": "We run every experiment three times and report the median"
+        },
+        {
+          "block_id": "b00117-01678272f8",
+          "quote": "setup details specific to the code microbenchmarks, kernel benchmarks, and the second workload appear in Q1, Q2, and Q5."
+        }
+      ],
+      "uncertainty": "The repeat variability and statistical confidence of the AI IDE improvement are not fully characterized in the supplied blocks.",
+      "why_it_matters": "The trace is the main evidence for simultaneous tier and pool pressure, yet the document reports point comparisons without the repeat protocol stated for the principal experiments."
+    }
+  ]
+}
