@@ -1,0 +1,32 @@
+{
+  "abstract": "Long-horizon software agents store execution traces and later retrieve them with natural-language questions, so the query and the memory are written in different \"languages\". LLM query expansion can bridge this gap, but it costs generation on every query. We study Selective Query-Side Expansion (SQE), which expands a query with hypothetical execution traces and paraphrases only when the top-1 dense retrieval score is low, then fuses all rankings with Reciprocal Rank Fusion. Across 8 resampled memory stores with rebuilt indices (4,000 queries over SWE-smith agent steps), SQE reaches 69.4% Recall@5 while expanding 48% of queries; in a token-measured rerun it uses 55% fewer LLM tokens than always-on expansion. The observed gain over dense retrieval is 0.9 Recall@5 points (95% CI [+0.1, +1.7], Holm-adjusted p=0.092). Recall@1 drops, and the fixed top-1 gate shows no reliable gain over random selection at a similar budget. In an oracle analysis, expansion helps only 5.3% of queries and hurts 4.2%, so a perfect gate for this policy gains at most 5.3 points. We release the memory stores, per-method summaries, and analysis scripts.",
+  "arxiv_id": "2611.40323v1",
+  "authors": [
+    "Salomon Diei"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2611.40323v1",
+  "categories": [
+    "cs.IR",
+    "cs.AI"
+  ],
+  "comment": "9 pages, 5 figures. An earlier version was presented at NAFSIK 2026",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2611.40323v1",
+  "latest_seen_version": 1,
+  "paper_id": "2611.40323",
+  "paper_version_id": "2611.40323v1",
+  "published": "2026-11-30T03:03:01+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-30T03:03:01+00:00",
+  "url": "https://arxiv.org/abs/2611.40323v1"
+}

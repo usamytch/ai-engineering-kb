@@ -1,0 +1,505 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High systems novelty in the supplied record: the paper combines a zero-LLM write path, immutable verifiable storage, deterministic retrieval, explicit version chains, and enterprise isolation in a single executable.",
+    "rationale": "The architecture and audit artifacts are substantial, but the evidence does not justify broad superiority claims: external baselines were not rerun under a shared protocol, reader sensitivity is material, and key failure causes remain unresolved.",
+    "recommended_action": "read",
+    "usefulness": "Potentially high for offline or regulated deployments where write-time model cost, endpoint availability, provenance, and operational footprint are primary constraints. Benchmark evidence is mixed for difficult multi-hop conflict reasoning and adversarial abstention."
+  },
+  "claims": [
+    {
+      "claim": "The central architectural claim is that ingestion can be deterministic and independent of LLM, learned-embedding, and outbound-network calls.",
+      "evidence": [
+        {
+          "block_id": "b00030-55ba87fdc0",
+          "quote": "On every POST /v2/memories/ingest request, LongMemOS executes zero LLM calls, zero learned embedding computations, and zero outbound network calls."
+        }
+      ]
+    },
+    {
+      "claim": "The system preserves immutable source material and supports later integrity verification rather than destructively rewriting history at write time.",
+      "evidence": [
+        {
+          "block_id": "b00031-5981a0ae98",
+          "quote": "Incoming UTF-8 payloads are stored verbatim in an encrypted append-only local ledger."
+        },
+        {
+          "block_id": "b00032-55bcce9b85",
+          "quote": "Any byte-level alteration between commit and verification is detected against the retained digest."
+        }
+      ]
+    },
+    {
+      "claim": "The retrieval design applies authorization and time filtering before candidate scoring or graph traversal.",
+      "evidence": [
+        {
+          "block_id": "b00035-1c3b9808e2",
+          "quote": "Prior to candidate scoring or graph traversal, queries filter strictly by authorized read_scopes, ABAC classification ceilings"
+        }
+      ]
+    },
+    {
+      "claim": "The evaluation protocol uses one frozen engine digest and publishes sanitized judgments for offline recomputation.",
+      "evidence": [
+        {
+          "block_id": "b00051-97d1a78e24",
+          "quote": "All six evaluation sets record the identical frozen engine SHA-256 digest: 6fe5dc92554adaad94128f44d566c826a95f0dedc332d929e6d3e09f3ab6baba."
+        },
+        {
+          "block_id": "b00055-d5de7ed623",
+          "quote": "All 10,957 sanitized predictions, item-level judge scores, and manifests are published"
+        }
+      ]
+    },
+    {
+      "claim": "The authors explicitly limit comparative interpretation because external systems were not rerun under a shared protocol.",
+      "evidence": [
+        {
+          "block_id": "b00060-47cf5c5762",
+          "quote": "we did not rerun external systems under a shared protocol and do not assert controlled head-to-head dominance across mismatched protocols."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00092-513c17d8ab",
+            "quote": "225 items verified byte-identical in Stage-S prompt SHA-256 across both arms"
+          }
+        ],
+        "text": "A paired reader-sensitivity comparison held retrieval outputs fixed across deepseek-v4.1-flash-1017 and gemini-4-carbon on 225 items."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00105-7f3b8ba1c0",
+            "quote": "directly against frozen binary 6fe5dc92 on isolated per-dialogue databases at K∈{20,50,100}"
+          }
+        ],
+        "text": "A recall-depth replay compared K∈{20,50,100} on failed LoCoMo Cat 5 questions."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00063-60d40c0b13",
+            "quote": "Published system-level reference results from original papers (different readers, prompts, and aggregation conventions; not rerun under a shared protocol)."
+          }
+        ],
+        "text": "Published reference results are contextual only: the paper states that readers, prompts, metrics, and aggregation conventions differ and that systems were not rerun under a shared protocol."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00064-4150b04a3e",
+            "quote": "Benchmark Reference System Source Reported Original Metric, Protocol & Scope"
+          }
+        ],
+        "text": "Reported references include GPT-4o Full-Context, Zep, PreCoMem, GPT-5-Chat, GPT-5-mini Full-Ctx, Mem0, Infini Memory-A, Raw-RAG, and MemMachine."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "LongMemEval-S [13] 500"
+          },
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "LongMemEval-M [13] 500"
+          }
+        ],
+        "text": "LongMemEval-S and LongMemEval-M; 500 items each, reusing the same item IDs."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "LoCoMo (Full) [8] 1,986"
+          },
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "BEAM (1M & 10M subsets) [10] 900"
+          },
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "PersonaMem-v2 128k [5] 5,000 Open-ended"
+          },
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "MemoryAgentBench (Full) [3] 2,071"
+          }
+        ],
+        "text": "LoCoMo Full with 1,986 items; BEAM 1M and 10M subsets with 900 items; PersonaMem-v2 128k with 5,000 open-ended items; MemoryAgentBench Full with 2,071 items."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00062-75b4643049",
+            "quote": "477/500 (95.40% accuracy)"
+          },
+          {
+            "block_id": "b00078-923ae3852b",
+            "quote": "90.00% EM, 90.33% token F1"
+          },
+          {
+            "block_id": "b00082-72a1084d4c",
+            "quote": "at R@5 (14.0833% vs. 23.00% at R@10)"
+          },
+          {
+            "block_id": "b00090-a85123f295",
+            "quote": "Write-time LLM / embedding API charges per ingest USD 0.00"
+          }
+        ],
+        "text": "Accuracy, pass rate, mean rubric score, open-ended mean score, SubEM, EM, token F1, Recall@10, Recall@5, latency, memory, and write-time model fee."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00080-cee6966e26",
+            "quote": "Multi-hop conflict resolution remains a clear limitation of our frozen binary"
+          }
+        ],
+        "text": "Multi-hop conflict resolution was 10.00% SubEM, and the paper labels it a clear limitation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00098-e880576400",
+            "quote": "the historical Reader dossier already contained all annotated gold turns for 155 items"
+          },
+          {
+            "block_id": "b00098-e880576400",
+            "quote": "Yet 69 of 156 incorrect answers contained the adversarial distractor string"
+          }
+        ],
+        "text": "The LoCoMo Cat 5 diagnostic found that 69 of 156 incorrect answers contained the distractor string, while 155 of 156 failed items already had all annotated gold turns in the Reader dossier."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00100-9d7ec5cd22",
+            "quote": "macro key-point recall was 35.91%"
+          },
+          {
+            "block_id": "b00100-9d7ec5cd22",
+            "quote": "935 of 2,594 points were recovered (36.04%) and 1,659 were missed"
+          }
+        ],
+        "text": "The MAB long-document summarization slice had 35.91% macro key-point recall and missed 1,659 annotated points."
+      }
+    ]
+  },
+  "executive_summary": "LongMemOS presents a Rust, single-executable memory system with deterministic, zero-LLM, zero-learned-embedding ingestion into encrypted append-only storage. Across five benchmark families and 10,957 evaluations, it reports strong LongMemEval and LoCoMo Cat 1–4 results, but materially weaker LoCoMo Cat 5 and MemoryAgentBench multi-hop conflict resolution. The evaluation is auditable through a frozen engine digest and published judgments, yet external systems were not rerun under a shared protocol, reader models materially affect some outcomes, and causal failure attribution remains unresolved. The strongest evidence supports an engineering contribution around write-path cost, provenance, and deployment simplicity; it does not establish broad controlled superiority over alternative memory systems.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00060-47cf5c5762",
+          "quote": "we did not rerun external systems under a shared protocol"
+        }
+      ],
+      "limitation": "External comparisons are not controlled head-to-head comparisons because the paper uses different readers, prompts, metrics, and aggregation conventions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00095-62f811df57",
+          "quote": "generation quality remains influential on synthesis-heavy tasks and precluding any general claim of reader independence."
+        }
+      ],
+      "limitation": "Reader quality materially affects synthesis-heavy outcomes; the paired study explicitly precludes a general reader-independence claim."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00097-4ad500bf5d",
+          "quote": "exclusive five-way causal counts remain unresolved (null) because definitive attribution requires paired Reader counterfactuals and hop-level annotations."
+        }
+      ],
+      "limitation": "Causal attribution for failures is unresolved because the study lacks paired Reader counterfactuals and hop-level annotations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-7f3b8ba1c0",
+          "quote": "latency and downstream Reader score deltas were not recorded in this replay"
+        }
+      ],
+      "limitation": "The recall-depth replay measured coverage only and did not establish latency or downstream answer-quality gains."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00055-d5de7ed623",
+          "quote": "We explicitly distinguish offline verification of published judgments and aggregate scores from independent replay of unpublished raw prompt transcripts."
+        },
+        {
+          "block_id": "b00057-2d39b53f2d",
+          "quote": "719 of 10,957 published prediction lines (6.56%, 1,347 localized lexical spans) carry conservative [redacted] masks"
+        }
+      ],
+      "limitation": "Public export contains redacted free-text prediction spans, and published verification is distinct from replay of unpublished raw prompt transcripts."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The supplied benchmark judgments and published manifests are sufficient for offline aggregate verification.",
+      "The reported frozen engine digest identifies the evaluated implementation.",
+      "Benchmark-specific reader and judge configurations are accepted as the paper’s evaluation protocol; cross-paper comparisons are contextual rather than controlled.",
+      "The paper’s deterministic write path is the relevant cost boundary for its USD 0 write-time model-charge claim."
+    ],
+    "key_components": [
+      "Zero-LLM, zero-learned-embedding, zero-network write path.",
+      "Encrypted append-only local ledger with UTF-8 boundary splitting, monotonic sequence numbers, timestamps, and SHA-256 verification.",
+      "Mandatory scope and classification pre-filtering before retrieval scoring or graph traversal.",
+      "Multi-path deterministic retrieval with a lightweight graph index and optional semantic plugin interface.",
+      "Explicit supersedes chains and optional off-path asynchronous consolidation.",
+      "UAMP v0.2.0 data-plane integration, idempotency, strong commit visibility, and isolated administrative control plane."
+    ],
+    "overview": "LongMemOS separates deterministic ingestion from retrieval, version resolution, and optional asynchronous consolidation. Incoming turns are stored verbatim in encrypted append-only storage; retrieval uses deterministic lexical, structural, temporal, and cross-lingual paths."
+  },
+  "open_questions": [
+    "Can LongMemOS match or exceed strong external systems under identical readers, prompts, metrics, and aggregation rules?",
+    "Does deeper retrieval improve end-task accuracy on LoCoMo Cat 5 and MemoryAgentBench CR-MH?",
+    "Can the system resolve multi-hop conflicts without introducing write-time model calls or unacceptable latency?",
+    "How do access-control, snapshot, and supersedes-chain guarantees behave under concurrent multi-agent workloads?",
+    "What is the complete reproducibility boundary for raw prompts, model versions, judge behavior, and redacted outputs?"
+  ],
+  "problem": {
+    "importance": "The stated enterprise requirements include offline operation, local data residency, access scoping, immutable provenance, and lower ongoing inference cost.",
+    "scope": "The paper evaluates one frozen LongMemOS binary across five public benchmark families, six evaluation sets, and system-efficiency and reader-sensitivity studies. It does not provide shared-protocol reruns of external systems.",
+    "statement": "The paper addresses long-horizon enterprise agent memory where facts, preferences, and policies evolve across multi-session histories. It identifies write-time model calls, lossy rewriting, deployment footprint, and auditability as system-level challenges."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Frozen LongMemOS at K=20 with the same reader, prompts, and benchmark items.",
+      "hypothesis": "Increasing retrieval depth from K=20 to K=100 improves final answer accuracy on LoCoMo Cat 5 and MemoryAgentBench CR-MH without unacceptable latency.",
+      "primary_metric": "End-task accuracy or SubEM, with P95 retrieval latency as a secondary metric.",
+      "stop_condition": "Stop if the primary metric does not improve by at least 3 percentage points, or if P95 retrieval latency increases by more than 2x."
+    },
+    {
+      "baseline": "Current frozen-binary retrieval and version-resolution path.",
+      "hypothesis": "A bounded deterministic two-hop traversal improves MemoryAgentBench CR-MH while preserving single-hop conflict resolution.",
+      "primary_metric": "CR-MH SubEM, with CR-SH SubEM as a non-regression metric.",
+      "stop_condition": "Stop if CR-MH does not improve by at least 10 percentage points or CR-SH falls by more than 2 percentage points."
+    },
+    {
+      "baseline": "The paper’s deepseek-v4.1-flash-1017 reader configuration.",
+      "hypothesis": "Holding retrieval fixed, reader model choice explains a measurable share of variance in PersonaMem-v2 and MemoryAgentBench scores.",
+      "primary_metric": "Paired per-item score difference and bootstrap confidence interval across a preregistered multi-reader sample.",
+      "stop_condition": "Stop if the confidence interval for the reader effect includes zero and the absolute paired mean difference is below 1 percentage point."
+    }
+  ],
+  "provenance": {
+    "block_count": 129,
+    "document_sha256": "884af63e4c54a59b14676b2427c86798d0b84c7e73be048f094d5e8a983e3e64",
+    "generated_at": "2026-12-04T11:27:36.799212+00:00",
+    "metadata_sha256": "1d185737a9a6b6906ceed88f4bd6a9ed6b0b1d9e033d629f6edbee788df94be5",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Frozen engine digest and benchmark execution metadata.",
+      "10,957 sanitized predictions, item-level scores, and manifests.",
+      "Offline verifier and manifest digest.",
+      "UAMP v0.2.0 specification.",
+      "Published diagnostic failure analysis."
+    ],
+    "assessment": "The published kit supports offline verification of judgments and aggregates, but not full end-to-end reproduction of every model-mediated stage or controlled baseline comparison.",
+    "missing": [
+      "Independent replay of unpublished raw prompt transcripts.",
+      "Full public release of per-item multi-reader ablations.",
+      "Definitive causal annotations for retrieval, synthesis, abstention, and version propagation.",
+      "A shared-protocol rerun of external baseline systems."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "History-length comparison.",
+      "evidence": [
+        {
+          "block_id": "b00066-5132c0bc7b",
+          "quote": "LongMemOS achieves 95.40% (477/500) on LongMemEval-S"
+        },
+        {
+          "block_id": "b00066-5132c0bc7b",
+          "quote": "92.40% (462/500) on LongMemEval-M"
+        }
+      ],
+      "result": "LongMemOS achieved 95.40% on LongMemEval-S and 92.40% on LongMemEval-M, using the same 500 item IDs and a substantially longer history for M."
+    },
+    {
+      "context": "The Category 5 gap is a consequential within-benchmark weakness.",
+      "evidence": [
+        {
+          "block_id": "b00085-55e4239eb6",
+          "quote": "LongMemOS scores 86.61% overall (1,720/1,986)"
+        },
+        {
+          "block_id": "b00085-55e4239eb6",
+          "quote": "92.86% across Categories 1–4 (1,430/1,540: Cat 1"
+        },
+        {
+          "block_id": "b00085-55e4239eb6",
+          "quote": "65.02% on Category 5 adversarial questions (290/446)"
+        }
+      ],
+      "result": "On LoCoMo, the overall score was 86.61%, with 92.86% on Categories 1–4 and 65.02% on adversarial Category 5."
+    },
+    {
+      "context": "The distribution was concentrated toward high scores, but weaker slices remained for neutral preferences and knowledge queries.",
+      "evidence": [
+        {
+          "block_id": "b00068-499030b77b",
+          "quote": "LongMemOS achieves a mean score of 75.92% (3,796.0/5,000) and a pass rate (≥0.5) of 80.36% (4,018/5,000)."
+        },
+        {
+          "block_id": "b00068-499030b77b",
+          "quote": "65.42% (3,271/5,000) achieve high scores ≥0.9"
+        }
+      ],
+      "result": "PersonaMem-v2 128k produced a 75.92% mean score, 80.36% pass rate, and 65.42% high-score rate."
+    },
+    {
+      "context": "This is the clearest benchmark evidence of uneven capability across conflict-reasoning regimes.",
+      "evidence": [
+        {
+          "block_id": "b00078-923ae3852b",
+          "quote": "LongMemOS scores 91.00% SubEM (91/100; 90.00% EM, 90.33% token F1)"
+        },
+        {
+          "block_id": "b00080-cee6966e26",
+          "quote": "LongMemOS scores 10.00% SubEM (10/100; 10.00% EM, 11.45% token F1)."
+        }
+      ],
+      "result": "MemoryAgentBench showed strong single-hop conflict resolution at 91.00% but very weak multi-hop conflict resolution at 10.00%."
+    },
+    {
+      "context": "The result supports a retrieval-coverage hypothesis, not a demonstrated end-task improvement.",
+      "evidence": [
+        {
+          "block_id": "b00105-7f3b8ba1c0",
+          "quote": "Annotated turn coverage increased monotonically from 76.250% (122/160 at K=20) to 83.125% (133/160 at K=50) and 88.125% (141/160 at K=100)"
+        },
+        {
+          "block_id": "b00105-7f3b8ba1c0",
+          "quote": "latency and downstream Reader score deltas were not recorded in this replay"
+        },
+        {
+          "block_id": "b00105-7f3b8ba1c0",
+          "quote": "we replayed all 156 failed LoCoMo Cat 5 questions"
+        }
+      ],
+      "result": "A paired recall-depth replay increased annotated LoCoMo Cat 5 turn coverage from 76.250% at K=20 to 88.125% at K=100, but the replay did not record downstream reader score deltas."
+    }
+  ],
+  "title": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00095-62f811df57",
+          "quote": "generation quality remains influential on synthesis-heavy tasks"
+        }
+      ],
+      "uncertainty": "How much of the reported benchmark performance comes from the memory system versus the configured reader and judge models.",
+      "why_it_matters": "Reader sensitivity can change measured outcomes and weakens attribution to the memory subsystem."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-7f3b8ba1c0",
+          "quote": "This replay measured turn-level coverage only"
+        }
+      ],
+      "uncertainty": "Whether increasing retrieval depth improves final answer quality rather than only evidence coverage.",
+      "why_it_matters": "The replay showed coverage gains but did not measure downstream score changes."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00102-7ca9ccac78",
+          "quote": "the respective causal contributions of retrieval, synthesis, and version propagation remain unmeasured."
+        }
+      ],
+      "uncertainty": "Which component causes multi-hop conflict-resolution failures.",
+      "why_it_matters": "Engineering priorities differ if the bottleneck is retrieval, synthesis, or version propagation."
+    }
+  ]
+}

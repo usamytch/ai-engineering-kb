@@ -1,0 +1,31 @@
+{
+  "abstract": "With the spread of generative AI, AI systems are becoming not only information generators but also information intermediaries that search for, retrieve, and transform information on the Web and social media before providing it to humans or other AI systems. In this AI-to-AI information circulation, repeated summarization, translation, and regeneration may make the provenance chain to the original source difficult to trace. This study reexamines the existing concept of information laundering from the perspective of an AI-mediated information ecosystem and focuses on the difficulty of tracing derivation relationships to a common root through AI-based information transformation. We present a threat model for an intentional provenance laundering attack, in which an attacker generates and redistributes multiple derivatives of a single item of information so that downstream AI systems recognize them as independent sources. A small-scale evaluation using three LLMs and ten cases also showed that, when common-root provenance was not provided, some LLMs assessed multiple items derived from the same root as multiple independent sources. We further distinguish this attack from retrieval-augmented generation (RAG) poisoning, indirect prompt injection, and provenance neglect, and discuss provenance-aware retrieval and evaluation using technologies such as C2PA as a possible countermeasure.",
+  "arxiv_id": "2612.00061v1",
+  "authors": [
+    "Kazumasa Omote"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.00061v1",
+  "categories": [
+    "cs.CR"
+  ],
+  "comment": "Accepted for presentation at the 2027 IEEE 45th International Conference on Consumer Electronics (ICCE 2027)",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.00061v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.00061",
+  "paper_version_id": "2612.00061v1",
+  "published": "2026-11-29T22:57:35+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Provenance Laundering in AI-to-AI Information Circulation",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-29T22:57:35+00:00",
+  "url": "https://arxiv.org/abs/2612.00061v1"
+}

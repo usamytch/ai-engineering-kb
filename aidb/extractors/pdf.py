@@ -1,4 +1,4 @@
-"""Optional PDF text fallback using the sandboxable ``pdftotext`` binary."""
+"""Optional PDF text fallback using ``pdftotext`` or ``pypdf``."""
 
 from __future__ import annotations
 
@@ -27,19 +27,26 @@ def extract_pdf(
     """Extract page-anchored blocks without invoking a shell or executing PDF content."""
 
     binary = executable if executable is not None else shutil.which("pdftotext")
-    if not binary:
-        raise PdfExtractionUnavailable(
-            "PDF fallback needs Poppler pdftotext; HTML or TeX extraction was unavailable"
-        )
     path = Path(source).resolve()
-    completed = runner(
-        [binary, "-layout", "-enc", "UTF-8", str(path), "-"],
-        check=True,
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    document = _document_from_text(completed.stdout)
+    if binary:
+        completed = runner(
+            [binary, "-layout", "-enc", "UTF-8", str(path), "-"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        text = completed.stdout
+    else:
+        try:
+            from pypdf import PdfReader
+        except ImportError as error:
+            raise PdfExtractionUnavailable(
+                "PDF fallback needs Poppler pdftotext or pypdf; HTML or TeX extraction was unavailable"
+            ) from error
+        reader = PdfReader(path)
+        text = "\f".join(page.extract_text(extraction_mode="layout") or "" for page in reader.pages)
+    document = _document_from_text(text)
     validate_full_text(document, min_chars=min_chars)
     if output_dir is not None:
         write_document(document, output_dir)

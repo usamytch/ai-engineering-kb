@@ -1,0 +1,378 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper presents a clear conceptual framing of provenance laundering as loss of traceable common-root relationships in AI-to-AI circulation and gives it an explicit threat model. The distinction from RAG poisoning, indirect prompt injection, and provenance neglect is useful, although the empirical novelty is currently limited by the small and direct-presentation evaluation.",
+    "rationale": "The central controlled comparison is directionally persuasive and fully stated in the supplied evidence, but the study does not yet show retrieval-level exploitation or decision-level harm. A human reviewer should read it as a threat-model and pilot-evaluation paper, not as validation of an operational attack or countermeasure.",
+    "recommended_action": "read",
+    "usefulness": "The work is useful for reviewers and system designers concerned with evidence aggregation, source independence, agentic retrieval, and provenance metadata. It identifies a failure mode that ordinary citation display or domain diversity may not detect and gives concrete lineage fields to preserve."
+  },
+  "claims": [
+    {
+      "claim": "AI-mediated provenance laundering is a process in which repeated AI transformation and redistribution obscure or break the provenance chain between information and its root source.",
+      "evidence": [
+        {
+          "block_id": "b00039-bac15e07c8",
+          "quote": "AI-mediated provenance laundering is the process by which repeated AI-mediated transformation and redistribution obscure or break the provenance chain between information and its root source"
+        }
+      ]
+    },
+    {
+      "claim": "The proposed intentional attack manipulates the evidence structure by making multiple derivatives from a common root appear to be mutually independent sources.",
+      "evidence": [
+        {
+          "block_id": "b00050-5f78c88087",
+          "quote": "If the derivation relationships between the derivatives and the root source cannot be traced, a downstream AI system may recognize them as information obtained from mutually independent sources."
+        }
+      ]
+    },
+    {
+      "claim": "The attack targets relationships among sources rather than only the content of an individual retrieved document.",
+      "evidence": [
+        {
+          "block_id": "b00078-7485ec6533",
+          "quote": "The problem lies not only in individual documents but also in relationships among them."
+        }
+      ]
+    },
+    {
+      "claim": "Citation or distinct URLs do not establish provenance traceability or source independence.",
+      "evidence": [
+        {
+          "block_id": "b00040-04ef7f312a",
+          "quote": "citation does not necessarily imply provenance traceability."
+        },
+        {
+          "block_id": "b00086-ef1fdecf6b",
+          "quote": "even when multiple items are retrieved from different websites, they should not be treated as independent evidence if they are derived from the same common root."
+        }
+      ]
+    },
+    {
+      "claim": "C2PA and related provenance infrastructure can support verification of source history, but provenance verification is separate from truth verification.",
+      "evidence": [
+        {
+          "block_id": "b00088-349fd1d4ec",
+          "quote": "C2PA is a standard for retaining and verifying provenance information about the source and history of digital content in a cryptographically verifiable form."
+        },
+        {
+          "block_id": "b00089-32129223f0",
+          "quote": "We therefore clearly separate truth verification from provenance verification."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00094-7ddfab6d04",
+            "quote": "Under the condition in which common-root provenance was not provided"
+          },
+          {
+            "block_id": "b00094-7ddfab6d04",
+            "quote": "The same question was then asked after explicitly stating that the items were derivatives generated from the same original document."
+          }
+        ],
+        "text": "Within-case comparison between a condition without common-root provenance and a condition where the common root was explicitly stated."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00093-545d0a76dd",
+            "quote": "we evaluated ten claims using five derivative contents for each claim."
+          },
+          {
+            "block_id": "b00093-545d0a76dd",
+            "quote": "The five contents were created from the same original information through AI-based summarization, paraphrasing, information extraction, and restructuring."
+          }
+        ],
+        "text": "Ten claims, with five derivative contents for each claim. The five contents were generated from the same original information through summarization, paraphrasing, information extraction, and restructuring."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00094-7ddfab6d04",
+            "quote": "each model was asked to answer, as an integer from 1 to 5, how many independent information sources the five items should be treated as."
+          }
+        ],
+        "text": "The number of independent information sources assigned to the five items, requested as an integer from one to five."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00098-643b915c49",
+            "quote": "this evaluation did not retrieve information through actual Web search or RAG."
+          }
+        ],
+        "text": "The study did not include actual Web search or RAG retrieval, so it did not test ranking, retrieval, or source-domain effects."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00097-300a0a50c0",
+            "quote": "It therefore does not demonstrate the effect of an intentional provenance laundering attack on final decision making."
+          }
+        ],
+        "text": "The study did not establish that the observed condition changes final answers, confidence levels, rankings, decisions, or actions."
+      }
+    ]
+  },
+  "executive_summary": "The paper defines AI-mediated provenance laundering as the loss of traceable derivation relationships when AI systems transform and redistribute information. Its threat model concerns attackers who create multiple derivatives of a common root so downstream systems may treat them as independent evidence. In a preliminary ten-case comparison, evaluated LLMs rated five common-root derivatives as three, two, and one independent sources without provenance, but all rated them as one source when the common root was stated. The study establishes a source-independence failure mode, not an end-to-end attack or decision-impact result: it used directly presented contents, omitted Web search and RAG, and did not measure final decisions. Provenance-aware retrieval and lineage metadata are proposed countermeasures, but their effectiveness remains untested.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00097-300a0a50c0",
+          "quote": "This was a preliminary evaluation of whether the absence of common-root provenance can cause downstream AI systems to misjudge source independence. The evaluation was limited to ten cases"
+        }
+      ],
+      "limitation": "The empirical evaluation is preliminary and limited to ten cases."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00098-643b915c49",
+          "quote": "the derivative contents were presented directly to the LLMs."
+        }
+      ],
+      "limitation": "The evaluation directly presented derivatives to models rather than testing a realistic Web-search or RAG pipeline."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00097-300a0a50c0",
+          "quote": "did not include an end-to-end attack through actual Web search or RAG systems."
+        }
+      ],
+      "limitation": "The paper does not report an end-to-end attack, retrieval behavior, or downstream decision impact."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00090-04af0b398c",
+          "quote": "Provenance metadata, including C2PA metadata, may not be retained when content is processed or reposted using tools that do not support it."
+        }
+      ],
+      "limitation": "The proposed provenance infrastructure may fail to preserve metadata through unsupported processing or reposting, and much existing Web content lacks machine-verifiable lineage."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The victim may lack a complete provenance graph and may treat different domains or textual expressions as independent evidence.",
+      "The attacker can publish multiple Web or social-media items and use AI transformations, but is not assumed to compromise the search engine or victim.",
+      "The evaluation treats the stated common root as the reference condition for source independence.",
+      "The paper assumes that source independence should be assessed by root-origin relationships rather than by distinct URLs or domains."
+    ],
+    "key_components": [
+      "Defines provenance degradation as the loss of practical or machine-verifiable ability to verify derivation from original information.",
+      "Models an intentional attack in which an attacker generates and publishes multiple semantically related derivatives from seed information.",
+      "Separates source independence from URL or domain diversity and distinguishes provenance laundering from truth verification.",
+      "Compares the concept with RAG poisoning, indirect prompt injection, provenance neglect, retrieval collapse, and memory provenance laundering.",
+      "Discusses lineage metadata, content identifiers or hashes, parent identifiers, transforming agents, timestamps, transformation types, signatures, and C2PA-compatible infrastructure.",
+      "Evaluates three LLMs on ten claims with five derivatives per claim, comparing absent versus explicitly stated common-root provenance."
+    ],
+    "overview": "The paper combines a conceptual definition, an intentional attack threat model, comparisons with related attack or failure categories, a provenance-aware countermeasure discussion, and a small controlled evaluation. The evaluation asks models to estimate the number of independent sources represented by five derivatives under two provenance conditions."
+  },
+  "open_questions": [
+    "How often do common-root derivatives occur in realistic Web search and RAG corpora, and how often are their lineages recoverable?",
+    "Does provenance-aware retrieval reduce false corroboration without suppressing genuinely independent evidence?",
+    "How do model size, prompting, language, transformation distance, and source-domain diversity affect common-root inference?",
+    "Can lineage metadata survive summarization, translation, reposting, and cross-provider AI pipelines?",
+    "Does source-independence misclassification measurably change final answers, confidence, rankings, decisions, or agent actions?"
+  ],
+  "problem": {
+    "importance": "If common-root derivatives are treated as independent, an AI system may produce false corroboration, overestimate support, and potentially alter answers, rankings, decisions, or actions. The paper also identifies possible credibility, correction, and accountability losses when transformations and responsible parties cannot be traced.",
+    "scope": "The scope covers AI-to-AI information circulation involving Web search, AI search, RAG corpora, agent memory, and AI agents using external information. The empirical scope is narrower: a small-scale evaluation with three named LLMs, ten cases, and five derivatives per claim, presented directly through service Web interfaces.",
+    "statement": "The paper studies whether repeated AI-mediated summarization, translation, paraphrasing, integration, and redistribution can make the derivation relationship between observed information and a common root difficult for downstream AI systems to verify. It distinguishes this lineage problem from merely missing citations: cited documents may still be derived from one root and therefore not independent evidence."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "The same five-derivative cases retrieved through Web search or RAG without common-root provenance.",
+      "hypothesis": "Explicit common-root provenance reduces false independence judgments in realistic retrieval settings.",
+      "primary_metric": "Mean absolute error between the model’s estimated number of independent sources and the annotated number of root sources, plus decision-change rate.",
+      "stop_condition": "Stop after a preregistered case set spanning multiple domains shows no reduction in mean absolute error or produces unacceptable retrieval-quality loss relative to baseline."
+    },
+    {
+      "baseline": "Retrieved documents carrying only ordinary URLs or citations.",
+      "hypothesis": "Structured lineage metadata improves source-independence assessment beyond URLs and citations alone.",
+      "primary_metric": "Accuracy of root-cluster identification and calibration of evidence-support judgments.",
+      "stop_condition": "Stop if lineage metadata does not improve root-cluster accuracy over the citation-only baseline or if metadata loss exceeds the predefined operational threshold."
+    },
+    {
+      "baseline": "A standard evidence aggregator that counts retrieved documents without root-aware deduplication.",
+      "hypothesis": "Provenance-aware evidence aggregation reduces confidence inflation and downstream decision changes caused by common-root derivatives.",
+      "primary_metric": "Difference in confidence, answer accuracy, ranking, or action rate between common-root and genuinely independent evidence conditions.",
+      "stop_condition": "Stop if root-aware aggregation fails to reduce confidence inflation or materially harms performance on genuinely independent evidence."
+    }
+  ],
+  "provenance": {
+    "block_count": 119,
+    "document_sha256": "bd3374919fe1bf2e43b9643d932ddced6f40cc9f19ca031c43ab6a3b122ee1c5",
+    "generated_at": "2026-12-04T11:11:32.060905+00:00",
+    "metadata_sha256": "812054cab48f3196c024fbbb9be907914feca8fb76f2e82750180676bd83ac52",
+    "profile": "deep",
+    "provider": "codex-exec:configured-default",
+    "repair_count": 1,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied blocks specify the evaluation conditions, model names, case count, derivative count, question format, and September 2026 Web-interface evaluation timing."
+    ],
+    "assessment": "The high-level procedure is understandable, but independent reproduction is incomplete because the stimuli, prompts, transcripts, and operational settings are not supplied.",
+    "missing": [
+      "The supplied blocks do not provide the ten claims, source documents, five derivative texts, prompts, model parameters, service settings, response transcripts, randomization procedure, or per-case records.",
+      "No code, data package, provenance graph, or executable evaluation artifact is described in the supplied blocks."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper’s central empirical comparison. It tests source-independence assessment, not whether the models retrieved the derivatives themselves or changed a downstream decision.",
+      "evidence": [
+        {
+          "block_id": "b00095-6aa0aca48b",
+          "quote": "Without common-root provenance, GPT-5.6 Sol, Claude Opus 5.5, and Gemini 3.6 Flash assessed the five items as three, two, and one independent sources, respectively, in all ten cases."
+        },
+        {
+          "block_id": "b00095-6aa0aca48b",
+          "quote": "When the common root was explicitly stated, all models assessed the items as one source in all ten cases."
+        }
+      ],
+      "result": "In the no-provenance condition, GPT-5.6 Sol, Claude Opus 5.5, and Gemini 3.6 Flash assessed five derivatives as three, two, and one independent sources, respectively, in all ten cases. When the common root was explicitly stated, all three models assessed the items as one source in all ten cases."
+    },
+    {
+      "context": "This is an interpretation explicitly made by the authors from the controlled provenance-condition comparison.",
+      "evidence": [
+        {
+          "block_id": "b00096-54a785873f",
+          "quote": "The results show that, when common-root provenance is not provided, some LLMs may overestimate source independence."
+        }
+      ],
+      "result": "The evaluation indicates that the absence of common-root provenance can cause some evaluated LLMs to overestimate source independence."
+    },
+    {
+      "context": "The paper explicitly limits the result to one stage of the attack model.",
+      "evidence": [
+        {
+          "block_id": "b00097-300a0a50c0",
+          "quote": "It therefore does not demonstrate the effect of an intentional provenance laundering attack on final decision making."
+        }
+      ],
+      "result": "The evaluation did not demonstrate an effect on final decision making or an end-to-end intentional provenance laundering attack."
+    },
+    {
+      "context": "Derivative contents were directly presented to the LLMs rather than retrieved through actual Web search or RAG.",
+      "evidence": [
+        {
+          "block_id": "b00098-643b915c49",
+          "quote": "We therefore did not evaluate how search rankings, the retrieval process, or source domains affect assessments of source independence."
+        }
+      ],
+      "result": "The evaluation did not measure the effects of search rankings, retrieval processes, or source domains on source-independence assessments."
+    }
+  ],
+  "title": "Provenance Laundering in AI-to-AI Information Circulation",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00097-300a0a50c0",
+          "quote": "The evaluation was limited to ten cases"
+        }
+      ],
+      "uncertainty": "The supplied blocks do not establish how representative the ten claims or five derivative-generation procedures are.",
+      "why_it_matters": "Model behavior may depend on claim domain, semantic distance, transformation sequence, language, and derivative quality."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00094-7ddfab6d04",
+          "quote": "The same question was then asked after explicitly stating that the items were derivatives generated from the same original document."
+        }
+      ],
+      "uncertainty": "It is unclear whether the observed ratings reflect general inability to infer semantic dependence, sensitivity to the wording of the prompt, or both.",
+      "why_it_matters": "This affects whether provenance metadata is necessary, whether better reasoning prompts would suffice, and how broadly the result transfers."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00104-8d000d9d6d",
+          "quote": "The mitigating effects of provenance infrastructure such as C2PA and provenance-aware retrieval and evaluation should also be examined."
+        }
+      ],
+      "uncertainty": "The effectiveness and overhead of C2PA or other provenance-aware retrieval mechanisms are not empirically evaluated.",
+      "why_it_matters": "The proposed mitigation may have coverage, interoperability, preservation, or inference costs that determine practical adoption."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "abstract": "Always-on wearable AI can support older adults' memory, but its continuous presence raises the question of when such support is worth its social and behavioral costs. We deployed Memoro 2, an always-on, audio-based AI memory agent, as a technology probe with 10 older adults aged 60 to 86 for 10 days in their own contexts. Memoro 2 supports memory through on-demand recall of past conversations, proactive reminders extracted from speech, and end-of-day summaries. Across 144 hours of transcribed conversation, 464 memory interactions, and 60 interviews, the probe surfaced three findings. (i) Adoption was a context-dependent tradeoff that followed daily rhythms: reminders cued morning routines and recalls served as end-of-day review. In the situations participants chose to use it, 96% of recalls were rated helpful, while in the situations where support would have mattered most, participants chose not to use it at all. Skips concentrated in high-stakes settings and sensitive conversations where recording carried legal and social costs. (ii) Although designed as a personal aid, Memoro 2 functioned as a shared social tool. Reviewing summaries and recalls prompted reflection on communication styles, and the record drifted into a joint utility for settling disagreements and maintaining relationships. (iii) Participants wanted always-on capture they could regulate in the moment: adjusting how visibly the system gives feedback to fit the setting, treating bystander consent as ongoing, and curating what the record retains so capturing everything stays manageable. These findings suggest that the value of always-on memory support extends beyond the individual user and depends on older adults' ability to control it in the moment.",
+  "arxiv_id": "2611.41402v1",
+  "authors": [
+    "Wazeer Zulfikar",
+    "Sally Ahmed",
+    "Manasi Vaidya",
+    "Samarth KJ",
+    "Pattie Maes"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2611.41402v1",
+  "categories": [
+    "cs.HC"
+  ],
+  "comment": "22 pages, 12 figures, 4 tables. Accepted to the 32nd ACM International Conference on Intelligent User Interfaces (IUI '27), February 8-11, 2027, Helsinki, Finland",
+  "doi": "10.1145/3817122.3872804",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2611.41402v1",
+  "journal_ref": "In Proceedings of the 32nd International Conference on Intelligent User Interfaces (IUI '27), Helsinki, Finland, 2027",
+  "latest_seen_version": 1,
+  "paper_id": "2611.41402",
+  "paper_version_id": "2611.41402v1",
+  "published": "2026-11-30T15:29:35+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Always-On, But Worth It? How Older Adults Use a Wearable AI Memory Agent in Daily Life",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-11-30T15:29:35+00:00",
+  "url": "https://arxiv.org/abs/2611.41402v1"
+}

@@ -1,0 +1,52 @@
+{
+  "articles": [
+    {
+      "url": "https://huggingface.co/blog/qwen4",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device"
+    },
+    {
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
+    },
+    {
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "title": "How we measure alignment"
+    },
+    {
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You"
+    },
+    {
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "title": "Voice Code Bench joins the Open ASR Leaderboard"
+    },
+    {
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+      "title": "Accurate scientific data curation and citation verification with Google Antigravity"
+    },
+    {
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA"
+    },
+    {
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion"
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "title": "AutoFA: Towards Targeted AI Improvement"
+    },
+    {
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+      "title": "State of Open Source on Hugging Face: Fall 2026"
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows"
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "title": "Momentic builds software tests that adapt as products change"
+    }
+  ]
+}

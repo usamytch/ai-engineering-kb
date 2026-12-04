@@ -1,0 +1,35 @@
+{
+  "abstract": "Memory-augmented LLM agents leverage historical experiences and contextual knowledge to support robust long-horizon reasoning and interactions. However, existing RL-based memory agents face critical bottlenecks: memory construction often operates on pre-defined structures and isolated sentences or fixed-length chunks, ignoring cross-turn semantic dependencies and leading to severe redundancy and fragmentation. To address these issues, we propose \\textbf{E2Mem}, an efficient evolution paradigm for agentic memory via \\textit{Reasoning within Semantic Boundaries}. E2Mem redefines the basic memory unit from isolated chunks to segments partitioned by semantic boundaries, ensuring semantic continuity and preserving information integrity during memory construction. Building upon these semantic boundaries, we introduce a reasoning-driven memory construction mechanism that empowers agents to autonomously explore optimal memory construction strategies, replacing rigid pre-defined constraints. Finally, reinforcement learning (RL) is integrated to enhance the agent's memory refinement capabilities. Experimental results on the LongMemEval benchmark demonstrate that E2Mem achieves a 2.7$\\times$ context compression ratio, substantially reducing memory cost while still outperforming strong baselines in accuracy (i.e., 4.1\\%$\\sim$47.0\\% gains).",
+  "arxiv_id": "2612.05645v1",
+  "authors": [
+    "Haoyue Zhang",
+    "Zeyu Liu",
+    "Jinghe Zhao",
+    "Hualei Zhang",
+    "Jie Zhang",
+    "Song Guo"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.05645v1",
+  "categories": [
+    "cs.CL"
+  ],
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.05645v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.05645",
+  "paper_version_id": "2612.05645v1",
+  "published": "2026-12-03T13:07:41+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-03T13:07:41+00:00",
+  "url": "https://arxiv.org/abs/2612.05645v1"
+}

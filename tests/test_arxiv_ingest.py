@@ -195,6 +195,13 @@ class FetchTests(unittest.TestCase):
 
 
 class TexExtractionTests(unittest.TestCase):
+    def test_rejects_pdf_returned_by_source_endpoint(self):
+        pdf = b"%PDF-1.3\n" + _tex_source()
+        for source in (pdf, gzip.compress(pdf)):
+            with self.subTest(compressed=source != pdf):
+                with self.assertRaisesRegex(UnsafeArchiveError, "source is a PDF"):
+                    extract_tex(source)
+
     def test_extracts_tar_and_gzip_without_compilation(self):
         tar_bytes = _tar_with({"paper/main.tex": _tex_source(), "paper/notes.txt": b"ignored"})
         document = extract_tex(tar_bytes)

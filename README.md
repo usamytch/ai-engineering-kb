@@ -2,7 +2,7 @@
 
 Практическая база знаний о разработке приложений на foundation models. Структура вдохновлена книгой Chip Huyen *AI Engineering: Building Applications with Foundation Models*, но RAG и агенты вынесены в отдельные, расширенные направления.
 
-**Последнее обновление inbox:** 2026-11-28. [Маршрут чтения и резюме важных работ](inbox/2026-W48/reading-guide.md), [локальный каталог с поиском](inbox/2026-W48/catalog.html), [покрытие источников](inbox/2026-W48/source-audit.md). Инженерные позиции обновляются отдельно от discovery и AI-разборов.
+**Последнее обновление inbox:** 2026-12-04. [Маршрут чтения и резюме важных работ](inbox/2026-W49/reading-guide.md), [локальный каталог с поиском](inbox/2026-W49/catalog.html), [покрытие источников](inbox/2026-W49/source-audit.md). Инженерные позиции обновляются отдельно от discovery и AI-разборов.
 
 ## Зачем эта база
 
@@ -105,8 +105,9 @@ selection и остаются `ai-draft`. Каталог строится тол
 координатор после проверки каждого результата.
 
 Требуется Python 3.10+. Внешние Python-зависимости для основного pipeline не
-нужны. PDF text fallback использует `pdftotext`, если он установлен; обычно
-основным источником служит arXiv HTML, затем безопасно разобранный TeX.
+нужны. PDF text fallback использует `pdftotext` или, при его отсутствии,
+опциональный `pypdf` (`python3 -m pip install pypdf`). Обычно основным
+источником служит arXiv HTML, затем безопасно разобранный TeX.
 
 ```bash
 make week-start                 # inbox/2026-W34/{index.md,manifest.json}

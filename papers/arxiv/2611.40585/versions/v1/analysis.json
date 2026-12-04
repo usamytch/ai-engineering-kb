@@ -1,0 +1,501 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High. The paper combines paired causal controls for silent database drift with premise-level live certificate verification, priced abstention, zero-prior verifier synthesis, and witness-guided action repair.",
+    "rationale": "The evidence is unusually broad and includes controlled comparisons, negative results, ablations, adversarial tests, stochastic shocks, semantic-pool evaluation, multi-seed variance, and cross-architecture validation. Confidence is moderated by simulated APIs, limited full-scale model coverage, proxy baselines, and incomplete artifact-access information.",
+    "recommended_action": "read",
+    "usefulness": "High for systems that reuse memory while interacting with mutable external state, especially where wrong-target actions have irreversible consequences. The strongest practical evidence concerns stale-action reduction, noise specificity, and cost-aware reuse."
+  },
+  "claims": [
+    {
+      "claim": "Silent drift defeats maintenance mechanisms that depend on incoming evidence or explicit drift events; read-time probing is required when the external mutation is not ingested into memory.",
+      "evidence": [
+        {
+          "block_id": "b00008-9a975a9811",
+          "quote": "Under silent environment drift, write-time invalidation never fires because no write arrives"
+        }
+      ]
+    },
+    {
+      "claim": "DCM treats stored notes as warranted beliefs whose reuse depends on live premise validity rather than timeless answers.",
+      "evidence": [
+        {
+          "block_id": "b00012-d74a370061",
+          "quote": "a memory note is reusable only while the minimal environmental premises that warranted its answer or action target still hold in the live world"
+        }
+      ]
+    },
+    {
+      "claim": "The proposed design explicitly trades certificate soundness and probe cost against re-solving cost.",
+      "evidence": [
+        {
+          "block_id": "b00025-667644ca7b",
+          "quote": "DCM certifies the minimal derivation premises of a specific answer or action target, prices verification against re-solving"
+        }
+      ]
+    },
+    {
+      "claim": "The paper distinguishes exact certificates, bounded k-horizon certificates, and a derivation guard against poisoned or self-contradictory notes.",
+      "evidence": [
+        {
+          "block_id": "b00049-f669578c6c",
+          "quote": "Exact Dependency Certificates (𝒟all): C captures the complete sufficient input projection of g"
+        },
+        {
+          "block_id": "b00051-55418db0d8",
+          "quote": "reducing read-time verification to O⁡(k) API calls."
+        },
+        {
+          "block_id": "b00053-79c88cac67",
+          "quote": "a read-time Derivation Guard G⁡(C,a)∈{0,1} checks pure logical entailment"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00173-5b3cf36394",
+            "quote": "(1) DCM-NoCert removes pre-execution certificate verification"
+          },
+          {
+            "block_id": "b00173-5b3cf36394",
+            "quote": "(2) DCM-NoGate disables the static worth table"
+          },
+          {
+            "block_id": "b00173-5b3cf36394",
+            "quote": "(3) DCM-NoGuard disables the write-time completion guard"
+          }
+        ],
+        "text": "DCM-NoCert removes live verification; DCM-NoGate removes static worth gating; DCM-NoGuard removes the write-time completion guard while retaining read-time consistency checking."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00168-23485d9ea1",
+            "quote": "Table 9 evaluates 6 curated multi-hop tasks (4 certificate-bearing: 27e1026_1, 37a8675_1, 50e1ac9_1, 530b157_1; plus 2 high-fanin uncertified controls: 383cbac_1, fac291d_1) across tight (7/12), intermediate (10/15), and standard (15/20) [max_model_calls/max_interactions] budgets."
+          },
+          {
+            "block_id": "b00216-63daa3fde4",
+            "quote": "injecting SQL mutations into items at rank >k so they leapfrog rank 1"
+          }
+        ],
+        "text": "The paper also ablates interaction budgets, exact versus k-horizon verification, runtime versus static gating, semantic-pool collisions, and memory poisoning defenses."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-b48c0c05f3",
+            "quote": "Memoryless Re-Solving (no_memory) pays Csolve every episode regardless of stability."
+          }
+        ],
+        "text": "Memoryless re-solving (no_memory)."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00186-0437c7fdfb",
+            "quote": "Policy Mechanism Class Stable Post (ep4--6) Drift Post (ep4--6)"
+          },
+          {
+            "block_id": "b00212-65f1e6938a",
+            "quote": "Policy Pre Phase Succ Noise Succ (LLM Calls) Post/Global Drift Succ"
+          }
+        ],
+        "text": "Semantic retrieval, version-pinned retrieval_frozen, latest-wins retrieval, reset, TTL policies, oracle_certificate, and DCM ablations."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-e4c17b2e5e",
+            "quote": "It comprises 787 logical tasks materialized into 3,608 runnable world directories"
+          }
+        ],
+        "text": "StaleWorld contains 787 executable tasks and 3,608 runnable or materialized worlds across AppWorld applications, with Main, Transfer, and Held-Out splits."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00010-f1d7ecb0b2",
+            "quote": "paired stable and local-drift arms, two answer-preserving noise arms, a coupled global-drift arm, 200 template-disjoint transfer tasks, and 87 free-form held-out tasks across 29 unseen official templates"
+          }
+        ],
+        "text": "The benchmark includes paired stable/local-drift arms, answer-preserving noise, coupled global drift, template-disjoint transfer, and 29 unseen official templates."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00016-edff8fcfea",
+            "quote": "Across 149,400 evaluated episodes with zero infrastructure errors"
+          }
+        ],
+        "text": "The evaluation reports 149,400 evaluated episodes and zero infrastructure errors."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00123-434b5af0f6",
+            "quote": "We track physical metrics—LLM calls, input/output tokens, environment API calls (api_calls), read-time probe calls (verify_calls)"
+          },
+          {
+            "block_id": "b00044-7407d83f7c",
+            "quote": "we strictly separate lifecycle phases—Cold Start (ep1), Pre-Drift Reuse (ep2--3), Drift Shock (ep4), and Post-Drift Recovery (ep5--6)"
+          }
+        ],
+        "text": "Lifecycle and post-drift accuracy, paired task-level DiD, stale submissions, certificate rejection recall, stale acceptances, wrong-target actions, action success, cost per success, token-dollar cost, wall-clock latency, probe counts, LLM calls, and false suspensions."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00218-a3e01e4657",
+            "quote": "k-Horizon Boundary (k=3) 0/12 (0.0%) 0/6 (0.0%)"
+          },
+          {
+            "block_id": "b00219-7e83f4cf5f",
+            "quote": "Upgrading the verifier to an Exact Complement-Scan restores 18/18 (100.0%) detection"
+          }
+        ],
+        "text": "k-horizon certificates detected 0/18 adversarial out-of-horizon deep jumps; exact complement scans detected 18/18."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00143-36a38ab205",
+            "quote": "does DCM-Core trail retrieval slightly on stationary stable episodes (.807 vs. .834 on Covered-700) and post-drift action completion?"
+          },
+          {
+            "block_id": "b00146-afd1d9bebb",
+            "quote": "DCM-Core sets record=∅, discarding even valid certificates"
+          }
+        ],
+        "text": "DCM-Core underperformed retrieval on stationary stable Covered-700 accuracy, and DCM-Core’s aggressive timeout wiping harmed action performance."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00237-adaacacc7b",
+            "quote": "on drift (V=0) DCM-Core’s clean re-solve slightly outperforms DCM-Repair’s verbose diff block (.380 vs. .340)"
+          }
+        ],
+        "text": "On the smaller Sparse-MoE model, DCM-Repair underperformed DCM-Core under drift, which the paper attributes to sensitivity to juxtaposing outdated and live values."
+      }
+    ]
+  },
+  "executive_summary": "This paper studies silent environment drift: databases and APIs change between agent episodes without changelogs, version signals, or user corrections. It introduces StaleWorld, a paired AppWorld benchmark, and Derivation-Certificate Memory (DCM), which verifies the live premises supporting a remembered answer or action target. Retrieval collapses after drift, while DCM-Core sharply reduces stale reuse and wrong-target actions at lower cost than memoryless re-solving. DCM-Repair further improves recovery through premise diffs and verified trajectory replay; DCM-Auto generalizes to unseen templates. The evidence is broad and includes noise, global drift, poisoning, semantic-pool, stochastic, seed, and architecture tests. Main validity threats are simulated APIs, limited model coverage, proxy baselines, and bounded soundness for compact certificates.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00241-c05d87a515",
+          "quote": "real enterprise APIs introduce network jitter, rate limits, non-idempotent read side effects, and concurrent intra-episode writers not modeled here"
+        }
+      ],
+      "limitation": "The benchmark uses local SQLite/FastAPI microservices rather than production APIs; network jitter, rate limits, non-idempotent reads, and concurrent writers are not modeled."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00243-5481a1de68",
+          "quote": "k-horizon boundary certificates are sound under bounded-rank perturbations (𝒟≤k) rather than arbitrary adversarial SQL edits"
+        },
+        {
+          "block_id": "b00243-5481a1de68",
+          "quote": "an under-constrained synthesized predicate can occasionally miss a secondary premise (3/48 held-out certificates at ep4)"
+        }
+      ],
+      "limitation": "Compact k-horizon certificates are not sound against arbitrary adversarial rank jumps, and DCM-Auto can miss secondary premises."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00249-9ce0ad0bb9",
+          "quote": "full-787 sweeps use Qwen3.8-27B-FP8 at Seed 0, while multi-seed variance (Table 18) and cross-architecture validation on Sparse-MoE Qwen3.6-35B-A3B (Table 19) are conducted on the stratified 100-task P0-100 benchmark"
+        }
+      ],
+      "limitation": "The full benchmark sweep uses one dense Qwen model and seed, while multi-seed and cross-architecture checks use the smaller P0-100 benchmark."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00247-e20aea7a9e",
+          "quote": "Our baselines (retrieval_frozen, reset, DCM-NoCert, DCM-NoGate) isolate the core algorithmic policies of version-pinned caching, outcome-triggered eviction, blind reuse, and unconditional live checking within an identical AppWorld harness, rather than reproducing external multi-agent orchestration codebases"
+        }
+      ],
+      "limitation": "Several prior systems are represented by policy proxies rather than reproduced end-to-end."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The relevant answer or action target can be supported by a sufficiently compact set of read-only environmental premises.",
+      "Read-only probes are safe and their cost can be compared with the cost of re-solving.",
+      "The paired stable and drift arms differ through the specified out-of-band mutation while task, prompt structure, model, and budget remain matched.",
+      "Compact k-horizon certificates are only assumed sound within their stated bounded-perturbation family; arbitrary rank jumps require complement scans.",
+      "The benchmark’s current-world evaluators correctly represent post-mutation task success."
+    ],
+    "key_components": [
+      "StaleWorld uses paired stable and drift arms with audited current-world gold and per-task difference-in-differences.",
+      "DCM-Core uses minimal operator certificates for boundaries, joins, targets, and document contents, plus a read-time derivation guard.",
+      "DCM-Auto synthesizes read-only verifiers from unused solve budget, validates them in a four-layer sandbox, and abstains when checks fail.",
+      "DCM-Repair exposes structured live premise differences and replays verified action trajectories only when surface anchors and action modalities align.",
+      "The cost model compares verification, certificate construction, model calls, tokens, and environment interactions against re-solving."
+    ],
+    "overview": "The method stores a query, answer or action target, optional verified trajectory, and executable read-only premise certificates. At read time, a derivation guard checks internal consistency, then live probes test whether the stored premises still hold. Failed checks trigger abstention or, in DCM-Repair, premise-difference-guided revision."
+  },
+  "open_questions": [
+    "Can certificates be generated and checked robustly when external APIs expose incomplete, paginated, eventually consistent, or permission-dependent views?",
+    "What is the best adaptive policy for selecting exact scans, bounded certificates, or re-solving as dependency fan-in and volatility change online?",
+    "Can DCM-Repair’s diagnostic format be calibrated for smaller or differently trained models without reducing recovery accuracy?",
+    "How should certificate invalidation handle concurrent writers during the same action episode?",
+    "What artifact release and independent replication protocol would verify the reported benchmark hashes and results?"
+  ],
+  "problem": {
+    "importance": "The risk is asymmetric: stale answers may be outdated, whereas stale action targets can cause irreversible external side effects. The paper therefore frames memory maintenance as a cost-sensitive decision among trusting, verifying, and re-solving.",
+    "scope": "The study covers executable multi-application tasks, answer and action targets, local and global drift, answer-preserving noise, adversarial rank jumps, memory poisoning, shared semantic pools, stochastic shocks, multiple seeds, and two Qwen model architectures. It does not establish production performance on live enterprise APIs.",
+    "statement": "The paper addresses agents that reuse memories after external application state changes silently. The central failure is not inaccurate historical memory or poor retrieval, but treating a semantically matching note as currently valid without checking its supporting environmental premises."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Memoryless re-solving, semantic retrieval, DCM-Core, and DCM-Repair under the same API workload and episode budgets.",
+      "hypothesis": "The DCM safety and cost advantages persist under production-like API conditions with latency, rate limits, eventual consistency, and concurrent writers.",
+      "primary_metric": "Post-drift wrong-target action rate, paired DiD, and cost per successful episode.",
+      "stop_condition": "Stop if DCM-Core or DCM-Repair exceeds memoryless re-solving on wrong-target action rate, or if its cost per success is higher without a statistically supported safety improvement."
+    },
+    {
+      "baseline": "Fixed k-horizon DCM-Core, exact complement-scan, and memoryless re-solving.",
+      "hypothesis": "Adaptive selection among k-horizon, exact complement-scan, and re-solving improves the soundness-cost frontier over a fixed certificate policy.",
+      "primary_metric": "Detection recall under adversarial mutations, false-suspension rate under answer-preserving noise, and cost per success.",
+      "stop_condition": "Stop if the adaptive policy fails to improve the Pareto frontier on at least one safety metric without worsening the other primary metrics."
+    },
+    {
+      "baseline": "Original DCM-Repair diagnostic, DCM-Core, and memoryless re-solving on the Sparse-MoE model.",
+      "hypothesis": "A shorter, model-calibrated epistemic diagnostic preserves DCM-Repair’s recovery benefit on smaller models while avoiding its Sparse-MoE drift regression.",
+      "primary_metric": "Post-drift accuracy, action success, wrong-target actions, and cost per success.",
+      "stop_condition": "Stop if the revised diagnostic does not exceed original DCM-Repair’s drift accuracy or increases wrong-target actions on any evaluated task family."
+    }
+  ],
+  "provenance": {
+    "block_count": 305,
+    "document_sha256": "9f90c3ed741e8b9a24b0f606238c817bae63143372bf663ffbc4366935719773",
+    "generated_at": "2026-12-04T11:27:34.332972+00:00",
+    "metadata_sha256": "6fd3139a4f1ff85c59d786e0af9fca2f59332c2f73a2db80bf7580691b30b34e",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The paper specifies hardware, inference engine, decoding settings, episode budgets, cost accounting, method identifiers, and frozen SHA-256 digests for benchmark files.",
+      "The appendix provides a codebase mapping for StaleWorld, DCM-Core, DCM-Priced, DCM-Auto, DCM-Repair, and ablations."
+    ],
+    "assessment": "Reproduction is technically specified at the experimental-protocol level and includes frozen-data hashes, but artifact accessibility and end-to-end execution instructions are not established in the supplied document blocks.",
+    "missing": [
+      "The supplied blocks do not provide a repository URL, executable code, installation instructions, or a complete release manifest beyond file digests and CLI identifiers.",
+      "The supplied blocks do not establish whether the benchmark, materialized worlds, model weights, and all evaluation scripts are publicly downloadable."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Primary silent local drift comparison on 700 covered tasks.",
+      "evidence": [
+        {
+          "block_id": "b00131-05da5cb82e",
+          "quote": "retrieval stable .747 .806 .786 .829 .837 .834"
+        },
+        {
+          "block_id": "b00131-05da5cb82e",
+          "quote": "retrieval drift .741 .805 .784 .147 .203 .184"
+        },
+        {
+          "block_id": "b00131-05da5cb82e",
+          "quote": "DCM-Core stable .704 .766 .746 .791 .814 .807"
+        },
+        {
+          "block_id": "b00131-05da5cb82e",
+          "quote": "DCM-Core drift .699 .764 .742 .657 .731 .706"
+        }
+      ],
+      "result": "In the paired post-window comparison on covered tasks, retrieval achieved .834 in the stable arm versus .184 in the drift arm; DCM-Core achieved .807 versus .706."
+    },
+    {
+      "context": "Verification decision audit across answer episodes with established pre-drift memory.",
+      "evidence": [
+        {
+          "block_id": "b00137-c3b97559d8",
+          "quote": "retrieval submits the outdated pre-drift answer 100.0% of the time (1,260/1,260)"
+        },
+        {
+          "block_id": "b00137-c3b97559d8",
+          "quote": "DCM-Core rejects 537/537 (100.0%) of invalidated certificates"
+        },
+        {
+          "block_id": "b00137-c3b97559d8",
+          "quote": "stale acceptance is strictly 0/4,615 (0.00%)"
+        }
+      ],
+      "result": "Retrieval submitted stale answers on 100.0% of eligible drifted episodes, while DCM-Core rejected 537/537 invalidated certificates and recorded 0/4,615 stale acceptances among verified cache hits."
+    },
+    {
+      "context": "The action-safety evaluation measures irreversible target mutations separately from completion accuracy.",
+      "evidence": [
+        {
+          "block_id": "b00140-78de99f56c",
+          "quote": "Post-Drift (ep4--6) Wrong-Target Actions 1 (0.1%) 143 (16.8%) 1 (0.1%) 1 (0.1%)"
+        },
+        {
+          "block_id": "b00142-4fa06b11e5",
+          "quote": "DCM-Core slashes post-drift wrong-target actions by 143× (143→1)"
+        }
+      ],
+      "result": "On pure action tasks, retrieval produced 143 post-drift wrong-target actions, whereas DCM-Core produced 1, reducing the count by 143×."
+    },
+    {
+      "context": "Specificity and coupled-drift stress tests.",
+      "evidence": [
+        {
+          "block_id": "b00166-5a35a122a6",
+          "quote": "DCM-Core triggers 0/3,271 (0.00%) false suspensions"
+        },
+        {
+          "block_id": "b00161-f2461ed3a4",
+          "quote": "records 0/822 (0.0%) wrong-target actions under global drift"
+        }
+      ],
+      "result": "DCM-Core triggered 0/3,271 false suspensions under answer-preserving noise and maintained 0/822 wrong-target actions under coupled global drift."
+    },
+    {
+      "context": "Head-to-head policy comparison and 10-episode stochastic multi-shock evaluation.",
+      "evidence": [
+        {
+          "block_id": "b00186-0437c7fdfb",
+          "quote": "DCM-Repair Witness-Guided Repair + Action Replay .843 .723"
+        },
+        {
+          "block_id": "b00213-96d639cafa",
+          "quote": "DCM-Repair dominates every phase simultaneously—achieving .891 post/global accuracy (+77.1 pts over retrieval, +19.0 pts over the best TTL and reset)"
+        },
+        {
+          "block_id": "b00212-65f1e6938a",
+          "quote": "DCM-Repair .887 .937 (0.94) .891 .908 0 3.43 11.1s 58.9"
+        }
+      ],
+      "result": "DCM-Repair achieved .723 post-drift accuracy in the policy comparison and .891 post/global accuracy in stochastic streams, exceeding the best TTL and reset policies at lower cost."
+    }
+  ],
+  "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00241-c05d87a515",
+          "quote": "real enterprise APIs introduce network jitter, rate limits, non-idempotent read side effects, and concurrent intra-episode writers not modeled here"
+        }
+      ],
+      "uncertainty": "How well certificate verification transfers to production APIs with concurrency, rate limits, latency, and non-idempotent reads.",
+      "why_it_matters": "These factors could change both certificate reliability and the economic comparison with re-solving."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00243-5481a1de68",
+          "quote": "an under-constrained synthesized predicate can occasionally miss a secondary premise (3/48 held-out certificates at ep4)"
+        }
+      ],
+      "uncertainty": "Whether DCM-Auto’s synthesized predicates remain reliable on broader task families and more varied models.",
+      "why_it_matters": "The method’s zero-prior advantage depends on safe abstention balancing incomplete premise coverage against usable certificate acceptance."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00247-e20aea7a9e",
+          "quote": "Our baselines (retrieval_frozen, reset, DCM-NoCert, DCM-NoGate) isolate the core algorithmic policies of version-pinned caching, outcome-triggered eviction, blind reuse, and unconditional live checking within an identical AppWorld harness, rather than reproducing external multi-agent orchestration codebases"
+        }
+      ],
+      "uncertainty": "Whether the reported advantages persist against full implementations of external memory-maintenance systems rather than policy proxies.",
+      "why_it_matters": "Proxy baselines may omit capabilities or failure modes of the original systems."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00237-adaacacc7b",
+          "quote": "on drift (V=0) DCM-Core’s clean re-solve slightly outperforms DCM-Repair’s verbose diff block (.380 vs. .340)"
+        }
+      ],
+      "uncertainty": "How sensitive DCM-Repair is to model scale and prompt presentation.",
+      "why_it_matters": "The smaller Sparse-MoE result reverses the relative ordering of DCM-Core and DCM-Repair under drift."
+    }
+  ]
+}

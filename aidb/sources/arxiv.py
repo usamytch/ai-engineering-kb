@@ -146,8 +146,8 @@ def extract_arxiv(
     """Choose the strongest available representation and write canonical text.
 
     HTML is preferred because it preserves semantic structure and locators.
-    Static TeX parsing is next.  PDF text extraction is a final optional fallback
-    and runs only the installed ``pdftotext`` binary, never TeX or shell code.
+    Static TeX parsing is next.  PDF text extraction is a final optional fallback that
+    uses installed ``pdftotext`` or ``pypdf``, never TeX or shell code.
     """
 
     store = root_or_store if isinstance(root_or_store, ArtifactStore) else ArtifactStore(root_or_store)

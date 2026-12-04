@@ -1,0 +1,539 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper provides a focused empirical characterization of crash recovery state requirements for tool-calling agents and separates conversation sufficiency from tool-result durability, re-work, cache state, and externalized work.",
+    "rationale": "The main conclusion is supported by controlled comparisons, exact trajectory checks, depth analysis, failure diagnosis, and an explicit threat model. Confidence is moderated by the single-model deterministic setup, warm cache, short service-centric tasks, and excluded crash modes.",
+    "recommended_action": "adopt",
+    "usefulness": "High for designing agent platforms and AIDB evaluations: it identifies rich transcripts and durable result redelivery as concrete mechanisms, exposes the cost of history-free restart, and gives workload conditions under which VM state may matter."
+  },
+  "claims": [
+    {
+      "claim": "A rich conversation snapshot can be sufficient for lossless recovery when tool results are included, the serving configuration is deterministic, and the crash occurs between LLM calls.",
+      "evidence": [
+        {
+          "block_id": "b00048-50d573b788",
+          "quote": "The conversation snapshot we evaluate is rich in the sense that it records every message exchanged with the model, including user messages, assistant responses, tool calls, and tool call results."
+        },
+        {
+          "block_id": "b00109-023ac75755",
+          "quote": "Each resumed run consumed the same number of tokens as its baseline, and made the same number of LLM calls (and in the same order), reproducing the baseline trajectory exactly."
+        }
+      ]
+    },
+    {
+      "claim": "The value of VM snapshots over conversation snapshots is primarily preserving work that was never externalized through a tool result; correctness gains arise when that work cannot be reproduced because its inputs disappear.",
+      "evidence": [
+        {
+          "block_id": "b00140-7b3d10adc1",
+          "quote": "What the VM snapshot’s extra cost buys is work never externalized through a tool result, the one kind of state a conversation snapshot does not preserve."
+        },
+        {
+          "block_id": "b00141-be871e118e",
+          "quote": "Redoing fails only when the inputs no longer exist."
+        }
+      ]
+    },
+    {
+      "claim": "Durable persistence and redelivery of tool results, rather than VM snapshotting alone, determines whether the crash-boundary window causes duplicate tool effects.",
+      "evidence": [
+        {
+          "block_id": "b00144-034db024a9",
+          "quote": "A platform that persists each tool result outside the agent before delivering it closes the window, since the result is recorded before the agent can crash holding it, and is delivered with the first request after recovery."
+        },
+        {
+          "block_id": "b00145-c48b91a1ea",
+          "quote": "Persisting a result is therefore not enough, since recovery must also deliver it rather than re-execute the call that produced it."
+        }
+      ]
+    },
+    {
+      "claim": "History-free recovery is workload-dependent: it is more vulnerable when task specification is negotiated in dialogue, while it can occasionally escape a failing trajectory.",
+      "evidence": [
+        {
+          "block_id": "b00056-2fd24a2fd3",
+          "quote": "In TauBench, part of the task specification exists only in the dialogue, while work state is externalized to the database as it is produced."
+        },
+        {
+          "block_id": "b00135-0b03e47207",
+          "quote": "Thus, discarding the history loses useful context, but it can also discard a failing trajectory."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00074-ddefb7b1e3",
+            "quote": "inject crashes at 25%, 50%, and 75% of that count."
+          },
+          {
+            "block_id": "b00085-028d02ae2c",
+            "quote": "no-snapshot + state-reset additionally resets the external state to its initial condition."
+          }
+        ],
+        "text": "The paper varies crash depth at 25%, 50%, and 75% of uninterrupted task length and compares no-snapshot recovery with and without external-state reset."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00137-ef9fd354d9",
+            "quote": "we did not evaluate KV-cache snapshots separately and compare against VM snapshots only."
+          }
+        ],
+        "text": "A separate AppWorld comparison evaluates VM snapshots against conversation snapshots; KV-cache snapshots are discussed but not separately evaluated because the server cache survived the crash."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00079-1e6bb01382",
+            "quote": "baseline runs the task to completion without interruption, and supplies the reference values against which the other three are compared."
+          }
+        ],
+        "text": "An uninterrupted baseline run supplies reference correctness, token, call-count, and time values."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00077-e6f3ff213b",
+            "quote": "conversation-restore restored kept no-snapshot lost kept no-snapshot + state-reset lost reset"
+          }
+        ],
+        "text": "The main recovery comparisons are rich conversation restoration, no-snapshot resumption, and no-snapshot resumption with external-state reset."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00054-133c2da167",
+            "quote": "We use tasks from three domains: retail, airline, and telecom."
+          },
+          {
+            "block_id": "b00057-55d8577906",
+            "quote": "For each benchmark we use 50 tasks that pass in an uninterrupted baseline run"
+          }
+        ],
+        "text": "TauBench conversational tool-calling tasks from retail, airline, and telecom domains; 50 baseline-passing tasks were used for the main benchmark evaluation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00055-8e4caa3f45",
+            "quote": "AppWorld [3] presents one-shot directive tasks"
+          },
+          {
+            "block_id": "b00057-55d8577906",
+            "quote": "the resulting baseline-passing set spanning five apps: Spotify, Venmo, phone, file system, and Simple Note."
+          }
+        ],
+        "text": "AppWorld one-shot directive tasks from the training split, spanning Spotify, Venmo, phone, file system, and Simple Note; 50 baseline-passing tasks were used for the main evaluation."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00093-7a1b09925c",
+            "quote": "Pass rate: proportion of tasks that satisify each benchmark’s own criterion for successful task completion."
+          }
+        ],
+        "text": "Pass rate measures the proportion of tasks satisfying the benchmark's success criterion."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00095-750b87294b",
+            "quote": "Tokens: average number of prompt and completion tokens across all LLM calls made per task. This acts as our proxy for dollar cost."
+          }
+        ],
+        "text": "Tokens measure average prompt and completion tokens per task and serve as a cost proxy."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00097-33b409924e",
+            "quote": "LLM calls: average number of model invocations per task"
+          },
+          {
+            "block_id": "b00099-3383d805cd",
+            "quote": "Active agent time: average wall-clock duration of the agent’s execution per task, excluding process restart after the crash, snapshot creation and restoration, and evaluation."
+          }
+        ],
+        "text": "LLM calls measure average model invocations per task, while active agent time measures execution wall-clock duration excluding recovery infrastructure and evaluation."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00116-0a030c0b80",
+            "quote": "Without a snapshot, recovery fails more often, and costs more when it succeeds."
+          },
+          {
+            "block_id": "b00118-3230d90ab2",
+            "quote": "Both cost and failure grow with crash depth"
+          }
+        ],
+        "text": "No-snapshot recovery failed on part of the baseline-passing workload and became more expensive at later crash depths."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00131-8a5dbea759",
+            "quote": "the reset did not reduce the cost of recovery: token cost deltas with and without it agreed within one percentage point in all three settings."
+          }
+        ],
+        "text": "World reset did not improve recovery in the reported settings and did not reduce recovery cost."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00022-bca9465966",
+            "quote": "llama.cpp’s KV-cache save/restore preserved trajectory for full-attention models but diverged under sliding-window attention and gated recurrent memory"
+          }
+        ],
+        "text": "KV-cache save/restore preserved trajectory for full-attention models but diverged under sliding-window attention and gated recurrent memory in the reported separate tests."
+      }
+    ]
+  },
+  "executive_summary": "The paper measures what state LLM agents need after process crashes. Across TauBench and AppWorld, a rich conversation snapshot containing tool results reproduced uninterrupted runs exactly under deterministic, warm-cache inference. Without history, recovery passed 78% of TauBench and 95% of AppWorld runs, while successful runs used 22–25% more tokens; later crashes increased both cost and failure. Failures mainly reflected lost dialogue rather than a modified world, while resets did not improve recovery. VM snapshots also recovered faithfully, but their correctness advantage at the crash boundary depended on durable tool-result persistence. Generalization to nondeterministic serving, cold caches, longer tasks, interrupted tools, and filesystem-heavy work remains unresolved.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00149-96515773f7",
+          "quote": "Our results come from one model in one deterministic serving configuration"
+        },
+        {
+          "block_id": "b00069-27893f26d3",
+          "quote": "Results differed across A30 and V100 hardware"
+        }
+      ],
+      "limitation": "External validity is limited by one model, one deterministic self-hosted serving configuration, and hardware/cache choices that can change trajectories and recovery outcomes."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00150-ec6cc30bbc",
+          "quote": "We did not test this, and it would affect a VM snapshot as well"
+        },
+        {
+          "block_id": "b00103-4d8176222f",
+          "quote": "Our time measurements therefore assume resume happens while the cache is still warm."
+        }
+      ],
+      "limitation": "The warm-cache assumption may overstate time parity and exact recovery behavior; cold-cache resume was not tested."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-d5ea3e1fd2",
+          "quote": "We therefore do not exercise a crash during tool execution, an effect whose result never reaches the platform"
+        },
+        {
+          "block_id": "b00151-d5ea3e1fd2",
+          "quote": "Each session also has a single resumer"
+        }
+      ],
+      "limitation": "The crash model excludes tool interruption, effects whose results never reach the platform, platform or host failure, and concurrent resumers."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00152-0bfc6d3735",
+          "quote": "we did not test workloads whose work state lives mainly in the local filesystem."
+        },
+        {
+          "block_id": "b00152-0bfc6d3735",
+          "quote": "longer-horizon tasks remain untested"
+        }
+      ],
+      "limitation": "The benchmarks are short and keep work state in tool-reached services; filesystem-heavy workloads and longer-horizon tasks were not tested."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00107-699824278d",
+          "quote": "They therefore understate the total cost of a recovery condition"
+        },
+        {
+          "block_id": "b00117-a709d18f0b",
+          "quote": "The cost deltas therefore describe recovery on a lighter-than-average workload"
+        }
+      ],
+      "limitation": "Successful no-snapshot cost deltas exclude failed attempts and are biased toward easier tasks that passed recovery."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Deterministic inference makes exact trajectory comparison meaningful; the authors report identical outcomes, token counts, and trajectories across repeated runs in the selected serving configuration.",
+      "The agent harness retains no state between calls beyond the message array, and crashes occur between LLM calls so no in-progress agent work must be recovered.",
+      "For the main experiments, tool execution completes and tool results reach the platform, where they are persisted and delivered on resume.",
+      "The platform process survives the agent crash and acts as the durable owner of snapshots and tool-result redelivery."
+    ],
+    "key_components": [
+      "A rich conversation snapshot records user messages, assistant responses, tool calls, and tool results, then supplies the recorded messages to a fresh agent process.",
+      "The orchestration process persists tool results and redelivers pending results after recovery, preventing re-issuance of calls whose outcomes are already known.",
+      "The setup uses Gemma-4-26B-A4B served locally through llama-server on two NVIDIA A30 GPUs, with prompt caching enabled and a server restart before every task.",
+      "Each benchmark uses 50 tasks that pass in an uninterrupted baseline; every crash condition is repeated three times to check determinism.",
+      "The main metrics are pass rate, prompt-plus-completion tokens, LLM-call count, and active agent time; recovery cost deltas are computed over passing runs relative to the same tasks' baselines."
+    ],
+    "overview": "The authors classify session state into LLM state, work state, and specification state, then compare baseline execution with rich conversation restoration, history-free resumption, and history-free resumption after resetting external state. Crashes are injected at 25%, 50%, and 75% of each uninterrupted task's LLM-call count. A separate AppWorld VM experiment compares heavyweight state restoration with conversation snapshots."
+  },
+  "open_questions": [
+    "Does a rich conversation snapshot remain lossless after context compaction or summarization?",
+    "What is the recovery trade-off when snapshots are taken less often than after every LLM call?",
+    "How do recovery semantics behave when the platform itself fails or multiple workers resume the same session?",
+    "Can durable tool-result persistence and redelivery provide sufficient exactly-once behavior for non-idempotent tools when the result never reaches the platform?",
+    "What workload characteristics predict when VM snapshots save meaningful or correctness-critical local work?"
+  ],
+  "problem": {
+    "importance": "Crash recovery is a systems reliability problem because restarting from scratch can discard accumulated model context, negotiated requirements, and completed work. The paper frames recovery as agent-state durability: determining what must survive failure for execution to resume and at what cost.",
+    "scope": "The study covers single-agent-process failures while the platform process survives, crashes injected at LLM-call boundaries, two tool-calling benchmarks, four recovery conditions, and deterministic self-hosted inference. Host failure, concurrent resumption, interrupted tools, and tool effects whose results never reach the platform are outside scope.",
+    "statement": "The paper asks which parts of an LLM agent session must survive a process crash, how completely they must be preserved, and what recovery costs result when conversation history is unavailable."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Compare uninterrupted execution, rich conversation restoration, and conversation restoration plus filesystem/process snapshot restoration on the same baseline-passing tasks.",
+      "hypothesis": "On filesystem-heavy coding workloads, rich conversation restoration will have lower pass rate and higher re-work than restoration that also preserves the filesystem and running-process state.",
+      "primary_metric": "Pass rate, with secondary measures of post-crash tokens and active agent time.",
+      "stop_condition": "Stop if the filesystem/process condition does not improve pass rate or reduce post-crash tokens relative to conversation restoration across the preregistered task set."
+    },
+    {
+      "baseline": "Compare warm-cache conversation restoration, cold-cache conversation restoration, VM restoration with cold inference cache, and KV-cache restoration where supported.",
+      "hypothesis": "Cold inference-cache resume will increase prefill cost and may reduce exact trajectory matching for conversation restoration, while KV-cache restoration will recover the warm-cache behavior when supported by the model architecture.",
+      "primary_metric": "Exact match rate for outcome, token count, and LLM-call sequence, plus resume latency.",
+      "stop_condition": "Stop if cold-cache conversation restoration matches warm-cache exact-match rate and has no material latency increase under the predefined threshold."
+    },
+    {
+      "baseline": "Snapshot after every LLM call versus snapshots every fixed number of calls or time interval, evaluated at matched crash depths.",
+      "hypothesis": "Less frequent conversation snapshots trade lower capture overhead for more re-execution and possibly lower correctness after crashes, with the trade-off depending on crash depth.",
+      "primary_metric": "Total recovery cost including snapshot overhead, post-crash tokens, and pass rate.",
+      "stop_condition": "Stop if a lower-frequency policy is never Pareto-better than per-call snapshots on total cost and pass rate."
+    }
+  ],
+  "provenance": {
+    "block_count": 189,
+    "document_sha256": "d86d3514f466bc4b8b1730120e09bd711f1cc51f393dad915cb94db91c5c4b48",
+    "generated_at": "2026-12-04T11:27:35.500945+00:00",
+    "metadata_sha256": "e9f647e5df2b6914b608ec17258d31f87f8532dc8d9ce0a70117c4bddeae2052",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The document specifies the model family, serving software, hardware, determinism controls, benchmark conditions, crash depths, recovery conditions, metrics, and selected snapshot measurements."
+    ],
+    "assessment": "The experimental protocol is described in enough detail to understand the comparisons and major threats, but the supplied material does not establish end-to-end reproduction. Reproducibility is therefore partial rather than strong.",
+    "missing": [
+      "No code, task manifest, raw logs, exact configuration files, or snapshot artifacts are supplied in the document blocks.",
+      "The VM comparison covers a small number of AppWorld tasks, and implementation details for reproducing the complete VM experiment are limited."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the strongest controlled recovery result, measured on baseline-passing tasks under the deterministic, warm-cache setup.",
+      "evidence": [
+        {
+          "block_id": "b00106-9bfc1ea841",
+          "quote": "TauBench Pass rate 100% 78% Tokens Δ 0 +25.4% LLM calls Δ 0 +31.8% Active time Δ +0.1% +23.2% AppWorld Pass rate 100% 95% Tokens Δ 0 +22.1% LLM calls Δ 0 +37.7% Active time Δ +0.3% +30.9%"
+        },
+        {
+          "block_id": "b00109-023ac75755",
+          "quote": "Active agent time differed by at most 0.3%, consistent with wall-clock variation across repetitions"
+        }
+      ],
+      "result": "Rich conversation restoration achieved 100% pass rate for both benchmarks, with zero token and LLM-call cost delta and at most 0.3% active-time difference from baseline."
+    },
+    {
+      "context": "The reported cost deltas are calculated over passing runs only, so they exclude the cost of failed attempts and describe successful recovery rather than total expected recovery cost.",
+      "evidence": [
+        {
+          "block_id": "b00116-0a030c0b80",
+          "quote": "Without a snapshot, recovery fails more often, and costs more when it succeeds. This can be seen in Table III, where only 78% of no-snapshot TauBench runs passed (although AppWorld recovery is much better at 95%"
+        },
+        {
+          "block_id": "b00116-0a030c0b80",
+          "quote": "Runs that do pass used 22–25% more tokens, 32–38% more LLM calls, and 23–31% more active agent time than the same tasks’ baselines."
+        },
+        {
+          "block_id": "b00107-699824278d",
+          "quote": "They therefore understate the total cost of a recovery condition, by excluding the tokens and time spent on failed attempts."
+        }
+      ],
+      "result": "Without a snapshot, recovery passed 78% of TauBench runs and 95% of AppWorld runs; successful runs used 22–25% more tokens, with corresponding increases in LLM calls and active time."
+    },
+    {
+      "context": "The depth comparison supports the paper's claim that discarding more history increases both recovery cost and failure risk, but the per-depth cost sets consist only of passing runs.",
+      "evidence": [
+        {
+          "block_id": "b00115-459b2b7581",
+          "quote": "TauBench Pass rate 84% 76% 74% Tokens Δ +16.7% +27.1% +35.0%"
+        },
+        {
+          "block_id": "b00115-459b2b7581",
+          "quote": "AppWorld Pass rate 98% 94% 94% Tokens Δ −0.1% +19.9% +46.6%"
+        },
+        {
+          "block_id": "b00118-3230d90ab2",
+          "quote": "Each depth’s deltas are computed on the tasks that passed at that depth, so the task sets differ slightly across depths"
+        },
+        {
+          "block_id": "b00115-459b2b7581",
+          "quote": "Metric 25% 50% 75%"
+        }
+      ],
+      "result": "Later crashes degraded no-snapshot recovery. TauBench pass rate fell from 84% to 74% and token delta rose from +16.7% to +35.0% between 25% and 75% crash depth; AppWorld pass rate fell from 98% to 94% and token delta rose from −0.1% to +46.6%."
+    },
+    {
+      "context": "The comparison separates work genuinely remaining after the crash from work repeated by the fresh agent.",
+      "evidence": [
+        {
+          "block_id": "b00121-1e061c5b8d",
+          "quote": "AppWorld Post-crash 107.8K 108.9K 108.4K Remaining (baseline) 108.5K 83.0K 50.1K"
+        },
+        {
+          "block_id": "b00121-1e061c5b8d",
+          "quote": "TauBench Post-crash 97.0K 88.0K 65.5K Remaining (baseline) 81.0K 62.3K 34.4K"
+        },
+        {
+          "block_id": "b00123-f52b2372f6",
+          "quote": "Essentially, the fresh agent redoes the whole task."
+        }
+      ],
+      "result": "Re-work dominated history-free recovery. On AppWorld, post-crash consumption stayed near 108K tokens while remaining baseline work declined from 108.5K to 50.1K tokens; on TauBench, post-crash consumption declined from 97.0K to 65.5K tokens while remaining work declined from 81.0K to 34.4K tokens."
+    },
+    {
+      "context": "These results distinguish lost dialogue from a partially modified world and show that losing history can sometimes alter a failing trajectory beneficially.",
+      "evidence": [
+        {
+          "block_id": "b00127-8e65711a01",
+          "quote": "Under no-snapshot, 33 of the 150 TauBench runs failed"
+        },
+        {
+          "block_id": "b00129-6449ffc8d0",
+          "quote": "In only 2 of the 33 failures did an external state change also play a part."
+        },
+        {
+          "block_id": "b00131-8a5dbea759",
+          "quote": "recovery with a world reset turned out to be no better and no worse than without one"
+        },
+        {
+          "block_id": "b00133-1200aeaab2",
+          "quote": "Of these, 5 AppWorld and 8 TauBench tasks passed under no-snapshot at one or more crash points"
+        }
+      ],
+      "result": "Among TauBench no-snapshot failures, 33 of 150 runs failed and only 2 also involved external-state mutation; resetting the world did not generally improve recovery. On baseline-failing tasks, history-free restarts succeeded in 8 TauBench and 5 AppWorld cases."
+    }
+  ],
+  "title": "Measuring Session State Recovery for Crashed LLM Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00149-96515773f7",
+          "quote": "the match under conversation-restore would be statistical rather than exact."
+        }
+      ],
+      "uncertainty": "How much of the exact losslessness result survives nondeterministic hosted inference?",
+      "why_it_matters": "The paper states that hosted endpoints were not consistently deterministic, so exact trajectory equality may become a distributional property rather than a binary match."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00141-be871e118e",
+          "quote": "Both of our benchmarks meet this condition, keeping work state in services reached through tool calls"
+        },
+        {
+          "block_id": "b00152-0bfc6d3735",
+          "quote": "we did not test workloads whose work state lives mainly in the local filesystem."
+        }
+      ],
+      "uncertainty": "Whether conversation-level recovery remains sufficient when most work state is local, in-progress, or not represented by tool results.",
+      "why_it_matters": "This is the central boundary of applicability, yet the main benchmarks externalize work through services and the excluded cases could require filesystem or process restoration."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00150-ec6cc30bbc",
+          "quote": "A cold resume may also cost the exact match"
+        },
+        {
+          "block_id": "b00150-ec6cc30bbc",
+          "quote": "This cold-cache regime is where a KV-cache snapshot would matter"
+        }
+      ],
+      "uncertainty": "How cold-cache delay changes correctness, prefill cost, and comparison among conversation, VM, and KV-cache snapshots.",
+      "why_it_matters": "The reported time measurements assume a warm cache, while the paper identifies cold resume as a regime where exact matching may change and KV-cache snapshots may matter."
+    }
+  ]
+}

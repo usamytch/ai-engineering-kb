@@ -1,0 +1,38 @@
+{
+  "abstract": "Agentic search enables agents to discover relevant sources and acquire evidence to support reasoning, planning, and decision-making. End-to-end evaluations combine these abilities, making failures after source discovery difficult to diagnose. As such, we introduce InSite-Bench, comprising 802 tasks across 145 real-world websites. Each task specifies a starting URL and source boundary for studying evidence acquisition within a site. We measure task success across representative large language models (LLMs) and agent harnesses and inspect selected trajectories for acquisition failures. Our analysis shows that agents can reach the right resource yet fail to inspect the views or moments needed to answer the question. These findings point to evidence selection and observation coverage as practical targets for improving search agents and motivate examining acquisition behavior alongside answer quality. We will open-source the evaluation code soon. The benchmark dataset is available at https://huggingface.co/datasets/John1208/InSite-Bench.",
+  "arxiv_id": "2612.02456v1",
+  "authors": [
+    "John Lau",
+    "Ziheng Tan",
+    "Chenyu Lu",
+    "Sing Wing Shu",
+    "Ben Fei",
+    "Qiushi Sun",
+    "Hao Zhu",
+    "Qifeng Chen"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.02456v1",
+  "categories": [
+    "cs.AI"
+  ],
+  "comment": "23 pages, 15 figures, 11 tables",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.02456v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.02456",
+  "paper_version_id": "2612.02456v1",
+  "published": "2026-12-01T18:59:57+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-01T18:59:57+00:00",
+  "url": "https://arxiv.org/abs/2612.02456v1"
+}

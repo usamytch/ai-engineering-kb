@@ -1,0 +1,484 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: the paper measures conflicts between naturally co-maintained, cross-tool repository instruction files and supplies a complete-file human benchmark.",
+    "rationale": "Adopt the benchmark and its evidence-first framing for evaluation of coding-agent context consistency. Treat the prevalence estimate as frame-specific and treat NLI ranking as a review-prioritization hypothesis rather than a production detector. The strongest evidence is the controlled repository-disjoint evaluation and the explicit retention of null results.",
+    "recommended_action": "adopt",
+    "usefulness": "High for repository maintenance and AIDB evaluation. The prevalence analysis motivates consistency checks, while the detector results caution against automatic blocking and support human-review triage."
+  },
+  "claims": [
+    {
+      "claim": "Cross-tool inconsistency is operationally defined, not equated with textual difference.",
+      "evidence": [
+        {
+          "block_id": "b00011-15bf61c497",
+          "quote": "We count a conflict only when statements share a subject and operational scope but cannot be satisfied together."
+        }
+      ]
+    },
+    {
+      "claim": "The study’s central contribution is a probability-based prevalence estimate paired with a complete-file human benchmark and detector evaluation.",
+      "evidence": [
+        {
+          "block_id": "b00016-6558f37f6a",
+          "quote": "a design-weighted estimate of cross-tool conflict prevalence from an independently annotated probability sample"
+        },
+        {
+          "block_id": "b00018-8e1ecd3013",
+          "quote": "the human-labeled Context Clash benchmark, with adjudicated labels for complete instruction-file pairs"
+        },
+        {
+          "block_id": "b00020-e6cb59ad09",
+          "quote": "an end-to-end feasibility benchmark for three reproducible lightweight screeners"
+        }
+      ]
+    },
+    {
+      "claim": "The paper supports using detector rankings for review prioritization more strongly than using them for automatic warnings.",
+      "evidence": [
+        {
+          "block_id": "b00082-f5617d2229",
+          "quote": "which supports triage but not automatic warnings."
+        },
+        {
+          "block_id": "b00095-d5a5d6cd85",
+          "quote": "These results give maintainers little basis for letting a screener block commits or rewrite files automatically."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00060-d8afaf9d14",
+            "quote": "Prespecified filters yield estimates from 18.48% to 24.50%. They limit the data to root forms or multi-commit files, or exclude exact copies or AI-created files."
+          }
+        ],
+        "text": "Sensitivity analyses reran prevalence estimates under prespecified filters including root forms, multi-commit files, exclusion of exact copies, and exclusion of AI-created files."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00056-27ea5c6d78",
+            "quote": "The lexical baseline takes the maximum lexical or normalized-subject similarity"
+          },
+          {
+            "block_id": "b00056-27ea5c6d78",
+            "quote": "A frozen DeBERTa-v3 NLI baseline"
+          },
+          {
+            "block_id": "b00056-27ea5c6d78",
+            "quote": "The structured-atom model fits an L2-regularized logistic model"
+          }
+        ],
+        "text": "The detector comparison used lexical similarity, a frozen DeBERTa-v3 NLI baseline, and an L2-regularized structured-atom logistic model."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00038-e6a71b840c",
+            "quote": "Public frame 40,585 repositories ⟶ Eligible corpus 516 repositories 687 file pairs"
+          },
+          {
+            "block_id": "b00047-df8dc1031e",
+            "quote": "leaving 513 repositories and 684 pairs in the confirmatory frame."
+          }
+        ],
+        "text": "The frozen source frame contained 40,585 repositories; the eligible corpus contained 516 repositories, 687 file pairs, and the confirmatory frame contained 513 repositories and 684 pairs after exclusions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00051-ebb2977650",
+            "quote": "We grouped repositories by their exact set of tools and sampled 128."
+          },
+          {
+            "block_id": "b00051-ebb2977650",
+            "quote": "241 pairs across 307 files."
+          },
+          {
+            "block_id": "b00078-682318f044",
+            "quote": "The test set has 23 in 149 pairs from 77 other repositories."
+          }
+        ],
+        "text": "The prevalence sample contained 128 repositories and 241 pairs across 307 files; the held-out detector test contained 77 repositories and 149 file pairs, including 23 conflicts."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00057-eadc17ced0",
+            "quote": "We score precision, recall, and F1 on every resolved test pair"
+          },
+          {
+            "block_id": "b00079-3615fd5e7d",
+            "quote": "AUROC and average precision (AP) are threshold-free."
+          }
+        ],
+        "text": "Detector evaluation reported precision, recall, F1, AUROC, and average precision, with repository-clustered bootstrap intervals."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-72390c631c",
+            "quote": "We estimate resolved-case prevalence with a fixed-size, within-stratum repository percentile bootstrap."
+          }
+        ],
+        "text": "Prevalence estimation used design weights and repository-level bootstrap uncertainty."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00078-682318f044",
+            "quote": "None of the three screeners met the 0.80 precision target on development data"
+          },
+          {
+            "block_id": "b00077-6af366c026",
+            "quote": "Each screener finds at most one of the 23 held-out conflicts at its frozen operating point"
+          }
+        ],
+        "text": "None of the three screeners met the 0.80 development precision target, and each found at most one held-out conflict at its frozen operating point."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00086-14fd3da28c",
+            "quote": "Because neither lower bound is positive, H2 is not supported."
+          }
+        ],
+        "text": "The structured-atom model did not support the second hypothesis: neither paired F1-gain interval had a positive lower bound."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00087-060849c33f",
+            "quote": "All three screeners miss the test-script conflict in Table 5 at their frozen thresholds."
+          }
+        ],
+        "text": "All three screeners missed the test-script conflict at their frozen thresholds."
+      }
+    ]
+  },
+  "executive_summary": "The paper treats parallel coding-agent instruction files as distributed configuration and measures conflicts using independent full-document annotation of a probability sample. It reports substantial prevalence among eligible repositories and finds that command/toolchain issues are the most common conflict type. Three lightweight screeners perform poorly at high-precision alerting on unseen repositories. NLI provides a potentially useful ranking signal for human triage, but the result is post hoc and the held-out positive class is small. The benchmark, labels, frozen scores, sampling materials, and analysis code support replication, while public-GitHub and English-file restrictions limit generalization.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00095-d5a5d6cd85",
+          "quote": "Fitting the eight-feature model and choosing its threshold relied on just 15 development positives. With 23 held-out positives, the F1 differences remain imprecise."
+        },
+        {
+          "block_id": "b00100-0027c7783c",
+          "quote": "Residual label noise places an upper bound on measurable detector performance, especially with only 23 held-out positive pairs."
+        }
+      ],
+      "limitation": "The detector test has a small positive class, making performance estimates and F1 differences imprecise."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00088-b146bfaf23",
+          "quote": "Without labels for all candidates, we cannot estimate how often retrieval misses decisive passages or predict whether a larger shortlist would help."
+        }
+      ],
+      "limitation": "The benchmark labels complete file pairs but does not label all candidate passages, so retrieval misses cannot be separated from classification misses."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00099-c46def7b48",
+          "quote": "They cannot correct the upstream dataset’s restriction to public, active GitHub projects in ten languages"
+        },
+        {
+          "block_id": "b00099-c46def7b48",
+          "quote": "our requirement for readable English instructions for multiple tools."
+        }
+      ],
+      "limitation": "The prevalence estimate cannot generalize beyond the upstream public-GitHub frame and the English, multi-tool eligibility criteria."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00062-7ca3eb193d",
+          "quote": "It cannot establish which files a developer’s session loaded."
+        },
+        {
+          "block_id": "b00099-c46def7b48",
+          "quote": "A single snapshot cannot establish when or why the files diverged."
+        }
+      ],
+      "limitation": "The snapshot does not establish which files a developer session loaded or when and why files diverged."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00098-a9db464b71",
+          "quote": "The author adjudicated disagreements, which may introduce residual bias"
+        }
+      ],
+      "limitation": "The author adjudicated disagreements, creating a possible residual source of bias."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "A conflict is operational rather than purely textual: tool-specific differences can be complementary.",
+      "Repository-level sampling and clustering are appropriate for prevalence estimation and detector uncertainty.",
+      "Complete-file human judgments provide the gold standard, although individual decisive passages were not separately labeled.",
+      "The selected canonical file per tool is an adequate representation for the primary analysis."
+    ],
+    "key_components": [
+      "Repositories were grouped by exact tool set and 128 were sampled; every eligible pair within sampled repositories was reviewed.",
+      "Two annotators independently read both files, recorded conflicting passages and shared scope, and were blinded to detector outputs and one another’s labels.",
+      "Conflict required the same subject, overlapping operational scope, and inability for a competent agent to satisfy both statements.",
+      "The detector pipeline extracted source-validated instruction atoms, retrieved candidate atom pairs, and evaluated lexical similarity, frozen DeBERTa-v3 NLI, and an L2-regularized structured-atom logistic model.",
+      "Thresholds were selected on development repositories, with held-out evaluation performed on repository-disjoint test repositories."
+    ],
+    "overview": "The authors combine probability sampling, independent full-document annotation, evidence-based adjudication, design-weighted prevalence estimation, and repository-disjoint evaluation of three lightweight screeners."
+  },
+  "open_questions": [
+    "Does NLI-based review prioritization reduce reviewer time while preserving conflict recall on a new repository sample?",
+    "Can passage-level labels distinguish retrieval failure from incompatibility-classification failure?",
+    "Would a full-document judge receiving both files outperform candidate-based screeners without introducing unacceptable cost or calibration problems?",
+    "How stable are prevalence and detector rankings across private repositories, languages, and non-canonical or nested policy files?"
+  ],
+  "problem": {
+    "importance": "The paper frames these files as persistent configuration whose wording can change coding-agent decisions and session cost; inconsistency is therefore a maintenance problem rather than merely a textual-difference problem.",
+    "scope": "The analysis covers eligible public GitHub repositories in the frozen source frame that contain readable, non-empty, English, non-reference instruction files for at least two tools. The estimate applies to that eligible frame.",
+    "statement": "The study examines whether parallel instruction files for different coding tools prescribe incompatible actions when their statements concern the same subject and overlapping operational scope."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Randomly ordered review of the same repository-disjoint file-pair pool.",
+      "hypothesis": "NLI ranking reduces the time required to find confirmed conflicts while maintaining higher recall than random review.",
+      "primary_metric": "Reviewer minutes per confirmed conflict at a prespecified recall target.",
+      "stop_condition": "Stop if the NLI workflow fails to reduce reviewer minutes by the preregistered margin or if recall is lower than the random-review baseline at the same review budget."
+    },
+    {
+      "baseline": "The frozen three-screener pipeline using the existing candidate retrieval and file-pair labels.",
+      "hypothesis": "Passage-level supervision improves end-to-end detection by separating candidate retrieval from conflict classification.",
+      "primary_metric": "Held-out file-pair F1, with separate candidate recall and classification precision measured from passage-level labels.",
+      "stop_condition": "Stop if the new pipeline does not improve the repository-clustered 95% lower bound for F1 over the strongest frozen baseline."
+    },
+    {
+      "baseline": "Frozen NLI and structured-atom screeners on the same repository-disjoint split.",
+      "hypothesis": "A full-document judge that receives both files improves conflict detection over candidate-based screeners without unacceptable cost.",
+      "primary_metric": "Held-out F1 at a fixed review-cost budget, supplemented by calibration error.",
+      "stop_condition": "Stop if the judge does not improve F1 at the fixed budget or if calibration and inference cost exceed preregistered limits."
+    }
+  ],
+  "provenance": {
+    "block_count": 134,
+    "document_sha256": "fc992fc20e8dd4e2a2303a53ce255fccbca8a65f4d5b419fdc0191301e40dade",
+    "generated_at": "2026-12-04T11:27:35.728755+00:00",
+    "metadata_sha256": "6bf8f1f0e70c42af112600ee2c2786b9a94b5c532723d3f1bcb4ce4edb408a6d",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Codebook",
+      "Adjudicated pair labels",
+      "Sampling and split manifests",
+      "Held-out detector scores",
+      "Sensitivity analyses",
+      "Code for reproducing estimates and curves",
+      "Zenodo replication package"
+    ],
+    "assessment": "The paper reports a substantial replication package and frozen evaluation materials, including benchmark labels, sampling weights, detector scores, and analysis code. Reproducibility is therefore strong for the reported analyses, while private logs and unspecified environment details limit full independent reconstruction.",
+    "missing": [
+      "Raw model logs and annotator identity records are private.",
+      "The supplied blocks do not provide a complete execution environment specification."
+    ],
+    "status": "strong"
+  },
+  "results": [
+    {
+      "context": "This supports the paper’s first hypothesis for the eligible repository frame.",
+      "evidence": [
+        {
+          "block_id": "b00060-d8afaf9d14",
+          "quote": "The design-weighted estimate is 20.83%, with a repository-clustered bootstrap 95% CI of 12.87–29.44%."
+        },
+        {
+          "block_id": "b00060-d8afaf9d14",
+          "quote": "The conservative one-sided 95% lower bound is 14.01%, above H1’s 10% practical threshold"
+        }
+      ],
+      "result": "The design-weighted prevalence estimate was 20.83%, with a repository-clustered bootstrap 95% CI of 12.87–29.44%; the conservative one-sided 95% lower bound was 14.01%, above the 10% threshold."
+    },
+    {
+      "context": "Inter-annotator agreement was 89.63% with Cohen’s κ=0.629 before adjudication.",
+      "evidence": [
+        {
+          "block_id": "b00061-2aab52792c",
+          "quote": "Final labels contain 38 conflicting pairs, 203 non-conflicting pairs, and no unclear pair."
+        },
+        {
+          "block_id": "b00061-2aab52792c",
+          "quote": "Those conflicts occur in 28 of the 128 sampled repositories and contain 54 separately recorded incompatibilities."
+        },
+        {
+          "block_id": "b00061-2aab52792c",
+          "quote": "The independent pair decisions agree on 216 of 241 cases (89.63%), with Cohen’s κ=0.629."
+        }
+      ],
+      "result": "Final adjudication produced 38 conflicting pairs and 203 non-conflicting pairs; the conflicts occurred in 28 of the 128 sampled repositories and contained 54 separately recorded incompatibilities."
+    },
+    {
+      "context": "Conflict types are non-exclusive, so mentions are not necessarily unique file pairs.",
+      "evidence": [
+        {
+          "block_id": "b00068-39d2f7f1b2",
+          "quote": "Command/toolchain 16 Style/API 11 Polarity 8 Architecture/location 7 Version/dependency 6 Validation/release 5 Other 4 Safety/permission 1"
+        },
+        {
+          "block_id": "b00067-1f811dd011",
+          "quote": "A pair can contain multiple types and multiple separately recorded conflicts."
+        }
+      ],
+      "result": "Command/toolchain conflicts were the most frequent recorded type, with 16 mentions, followed by style/API conflicts with 11 mentions; safety/permission appeared once."
+    },
+    {
+      "context": "None of the methods met the 0.80 development precision target, so all used the fallback cutoff.",
+      "evidence": [
+        {
+          "block_id": "b00078-682318f044",
+          "quote": "The test set has 23 in 149 pairs from 77 other repositories."
+        },
+        {
+          "block_id": "b00078-682318f044",
+          "quote": "The lexical screener issues no alerts on the test set. NLI flags seven pairs and the structured-atom model flags three. Each identifies one conflict among those alerts."
+        },
+        {
+          "block_id": "b00057-eadc17ced0",
+          "quote": "We targeted 0.80 development precision"
+        }
+      ],
+      "result": "At frozen high-precision operating points, lexical similarity issued no test alerts. NLI flagged seven pairs and the structured-atom model flagged three; NLI and the structured model each identified one of the held-out conflicts."
+    },
+    {
+      "context": "This was an exploratory post hoc ranking analysis, not evidence that NLI can safely issue automatic alerts.",
+      "evidence": [
+        {
+          "block_id": "b00082-f5617d2229",
+          "quote": "NLI has useful ranking signal: its AUROC is 0.736 (95% CI: 0.601–0.835) and its AP of 0.275 is about 1.8 times the positive prevalence."
+        },
+        {
+          "block_id": "b00082-f5617d2229",
+          "quote": "Reviewing the top-ranked quarter of NLI scores (37 pairs) would recover 13 of 23 conflicts (56.5% recall at 35.1% precision"
+        },
+        {
+          "block_id": "b00080-bda8b2fbde",
+          "quote": "NLI (1/6/22) 0.143/0.043/0.067 0.736 [0.601, 0.835] 0.275"
+        }
+      ],
+      "result": "NLI showed the strongest threshold-free ranking signal: AUROC 0.736 and AP 0.275. Reviewing its top-ranked 37 pairs recovered 13 of 23 conflicts, corresponding to 56.5% recall and 35.1% precision."
+    }
+  ],
+  "title": "Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00095-d5a5d6cd85",
+          "quote": "The post hoc NLI ranking suggests a review workflow worth testing on an independent sample, where both missed conflicts and the time reviewers spend can be measured."
+        }
+      ],
+      "uncertainty": "Whether NLI ranking improves real maintainer workflows remains unresolved because the ranking analysis is post hoc and was not tested with reviewer time or an independent operational sample.",
+      "why_it_matters": "A ranking signal can be statistically useful without reducing the cost of finding or resolving conflicts."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00088-b146bfaf23",
+          "quote": "Without labels for all candidates, we cannot estimate how often retrieval misses decisive passages"
+        }
+      ],
+      "uncertainty": "The relative contribution of candidate retrieval and downstream scoring is unknown.",
+      "why_it_matters": "Improving the wrong stage may not improve end-to-end conflict detection."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00099-c46def7b48",
+          "quote": "Private projects, teams that configure agents outside the repository, and monorepos relying on subtree policies may have different rates."
+        }
+      ],
+      "uncertainty": "The reported repository-level prevalence may differ for private projects, non-English instructions, or configurations outside repositories.",
+      "why_it_matters": "These populations are common deployment contexts but are outside the study’s sampling frame."
+    }
+  ]
+}

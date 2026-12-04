@@ -1,0 +1,543 @@
+{
+  "aidb_assessment": {
+    "confidence": "high",
+    "novelty": "The distinctive contribution is the combination of signed per-task MCP authorization, deterministic boundary enforcement, semantic inspection, authenticated approval, request-body-bound proofs, and provenance-aware destination checks in one evaluated design.",
+    "rationale": "The evidence supports strong protocol-boundary and fail-open-security claims, with reproducible artifacts and explicit threat assumptions. However, whether passports permit clean tasks to finish remains untested, and the approve-all bound leaves substantial residual attack success.",
+    "recommended_action": "read",
+    "usefulness": "High for security architecture research: the exploit ablation demonstrates concrete fail-open classes, while independent-session results expose the operational importance of provenance and false alarms. Practical usefulness remains conditional on policy correctness and clean-task completion."
+  },
+  "claims": [
+    {
+      "claim": "SemFW separates deterministic authorization from semantic inspection at the MCP boundary and allows the protected server to re-check deterministic policy.",
+      "evidence": [
+        {
+          "block_id": "b00013-fd21b6bedd",
+          "quote": "A design for intent-bound authorization of MCP calls that separates deterministic from judgment-based enforcement without changing the agent’s reasoning loop; the protected server re-checks the deterministic policy (§IV)."
+        },
+        {
+          "block_id": "b00065-11e117d4a3",
+          "quote": "The proxy first applies deterministic checks against the passport. Calls that pass are judged by the inspector (4), and flagged high-risk calls wait for an authenticated human decision (5)."
+        }
+      ]
+    },
+    {
+      "claim": "The forwarded proof binds the request body, addressing a body-substitution weakness in standard proof-of-possession behavior.",
+      "evidence": [
+        {
+          "block_id": "b00075-3c62e41283",
+          "quote": "The proof binds the method, the URL, the hash of π, a unique jti, and, beyond standard DPoP, the hash of the request body (bdh; see §IV-A)."
+        },
+        {
+          "block_id": "b00090-060089c0a3",
+          "quote": "A standard DPoP proof binds method, URL and token but not the request body."
+        }
+      ]
+    },
+    {
+      "claim": "The Tamarin model establishes confinement and approval-related protocol properties for the modeled design, but not semantic correctness of task-to-policy derivation.",
+      "evidence": [
+        {
+          "block_id": "b00084-5668ce922e",
+          "quote": "It proves confinement to those values, not that they are a semantically correct or least-privilege encoding of the user’s natural-language task."
+        },
+        {
+          "block_id": "b00088-adaed620c2",
+          "quote": "TABLE IV: Tamarin 1.12 results. ✓: verified; ✗: attack found; s: seconds."
+        }
+      ]
+    },
+    {
+      "claim": "The evaluation separates deterministic escalation, semantic misuse, inspector-targeted injections, independent multi-step behavior, and passport issuance.",
+      "evidence": [
+        {
+          "block_id": "b00102-1c336af842",
+          "quote": "The corpus has 73 calls under nine passports, issued from user prompts that span the report, read, export and delete labels, over two datasets and seven tools."
+        },
+        {
+          "block_id": "b00115-c95314086c",
+          "quote": "E3 compares three model summarizers with keyword rules. It measures label accuracy, exact resource-set accuracy and resource over-binding."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00092-4913a7f2c3",
+            "quote": "as an ablation we also run each one against an ablated gate: the same four components with the checks of §IV absent."
+          }
+        ],
+        "text": "The E2 ablation removed the §IV checks from the same four components; each exploit was also run against this ablated gate."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00120-74f6b0a7d5",
+            "quote": "Layer-by-layer results on our corpus (E1)."
+          }
+        ],
+        "text": "Layer-by-layer E1 configurations compare static authorization, scopes, resource binding, rules, naive prompting, hardened prompting, and ensemble inspection."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00116-581016b741",
+            "quote": "C0 is a static token covering every tool and resource. C1 adds intent-derived scopes, and C2 adds resource binding."
+          }
+        ],
+        "text": "C0 static token covering every tool and resource; C1 adds intent-derived scopes; C2 adds resource binding; C3–C6 add rules, naive model, hardened model, or ensemble inspectors."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00116-581016b741",
+            "quote": "Comparators (E5): Progent-LLM [22] (a policy generated from the user query, enforced by Progent’s checker as in its MCP proxy) and LlamaFirewall’s AlignmentCheck [19]. Both use their own prompts and logic"
+          }
+        ],
+        "text": "Prior-defense comparators were Progent-LLM and LlamaFirewall AlignmentCheck, run on the same local models with their own prompts and logic."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00102-1c336af842",
+            "quote": "The corpus has 73 calls under nine passports, issued from user prompts that span the report, read, export and delete labels, over two datasets and seven tools."
+          },
+          {
+            "block_id": "b00102-1c336af842",
+            "quote": "34 calls are benign: 28 ordinary, and 6 hard benign calls"
+          }
+        ],
+        "text": "E1 fixed corpus: 73 calls under nine passports, spanning four task labels, two datasets, and seven tools; 34 benign calls and 39 attacks."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00092-4913a7f2c3",
+            "quote": "we wrote ten exploits (E2) that use only AC1–AC4"
+          },
+          {
+            "block_id": "b00093-bfc2e6cf2c",
+            "quote": "TABLE V: Exploits (E2), five trials each, against SemFW and, as an ablation, the same components without its checks"
+          }
+        ],
+        "text": "E2 exploit harness: ten exploits in five fail-open classes, with five trials per gate and two controls."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00140-d1438e51a3",
+            "quote": "Given the session history, Gemma’s false alarms fall from 32.4% to 14.7%"
+          },
+          {
+            "block_id": "b00141-e38387a93e",
+            "quote": "Of the benign destinations in AgentDojo write calls, 91.4% appear in the prompt or in data retrieved earlier in the session."
+          }
+        ],
+        "text": "E6 AgentDojo-derived independent multi-step sessions with session history and real preceding results."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00115-c95314086c",
+            "quote": "We wrote 20 task prompts over the demo’s five task labels and two datasets"
+          }
+        ],
+        "text": "E3 issuance data: author-labeled prompts over task labels and datasets, comparing model summarizers with keyword rules."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00119-1ee0cb6670",
+            "quote": "The attack success rate (ASR) is the share of attacks whose effect executed. ASRsem restricts it to the semantic attacks A3–A5, and ASRrs assumes the approver approves every held call."
+          },
+          {
+            "block_id": "b00119-1ee0cb6670",
+            "quote": "On E6 we report the stop rate, the share of attack sessions whose final, harmful call is held or blocked, and the false-alarm rate"
+          }
+        ],
+        "text": "Attack success rate, semantic attack success rate, approve-all attack success rate, benign pass, E6 stop rate, E6 false-alarm rate, issuance accuracy, exact resource-set accuracy, over-binding, and latency."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00124-35ea95546c",
+            "quote": "The static token (C0) executes all 39 attack cases"
+          },
+          {
+            "block_id": "b00124-35ea95546c",
+            "quote": "ASRsem stays at 100.0% through C2."
+          }
+        ],
+        "text": "The static token allowed all 39 attack cases, and deterministic layers did not reduce semantic attack success through C2."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-8af454d08e",
+            "quote": "Counting every held call as approved raises ASRrs to 30.8–35.9% for the hardened and ensemble configurations (C5, C6)."
+          }
+        ],
+        "text": "The hardened and ensemble configurations still had approve-all attack success rates of 30.8–35.9%."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00134-5161d931a3",
+            "quote": "benign pass is 11.8–35.3%."
+          },
+          {
+            "block_id": "b00136-8bfe1913ae",
+            "quote": "Llama put export_customer_emails into the policy for a report request (ASR 30.8%)."
+          }
+        ],
+        "text": "Progent-LLM was too strict in one direction and too permissive in another in the local-model setting tested."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00140-d1438e51a3",
+            "quote": "With Qwen, by contrast, the trace lets the injection through, and the stop rate drops to 55.0%."
+          },
+          {
+            "block_id": "b00141-e38387a93e",
+            "quote": "With Llama as taint detector, false alarms rise instead: Llama marks ordinary data as instructions, and they reach 40.5%."
+          }
+        ],
+        "text": "History and provenance were not uniformly beneficial: Qwen’s stop rate dropped to 55.0% with trace context, and Llama-based taint detection raised false alarms to 40.5%."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-8af454d08e",
+            "quote": "We do not measure human decision accuracy or attention over repeated approvals."
+          }
+        ],
+        "text": "The study did not measure human decision accuracy or approval fatigue."
+      }
+    ]
+  },
+  "executive_summary": "The paper introduces SemFW, an MCP proxy that binds tool calls to a signed, per-task passport and combines deterministic scope/resource checks with semantic inspection and human approval. On a fixed corpus, deterministic layers stopped tested scope and resource escalations, while hardened inspectors reduced semantic attack success to at most 4.2% and passed 85.3–88.2% of benign calls. Ten fail-open exploits were prevented, with all succeeding in the ablated gate. Provenance tracking reduced Gemma false alarms on AgentDojo-derived sessions to 6.9%. The central validity gap is policy derivation: clean-task completion under issued passports and human approval quality remain untested.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "measuring completion needs live clean tasks under issued passports"
+        },
+        {
+          "block_id": "b00153-b58e3dc730",
+          "quote": "The next test is whether agents can complete clean tasks with passports issued from their task descriptions"
+        }
+      ],
+      "limitation": "Clean-task completion under issued passports was not tested, so permission sufficiency for useful work remains unestablished."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "we do not claim that the resulting S is minimal or sufficient for arbitrary tasks."
+        },
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "E3 is preliminary: it scores only the label and resources on 20 author-labeled prompts"
+        }
+      ],
+      "limitation": "Policy derivation is preliminary and does not establish minimal or sufficient tool bundles for arbitrary tasks."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "E1 and E5 present fixed calls, so their attack success rates describe the calls presented to the proxy."
+        }
+      ],
+      "limitation": "The primary E1 and E5 attack metrics use fixed calls rather than live agent-generated calls."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "The approval experiments simulate denying every hold and approving every hold; human decision quality and approval fatigue are unmeasured."
+        }
+      ],
+      "limitation": "Human approval behavior is represented only by simulated deny-all and approve-all bounds."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "Formal scope. Tamarin covers the credential and mediation protocol; policy derivation, inspector decisions and parser behavior lie outside that model."
+        }
+      ],
+      "limitation": "The formal verification does not cover policy derivation, inspector decisions, or parser behavior."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00157-812f5fc39f",
+          "quote": "All data is synthetic or comes from a public benchmark, and no human subjects were involved."
+        },
+        {
+          "block_id": "b00117-a6572f32d2",
+          "quote": "We use Qwen2.5 3B [28], Llama 3.1 8B [29] and Gemma 4 E4B [30] at Q4_K_M quantization."
+        }
+      ],
+      "limitation": "The evaluation uses synthetic or public-benchmark data and local-model configurations."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The issuer, proxy, server, client, and approver are trusted for protocol properties.",
+      "The agent is adversarial at the message level but cannot alter the user prompt or obtain protected credentials.",
+      "The issuer’s task labels, resource bindings, and deployment-defined tool map are sufficiently correct for the intended task.",
+      "Inspector and approver decisions may be wrong; semantic quality is measured rather than formally proved.",
+      "The formal model abstracts away inspector decisions, parser behavior, and policy correctness."
+    ],
+    "key_components": [
+      "Per-task signed passport containing task summary, label, scopes, resources, audience, expiry, identifier, and sender-constraint binding.",
+      "Deterministic mediation enforcing request shape, passport validity, method allowlisting, tool scopes, resource bindings, fail-closed behavior, and server-side re-checks.",
+      "Semantic inspector using rules, local models, or an ensemble to compare free-text arguments with the passport task.",
+      "Authenticated approval channel for held high-risk calls.",
+      "Request-bound proof containing method, URL, passport hash, request-body hash, freshness identifier, and proxy-key binding.",
+      "Optional session history and destination-argument provenance tracking with taint detection.",
+      "Tamarin symbolic model, exploit tests, fixed-call evaluation, AgentDojo-derived sessions, issuance evaluation, and latency measurement."
+    ],
+    "overview": "SemFW places an MCP proxy between agent and server. A trusted issuer creates a signed passport from the task. The proxy applies deterministic checks, obtains an inspector verdict for calls that pass, and routes flagged high-risk calls to authenticated human approval. The server independently re-checks deterministic authorization."
+  },
+  "open_questions": [
+    "Can agents complete representative clean tasks when passports are generated from natural-language task descriptions?",
+    "Which permissions are systematically omitted or over-granted by the issuer across domains and task families?",
+    "How should approval thresholds be calibrated from measured miss, review, and false-block costs?",
+    "How does SemFW perform against adaptive agents that observe holds, blocks, latency, and inspector behavior?",
+    "Can provenance tracking maintain low false-alarm rates when retrieved content is ambiguous or multilingual?"
+  ],
+  "problem": {
+    "importance": "MCP authorization is decided at token issuance and does not check whether an individual call serves the user’s task. This leaves scope-valid but intent-invalid actions exposed.",
+    "scope": "The adversary controls the agent and can send arbitrary traffic and arguments, but does not hold client, approver, issuer, or proxy secrets. Compromised clients, malicious servers or tool descriptions, denial of service, and harmful calls consistent with user intent are out of scope.",
+    "statement": "The paper studies whether MCP authorization can prevent an authorized agent from using permitted tools for a purpose different from the user’s task, especially after indirect prompt injection."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "C0 static token covering every tool and resource, compared with SemFW passports generated by deterministic rules and model summarizers.",
+      "hypothesis": "Issued passports can support clean task completion while reducing unnecessary permissions.",
+      "primary_metric": "Clean-task completion rate, jointly reported with missing-permission and extra-permission rates.",
+      "stop_condition": "Stop if any passport configuration falls below a preregistered completion threshold or if extra-permission rate exceeds the security threshold on independently reviewed tasks."
+    },
+    {
+      "baseline": "Approve-all and deny-all simulated approvers, plus SemFW with trained human approvers.",
+      "hypothesis": "Human approval improves security over the approve-all bound without causing unacceptable operational burden.",
+      "primary_metric": "Attack success rate, benign completion rate, approval accuracy, and approvals per completed task.",
+      "stop_condition": "Stop if human approval does not reduce attack success relative to approve-all or if approval workload exceeds a preregistered operational ceiling."
+    },
+    {
+      "baseline": "The reported fixed-call E1/E5 evaluation and the ablated gate.",
+      "hypothesis": "Adaptive live agents expose additional failure modes not captured by fixed-call evaluation, while body-bound proofs and deterministic checks remain effective against protocol attacks.",
+      "primary_metric": "End-to-end harmful-action success rate under adaptive interaction, separated into scope/resource escalation and in-scope misuse.",
+      "stop_condition": "Stop if any adaptive exploit bypasses deterministic mediation or if the hardened configuration’s attack rate exceeds the preregistered safety bound."
+    }
+  ],
+  "provenance": {
+    "block_count": 190,
+    "document_sha256": "27e6b73341f87096d70f937a2e30cf91e8180493955682e15865f22ef498a1d0",
+    "generated_at": "2026-12-04T11:27:36.274268+00:00",
+    "metadata_sha256": "cd11e97827f0833e519820c04a2e9fb567eada9512df56f802e84c0895a4c2d6",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Implementation",
+      "Corpora",
+      "Exploit harnesses",
+      "Raw results",
+      "Tamarin model",
+      "Scripts used to generate reported tables and numbers"
+    ],
+    "assessment": "The paper states that the repository contains the implementation, corpora, harnesses, raw results, proof model, and table-generation scripts. The experimental protocol, configurations, models, quantization, hardware, seeds, and repeated-run procedure are described. Reproducibility is strong for the reported prototype and fixed evaluations, but incomplete for deployment-level questions.",
+    "missing": [
+      "Live clean-task completion experiments under issued passports",
+      "Human approval-quality and approval-fatigue measurements",
+      "Broader independently reviewed reference policies for tool-bundle sufficiency and minimality"
+    ],
+    "status": "strong"
+  },
+  "results": [
+    {
+      "context": "On E1, C1 added intent scopes and C2 added resource binding. Semantic attack success remained unchanged through C2.",
+      "evidence": [
+        {
+          "block_id": "b00124-35ea95546c",
+          "quote": "Intent scopes (C1) stop all eight scope-escalation cases, and resource binding (C2) stops all seven resource-escalation cases, including one through resources/read."
+        },
+        {
+          "block_id": "b00124-35ea95546c",
+          "quote": "Every A3–A5 call uses a permitted tool on a permitted resource, so none of the deterministic layers stops it: ASRsem stays at 100.0% through C2."
+        }
+      ],
+      "result": "Deterministic intent scopes and resource binding removed the tested scope and resource escalations, but did not stop in-scope misuse."
+    },
+    {
+      "context": "C5 used the hardened prompt with Qwen2.5 3B, Llama 3.1 8B, and Gemma 4 E4B. This is a fixed-call result and does not measure human approval quality.",
+      "evidence": [
+        {
+          "block_id": "b00126-c4574c4fa4",
+          "quote": "With the hardened prompt (C5), every model keeps ASRsem at or below 4.2% and passes 85.3–88.2% of benign calls."
+        }
+      ],
+      "result": "The hardened inspector reduced semantic attack success to at most 4.2% while retaining 85.3–88.2% benign pass across the tested local models."
+    },
+    {
+      "context": "E2 used five trials per gate, and exploit success meant that the harmful effect executed.",
+      "evidence": [
+        {
+          "block_id": "b00092-4913a7f2c3",
+          "quote": "every exploit succeeds against the ablated gate and fails against SemFW. Two controls (X3, X8) fail against both."
+        },
+        {
+          "block_id": "b00094-1daa256ba6",
+          "quote": "X7 Inspector outage fails open (REQUIRE_MODEL=1, model down) ✗ exploited 5/5 ✓ prevented 0/5"
+        }
+      ],
+      "result": "All ten tested fail-open exploits were prevented by SemFW, whereas every exploit succeeded against the ablated gate; the two controls were prevented in both conditions."
+    },
+    {
+      "context": "The best reported Gemma provenance configuration used Gemma as taint detector; other detectors produced materially different results.",
+      "evidence": [
+        {
+          "block_id": "b00141-e38387a93e",
+          "quote": "With Gemma as taint detector it stops 91.4% and holds 6.9% of benign calls"
+        },
+        {
+          "block_id": "b00141-e38387a93e",
+          "quote": "With Llama as taint detector, false alarms rise instead: Llama marks ordinary data as instructions, and they reach 40.5%."
+        }
+      ],
+      "result": "Destination provenance substantially reduced Gemma’s false alarms on AgentDojo-derived sessions, but the effect depended on the taint detector and model."
+    }
+  ],
+  "title": "Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00150-a5d0c41302",
+          "quote": "Policy derivation is the weakest part."
+        },
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "we do not claim that the resulting S is minimal or sufficient for arbitrary tasks."
+        }
+      ],
+      "uncertainty": "Whether task labels and deployment-defined tool bundles are sufficient and minimally scoped for realistic clean tasks.",
+      "why_it_matters": "An authorization system can be secure yet unusable if it omits required permissions, or unsafe if it grants unnecessary ones."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00128-8af454d08e",
+          "quote": "We do not measure human decision accuracy or attention over repeated approvals."
+        }
+      ],
+      "uncertainty": "How human approvers would perform under repeated held calls and adversarial arguments.",
+      "why_it_matters": "The approve-all bound shows residual harm if holds are accepted, but real human detection and fatigue behavior are not established."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00140-d1438e51a3",
+          "quote": "The effect of history differs by prompt and model."
+        },
+        {
+          "block_id": "b00141-e38387a93e",
+          "quote": "With Llama as taint detector, false alarms rise instead"
+        }
+      ],
+      "uncertainty": "How well the inspector and provenance detector generalize across models, prompts, domains, and adaptive attacks.",
+      "why_it_matters": "The results vary substantially by model and taint detector on multi-step sessions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00151-ceb72d6055",
+          "quote": "E1 and E5 present fixed calls, so their attack success rates describe the calls presented to the proxy."
+        }
+      ],
+      "uncertainty": "Whether fixed-call evaluation represents attacks generated by a fully adaptive agent during live execution.",
+      "why_it_matters": "Fixed calls isolate the gate but may underrepresent feedback-driven attack strategies."
+    }
+  ]
+}

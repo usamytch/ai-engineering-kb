@@ -1,0 +1,33 @@
+{
+  "abstract": "An LLM agent that follows instructions hidden in a tool result can misuse a tool it is authorized to call. Model Context Protocol (MCP) authorization does not prevent this, because it decides at token issuance which tools a client may call and never sees the task the user asked for. We bind each call to that task. A trusted issuer signs a per-task passport listing the permitted tools and resources; SemFW, an MCP proxy, rejects any call outside the passport, asks a local model, the inspector, whether the remaining calls serve the task, and sends flagged high-risk calls to an authenticated human. On a fixed corpus, the passport checks stopped every tested scope and resource escalation, and the inspector cut attack success on in-scope misuse from 100% to at most 4.2% while passing 85.3-88.2% of benign calls. Two prior defenses were either too strict or too permissive. In multi-step sessions from the AgentDojo benchmark, the Gemma inspector's false alarms fell from 32.4% to 6.9% once the proxy tracked where destination arguments came from. A model in the Tamarin protocol verifier proves authenticated issuance, confinement and approval integrity for an issued passport, and shows that a standard proof of possession, which does not cover the request body, lets an observed proof authorize a different call. Checking calls against the task at the protocol boundary can thus complement model-level defenses, provided the policy is correct. Whether issued passports let agents finish clean tasks is still untested.",
+  "arxiv_id": "2612.03586v1",
+  "authors": [
+    "Ridwan Amure",
+    "Precious Sanni"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.03586v1",
+  "categories": [
+    "cs.CR",
+    "cs.AI"
+  ],
+  "comment": "10 pages, 3 figures, 7 tables. Code, data, and Tamarin models: https://github.com/instabaines/semantic-firewall-mcp",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.03586v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.03586",
+  "paper_version_id": "2612.03586v1",
+  "published": "2026-12-02T10:41:49+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-02T10:41:49+00:00",
+  "url": "https://arxiv.org/abs/2612.03586v1"
+}

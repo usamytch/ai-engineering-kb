@@ -1,0 +1,513 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "Medium. The paper combines query-side trace expansion with a simple confidence gate, an executed random-budget control, and an oracle headroom analysis. The individual ingredients are positioned as extensions of established query expansion and query-performance prediction ideas.",
+    "rationale": "The multi-seed comparison, matched random control, cost rerun, and oracle analysis are decision-relevant. Confidence is reduced by overlapping stores, target-conditioned query generation, exact-step labels, one model and data source, pooled uncertainty estimates, and the lack of downstream task evaluation.",
+    "recommended_action": "read",
+    "usefulness": "Medium for retrieval-cost diagnosis and experimental design. The results caution that a top-1 score may identify hard queries without identifying queries that benefit from expansion, and that cost savings can arise without gate quality. Usefulness for improving agent task success remains untested."
+  },
+  "claims": [
+    {
+      "claim": "SQE is a selective query-side method that leaves the memory store and indices untouched.",
+      "evidence": [
+        {
+          "block_id": "b00016-4a060de6bd",
+          "quote": "a selective, query-side-only expansion method that leaves the memory store and indices untouched"
+        }
+      ]
+    },
+    {
+      "claim": "The fixed top-1 gate identifies harder queries, but this does not establish that expansion helps those queries.",
+      "evidence": [
+        {
+          "block_id": "b00065-8dcc8220de",
+          "quote": "expanded queries reach 61.7% Recall@5 and non-expanded ones 75.9%"
+        },
+        {
+          "block_id": "b00065-8dcc8220de",
+          "quote": "This split cannot show whether expansion helps them"
+        }
+      ]
+    },
+    {
+      "claim": "The paper's central gate claim is negative: fixed top-1 gating does not reliably outperform random selection at a similar budget.",
+      "evidence": [
+        {
+          "block_id": "b00057-3ebd0aeb78",
+          "quote": "The fixed top-1 gate shows no reliable gain over a random gate."
+        },
+        {
+          "block_id": "b00058-7b35849c09",
+          "quote": "SQE gains +0.5 points with CI [−0.2,+1.1]."
+        }
+      ]
+    },
+    {
+      "claim": "The maximum benefit available from perfect gating this expansion policy is limited by the small fraction of queries whose outcome changes.",
+      "evidence": [
+        {
+          "block_id": "b00071-582df309c6",
+          "quote": "Expansion helps 5.3% of queries and hurts 4.2%"
+        },
+        {
+          "block_id": "b00071-582df309c6",
+          "quote": "The rare changes keep the absolute gain small even under perfect selection."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-065707ec50",
+            "quote": "Figure 4 sweeps τ on seed 42."
+          },
+          {
+            "block_id": "b00067-065707ec50",
+            "quote": "BM25-agreement gate variants do not close the gap"
+          },
+          {
+            "block_id": "b00069-30b314e913",
+            "quote": "we tuned each of seven gate features"
+          }
+        ],
+        "text": "The paper reports probe-type ablations, threshold sweeps, held-out threshold selection, BM25-agreement variants, and exploratory score-based gate features."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00044-2d21218546",
+            "quote": "Dense-Only, BM25-Only, Hybrid-RRF"
+          },
+          {
+            "block_id": "b00044-2d21218546",
+            "quote": "Always-Expand (both probe types on every query), and Random-Gated-Expansion"
+          }
+        ],
+        "text": "Dense-Only, BM25-Only, Hybrid-RRF, Paraphrases-Only, HyDE-Traces-Only, Always-Expand, Random-Gated-Expansion, Query2doc variants, and RM3-BM25."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00044-2d21218546",
+            "quote": "The random gate is the main control: it separates the value of expanding some queries from the value of choosing which ones."
+          }
+        ],
+        "text": "The random gate is the principal control because it separates expansion-budget effects from choosing which queries to expand."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-affc79e043",
+            "quote": "A store holds 5,000 such steps."
+          },
+          {
+            "block_id": "b00040-affc79e043",
+            "quote": "For each seed (42–49)"
+          }
+        ],
+        "text": "SWE-smith tool-split trajectories are split into individual thoughts, actions, and observations; formatted steps longer than 100 characters are retained. Each store contains 5,000 steps, with 8 resampled stores and 500 evaluation targets per seed."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-affc79e043",
+            "quote": "the 4,000 targets contain 3,577 distinct episode IDs and 3,527 distinct target texts"
+          }
+        ],
+        "text": "The evaluation contains 4,000 targets, with overlapping stores and 3,577 distinct episode IDs and 3,527 distinct target texts."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-ee0d892402",
+            "quote": "We report it at k∈{1,5,10}."
+          },
+          {
+            "block_id": "b00047-ee0d892402",
+            "quote": "We record provider-reported generation tokens and client wall-clock retrieval time in a seed-42 rerun."
+          }
+        ],
+        "text": "Recall@1, Recall@5, and Recall@10; generation tokens and client wall-clock retrieval time in a seed-42 rerun."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-ee0d892402",
+            "quote": "We use two-sided paired bootstrap tests over query rows with Holm correction across nine contrasts."
+          }
+        ],
+        "text": "Two-sided paired bootstrap tests over query rows with Holm correction across nine contrasts."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00058-7b35849c09",
+            "quote": "SQE gains +0.5 points with CI [−0.2,+1.1]."
+          },
+          {
+            "block_id": "b00054-bdac7cbccb",
+            "quote": "Recall@1 falls from 45.5% to 44.5%."
+          }
+        ],
+        "text": "The fixed top-1 gate has no reliable gain over random selection, and Recall@1 is lower than Dense-Only."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00056-1f7292be68",
+            "quote": "Query2doc-Dense reaches 59.8% Recall@5, versus 68.5% for Dense-Only."
+          },
+          {
+            "block_id": "b00056-1f7292be68",
+            "quote": "RM3-BM25 reaches 18.3%, an 11.9-point drop from BM25-Only."
+          }
+        ],
+        "text": "Query2doc-Dense and RM3-BM25 trail Dense-Only at Recall@5."
+      }
+    ]
+  },
+  "executive_summary": "This paper studies Selective Query-Side Expansion (SQE), which expands agent-memory queries only when the top-1 dense score is low. Across resampled stores and 4,000 queries, SQE reaches 69.4% Recall@5 versus 68.5% for dense retrieval, but the Holm-adjusted p-value is 0.092. It reduces measured generation tokens relative to Always-Expand, while Recall@1 decreases. The fixed gate has no reliable advantage over random selection at a similar budget. Oracle analysis indicates that expansion helps only 5.3% of queries and hurts 4.2%, limiting the headroom for gating this policy. The main threats are overlapping stores, target-conditioned generated queries, exact-step relevance labels, no downstream agent outcome, and incomplete run determinism.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00076-3242bd7897",
+          "quote": "Evaluation queries are generated by an LLM that sees the target trace"
+        },
+        {
+          "block_id": "b00076-3242bd7897",
+          "quote": "A human-audit packet is prepared but unlabeled."
+        }
+      ],
+      "limitation": "Evaluation questions are generated by an LLM that sees the target trace, which may leak target-specific wording and overstate discriminability; the prepared human-audit packet is unlabeled."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-84d35f02b1",
+          "quote": "Only the exact source step is relevant."
+        },
+        {
+          "block_id": "b00078-84d35f02b1",
+          "quote": "Recall@k may understate all methods, and possibly expansion more than dense retrieval."
+        }
+      ],
+      "limitation": "Exact-source-step relevance labels can understate methods when adjacent trajectory steps answer the same question, potentially affecting expansion and dense retrieval differently."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-d0c7d45662",
+          "quote": "The stores share about 30% of their episodes and some evaluation targets."
+        },
+        {
+          "block_id": "b00082-d0c7d45662",
+          "quote": "The pooled bootstrap intervals may understate uncertainty."
+        },
+        {
+          "block_id": "b00082-d0c7d45662",
+          "quote": "The Holm-adjusted comparison with Dense-Only gives p=0.092."
+        }
+      ],
+      "limitation": "The stores share episodes and evaluation targets, so pooled bootstrap intervals may understate uncertainty; the Holm-adjusted Dense-Only comparison is not conventionally significant at the reported value."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00084-49ecf33ac5",
+          "quote": "One embedder, one generator, one trace source, and one memory size."
+        }
+      ],
+      "limitation": "The scope is narrow: one embedder, one generator, one trace source, and one memory size."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00080-b5cb616457",
+          "quote": "Recall@k is an intermediate signal; we do not measure whether retrieved memories change agent Pass@1"
+        }
+      ],
+      "limitation": "The paper does not measure downstream agent success such as Pass@1 on software-engineering tasks."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The exact source step is the sole relevant item for each query.",
+      "The generated evaluation question is an adequate proxy for a later agent's retrieval need.",
+      "Recall@k is a useful intermediate signal for this task.",
+      "A similar expansion rate makes the random gate an informative control for gate value."
+    ],
+    "key_components": [
+      "Dense retrieval with BAAI/bge-m3 and FAISS.",
+      "A fixed top-1 gate with threshold τ=0.65.",
+      "Two hypothetical traces and two paraphrases per expanded query.",
+      "Dense and BM25 retrieval for each hypothetical trace; dense retrieval for each paraphrase.",
+      "Reciprocal Rank Fusion over the original dense list and probe lists, returning the top 10 episodes.",
+      "A matched random-gate control and an oracle analysis of per-query benefit."
+    ],
+    "overview": "SQE first performs dense retrieval and reads the top-1 cosine score. If the score is below a fixed threshold, it generates hypothetical execution traces and paraphrases, retrieves probe rankings, and fuses them with the original dense ranking using Reciprocal Rank Fusion. The memory store and indices remain unchanged."
+  },
+  "open_questions": [
+    "Does a learned gate trained on disjoint source tasks outperform a matched random gate at the same expansion budget?",
+    "Do human-written or independently generated queries preserve the reported ranking differences?",
+    "Does SQE improve downstream agent Pass@1 or issue resolution when retrieved memories are inserted into an agent context?",
+    "How do the results change with different embedders, generators, trace sources, and memory sizes?",
+    "Can relevance labels that include neighboring trajectory steps change the apparent benefit or harm of expansion?"
+  ],
+  "problem": {
+    "importance": "The proposed expansion adds LLM generation cost to every query unless selectively applied. The paper therefore evaluates both retrieval quality and the cost of expansion, while testing whether the gate provides value beyond selecting a similar expansion budget.",
+    "scope": "The study evaluates retrieval of a known target episode from SWE-smith agent steps. It does not evaluate whether retrieved memories improve downstream software-agent task success.",
+    "statement": "Long-horizon software agents must retrieve stored execution traces using later natural-language questions, although the queries and memories use different registers. The paper asks whether a cheap confidence signal can decide which queries are worth expanding."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Dense-Only plus Random-Gated-Expansion at the same expansion rate.",
+      "hypothesis": "A learned SMV-based gate improves Recall@5 over random selection at a matched expansion rate when evaluated on disjoint source tasks.",
+      "primary_metric": "Difference in Recall@5 between the learned gate and the matched random gate, with cluster-aware confidence intervals by source task.",
+      "stop_condition": "Stop and reject the hypothesis if the learned gate does not exceed the matched random gate on the preregistered primary contrast or if its confidence interval includes zero after correction."
+    },
+    {
+      "baseline": "Dense-Only and Always-Expand under the same query-generation protocol.",
+      "hypothesis": "SQE's cost-quality tradeoff persists when evaluation questions are written without access to the target trace and when generation settings are deterministic and recorded.",
+      "primary_metric": "Recall@5 per measured generation token, with Recall@1 and absolute token cost as secondary metrics.",
+      "stop_condition": "Stop and reject the hypothesis if SQE fails to match or exceed Dense-Only Recall@5 while reducing total generation tokens relative to Always-Expand."
+    },
+    {
+      "baseline": "The same agent with Dense-Only retrieval and with Always-Expand retrieval, using identical context and tool budgets.",
+      "hypothesis": "Improved retrieval quality from SQE leads to better downstream software-agent performance.",
+      "primary_metric": "Pass@1 on a fixed, held-out software-engineering task set.",
+      "stop_condition": "Stop and reject the hypothesis if SQE does not improve Pass@1 over Dense-Only or if any retrieval gain is accompanied by a statistically significant increase in agent cost without task-success benefit."
+    }
+  ],
+  "provenance": {
+    "block_count": 131,
+    "document_sha256": "21623e0867ff1953caa2c3945d23053da7ee22d56e5545db1bd5570a8a31e72f",
+    "generated_at": "2026-12-04T11:27:33.533736+00:00",
+    "metadata_sha256": "93fb3df321eff3a85fc78758af33c93047f4bd968efc62108d325064e437c078",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Code, paper sources, and per-seed summaries are provided in the stated GitHub repository.",
+      "Memory stores, evaluation pairs, and result artifacts are provided in the stated Hugging Face dataset.",
+      "Scripts 07, 09, 11, and 48 are described as reproducing metrics, multi-seed tables, and exploratory gate analysis."
+    ],
+    "assessment": "Reproduction support is substantial because code, stores, rankings, summaries, and analysis scripts are released, but determinism and environment completeness are insufficient for a strong rating.",
+    "missing": [
+      "The original runs used an unpinned upstream dataset revision.",
+      "Generator inference seeds were not recorded.",
+      "The human-audit packet is prepared but unlabeled.",
+      "The released artifacts preserve evaluated inputs and outcomes, but the supplied blocks do not establish full environment, dependency, or hardware pinning."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the primary multi-seed quality comparison.",
+      "evidence": [
+        {
+          "block_id": "b00054-bdac7cbccb",
+          "quote": "Table 1 shows SQE at 69.4% Recall@5 against 68.5% for Dense-Only. The paired difference is +0.9 points with 95% CI [+0.1,+1.7] (Table 2)."
+        }
+      ],
+      "result": "Across the multi-store aggregate, SQE obtains 69.4% Recall@5, compared with 68.5% for Dense-Only, for a paired difference of +0.9 points."
+    },
+    {
+      "context": "The method changes ranking quality differently at top 1 and top 5.",
+      "evidence": [
+        {
+          "block_id": "b00054-bdac7cbccb",
+          "quote": "Recall@1 falls from 45.5% to 44.5%."
+        },
+        {
+          "block_id": "b00054-bdac7cbccb",
+          "quote": "SQE recovers 140 targets that dense retrieval missed but loses 105 that it found"
+        },
+        {
+          "block_id": "b00054-bdac7cbccb",
+          "quote": "SQE’s Recall@5 has a sample standard deviation of 2.7 points"
+        }
+      ],
+      "result": "SQE decreases Recall@1 relative to Dense-Only, from 45.5% to 44.5%, despite the Recall@5 increase."
+    },
+    {
+      "context": "The random gate expands at a similar mean rate and uses the identical expansion code.",
+      "evidence": [
+        {
+          "block_id": "b00049-8c1dd00bc4",
+          "quote": "SQE expands 48.2% of queries on average; the random gate expands 45.9%."
+        },
+        {
+          "block_id": "b00052-6d6892d04c",
+          "quote": "Random-Gated-Expansion 4000 +0.5 [-0.2, +1.1] 0.170 0.340"
+        },
+        {
+          "block_id": "b00052-6d6892d04c",
+          "quote": "Baseline Queries ΔR@5 95% CI p Holm p"
+        }
+      ],
+      "result": "SQE does not show a reliable advantage over the executed random-gate control: the difference is +0.5 Recall@5 points with a confidence interval of [-0.2,+1.1]."
+    },
+    {
+      "context": "The cost rerun uses seed 42, while recall values are the archived eight-seed means; this is a cross-run comparison rather than a fully matched multi-seed cost estimate.",
+      "evidence": [
+        {
+          "block_id": "b00060-b0560896dd",
+          "quote": "SQE uses 405 tokens and 2.8 s per query versus 899 tokens and 5.4 s for Always-Expand"
+        },
+        {
+          "block_id": "b00060-b0560896dd",
+          "quote": "The archived recalls are 69.4% and 69.2%, respectively."
+        },
+        {
+          "block_id": "b00123-7563092878",
+          "quote": "Selective-QE 46.0 1.38 209.2 405.1 2.77 Always-Expand 100.0 2.99 455.5 899.3 5.37"
+        },
+        {
+          "block_id": "b00060-b0560896dd",
+          "quote": "Figure 3 pairs the eight-seed Recall@5 means with costs from the seed 42 token-measured rerun."
+        }
+      ],
+      "result": "Selective expansion reduces measured generation cost relative to Always-Expand while retaining similar Recall@5 in the tested configurations."
+    },
+    {
+      "context": "This bounds the achievable gain for the tested Always-Expand policy under perfect per-query selection.",
+      "evidence": [
+        {
+          "block_id": "b00071-582df309c6",
+          "quote": "An oracle that expands exactly the queries that expansion helps would reach 73.5% Recall@5, against 68.2% for dense retrieval"
+        },
+        {
+          "block_id": "b00071-582df309c6",
+          "quote": "Expansion helps 5.3% of queries and hurts 4.2%"
+        }
+      ],
+      "result": "The held-out oracle reaches 73.5% Recall@5 against 68.2% for dense retrieval, but expansion helps only 5.3% of queries and hurts 4.2%."
+    }
+  ],
+  "title": "When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-d0c7d45662",
+          "quote": "The stores share about 30% of their episodes and some evaluation targets."
+        },
+        {
+          "block_id": "b00082-d0c7d45662",
+          "quote": "The pooled bootstrap intervals may understate uncertainty."
+        }
+      ],
+      "uncertainty": "Whether SQE's +0.9 Recall@5 improvement over Dense-Only generalizes beyond the overlapping resampled stores.",
+      "why_it_matters": "The dependence structure may make the reported pooled interval too optimistic and limits the strength of the multi-seed inference."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00069-30b314e913",
+          "quote": "the SMV gate gained 1.1 Recall@5 points"
+        },
+        {
+          "block_id": "b00069-30b314e913",
+          "quote": "Bonferroni-adjusted p=0.055"
+        },
+        {
+          "block_id": "b00069-30b314e913",
+          "quote": "Confirming the SMV result requires an evaluation on disjoint source tasks."
+        }
+      ],
+      "uncertainty": "Whether the exploratory SMV gate's apparent benefit is robust.",
+      "why_it_matters": "The reported result is exploratory, has Bonferroni-adjusted p=0.055, and is explicitly said to require disjoint source-task evaluation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00032-5f99c1de72",
+          "quote": "it does not measure task success."
+        },
+        {
+          "block_id": "b00090-2e18a43167",
+          "quote": "The effect on agents’ downstream behavior remains open."
+        }
+      ],
+      "uncertainty": "Whether retrieval improvements translate into improved agent behavior.",
+      "why_it_matters": "The benchmark measures target retrieval rather than task completion or downstream software-agent success."
+    }
+  ]
+}

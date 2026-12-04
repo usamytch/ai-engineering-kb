@@ -1,0 +1,513 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: the paper frames downstream stale conclusions as a distinct maintenance problem and evaluates it with explicit source and derived probes.",
+    "rationale": "The central problem is clearly specified and supported by controlled two-session evaluation, strong derived-update gains, ablations, error analysis, and cost measurements. Confidence is medium because edge annotation is weak, the main ablation is narrow, external evaluation is single-turn, and reproducibility artifacts are not identified in the supplied blocks.",
+    "recommended_action": "read",
+    "usefulness": "Potentially high for agent-memory systems because the benchmark measures whether a system revises generated conclusions rather than only retrieving updated source facts. Practical adoption is tempered by graph-extraction quality and reported cost."
+  },
+  "claims": [
+    {
+      "claim": "The paper defines a derived memory as stored evidence whose validity or value depends on other evidence, and defines derived memory maintenance as revising changed source evidence together with affected downstream derived memories.",
+      "evidence": [
+        {
+          "block_id": "b00008-ea64e808ca",
+          "quote": "we define stored evidence whose validity or value depends on other evidence as a derived memory"
+        },
+        {
+          "block_id": "b00024-04846ce9bf",
+          "quote": "DMM revises the changed source evidence together with every derived memory affected by it."
+        }
+      ]
+    },
+    {
+      "claim": "DRM-Bench contains 3,200 two-session scenarios across semantic, episodic, and procedural memory.",
+      "evidence": [
+        {
+          "block_id": "b00009-22783e0397",
+          "quote": "We introduce DRM-Bench as an evaluation with 3,200 two-session scenarios across semantic, episodic, and procedural memory."
+        }
+      ]
+    },
+    {
+      "claim": "DUNE represents evidence and dependencies as a graph and propagates source updates across that graph.",
+      "evidence": [
+        {
+          "block_id": "b00003-5af8dffe9a",
+          "quote": "DUNE (Derived memory Updating through Networked Evidence), which maps evidence to nodes and dependencies to edges, then propagates source updates over the resulting graph."
+        }
+      ]
+    },
+    {
+      "claim": "The benchmark deliberately writes actual Round 1 responses back before Session 2, testing whether systems rely on their own outdated generated answers.",
+      "evidence": [
+        {
+          "block_id": "b00009-22783e0397",
+          "quote": "The system’s answers are written back before Session 2 updates the evidence."
+        },
+        {
+          "block_id": "b00009-22783e0397",
+          "quote": "This closed loop tests whether a system continues to rely on its own outdated generated answers"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00083-61a3ab5e3e",
+            "quote": "Two variants are evaluated: (1) w/o propagation"
+          },
+          {
+            "block_id": "b00083-61a3ab5e3e",
+            "quote": "(2) w/o derived edge"
+          },
+          {
+            "block_id": "b00083-61a3ab5e3e",
+            "quote": "(3) single activity"
+          },
+          {
+            "block_id": "b00083-61a3ab5e3e",
+            "quote": "(4) simple invalidation"
+          },
+          {
+            "block_id": "b00168-60f51418fd",
+            "quote": "w/o depends-on, which sets the depends-on factor weight to zero"
+          }
+        ],
+        "text": "The paper evaluates removal of propagation, removal of derived edges, a single activity score, and simple invalidation; an appendix additionally evaluates removal of depends-on edges."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00072-0e98970d6a",
+            "quote": "We compare DUNE with three retrieval baselines: a deterministic token-hash retriever, dense RAG using sentence embeddings (Lewis et al., 2020; Reimers and Gurevych, 2019), and BM25 RAG (Robertson and Zaragoza, 2009)."
+          },
+          {
+            "block_id": "b00072-0e98970d6a",
+            "quote": "We also evaluate five general-purpose memory systems: Mem0 (Chhikara et al., 2025), A-MEM (Xu et al., 2025), LangMem (LangChain, 2026), LightMem (Zhang et al., 2026), and PowerMem, evaluated through its PowerContext implementation (PowerContext Team, 2026)."
+          }
+        ],
+        "text": "The main comparison includes token-hash retrieval, dense RAG, BM25 RAG, Mem0, A-MEM, LangMem, LightMem, and PowerMem."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "Semantic memory contains 2,400 scenarios"
+          },
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "Episodic memory contains 400 scenarios"
+          },
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "Procedural memory (Tool) contains 400 scenarios"
+          }
+        ],
+        "text": "DRM-Bench contains 2,400 semantic scenarios, 400 episodic scenarios, and 400 procedural Tool scenarios, totaling 3,200 scenarios."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "including Natural Questions, TriviaQA, SQuAD, HotpotQA, and RACE"
+          },
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "the three corpora released with EpBench, default, world-news, and science-fiction settings"
+          },
+          {
+            "block_id": "b00030-02383e65e6",
+            "quote": "Procedural memory (Tool) contains 400 scenarios constructed from ToolBench"
+          }
+        ],
+        "text": "Semantic scenarios draw on Natural Questions, TriviaQA, SQuAD, HotpotQA, and RACE; episodic scenarios use three EpBench corpora; procedural scenarios are constructed from ToolBench."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00088-c389c1c979",
+            "quote": "We report belief_r,MEME and MemoryAgentBench comparison used the static single-turn protocol, Session 1 only"
+          },
+          {
+            "block_id": "b00088-c389c1c979",
+            "quote": "Each method was evaluated on 1,744 questions"
+          }
+        ],
+        "text": "External evaluation uses belief_r, MEME, and MemoryAgentBench under a static single-turn protocol with 1,744 questions per method."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-e0bf93ca06",
+            "quote": "We report token-level F1 and an independent LLM-judge score(J)."
+          },
+          {
+            "block_id": "b00070-2c078088a6",
+            "quote": "We additionally report JointUpdate"
+          }
+        ],
+        "text": "The main metrics are token-level F1, an independent LLM-judge score, SourceUpdate, DerivedUpdate, and JointUpdate."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00096-698a95d44a",
+            "quote": "PropagationAccuracy measures whether the derived probe is answered correctly among scenarios in which the updated source has already been recovered."
+          },
+          {
+            "block_id": "b00094-98939d0da1",
+            "quote": "Conditional propagation accuracy (Prop.) and exact old-answer residual (OldRes.; lower is better)"
+          }
+        ],
+        "text": "The error analysis reports conditional PropagationAccuracy and exact OldAnswerResidual, where lower residual is better."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00078-8f2f580879",
+            "quote": "On Tool, however, DUNE ’s DerivedUpdate score (65.3%) is only 4.8 points above the strongest RAG baselines"
+          }
+        ],
+        "text": "DUNE’s advantage is smaller on Tool: its 65.3% DerivedUpdate is only 4.8 points above the strongest RAG baselines reported by the paper."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-80803b2309",
+            "quote": "Mem0 40.6 20.8 45.8% 29.5% 59.8 25.3 61.5% 38.0% 18.0 9.0 59.8% 13.5% 39.5 18.4 55.7% 27.0%"
+          }
+        ],
+        "text": "Mem0 performs substantially worse on derived updating than on source updating in the main table, with average SourceUpdate 55.7% and DerivedUpdate 27.0%."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00170-54e007ce11",
+            "quote": "removing components slightly increases answer F1 (from 49.1% to 51.7–52.3%), even as Judge accuracy and the update measures decline."
+          }
+        ],
+        "text": "The appendix ablation shows that removing components can increase F1 while decreasing update-sensitive metrics."
+      }
+    ]
+  },
+  "executive_summary": "The paper defines derived memory maintenance: updating a source fact must also revise downstream conclusions, answers, and plans that depend on it. It introduces DRM-Bench, 3,200 two-session scenarios spanning semantic, episodic, and procedural memory, and DUNE, a graph-based method with validity and currentness propagation. On the reported benchmark, DUNE reaches 52.0% F1, 84.8% SourceUpdate, and 73.6% DerivedUpdate, with a larger margin over the strongest baseline for derived than source updates. Evidence graph annotation is weak for edges (mean F1 37.38%), and the main ablation is limited to 200 semantic scenarios. Reported external results are partial and the supplied blocks do not document released code or benchmark artifacts.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00039-283abfcc3e",
+          "quote": "Nodes 49.66% 62.65% 56.16% All edges 31.51% 43.24% 37.38%"
+        }
+      ],
+      "limitation": "The graph-construction annotation results indicate weak dependency-edge agreement: mean F1 is 37.38% for all edges, compared with 56.16% for nodes."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00083-61a3ab5e3e",
+          "quote": "We conduct ablation experiments on a random 200 scenarios from the SE dataset"
+        }
+      ],
+      "limitation": "The main component ablation is narrow: it uses a random 200-scenario semantic sample rather than the full benchmark or all memory types."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00168-60f51418fd",
+          "quote": "it does not constitute a factorial test of representation and propagation."
+        }
+      ],
+      "limitation": "The paper explicitly states that the appendix ablation is not factorial, so it cannot isolate representation–propagation interaction effects."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00088-c389c1c979",
+          "quote": "used the static single-turn protocol, Session 1 only"
+        }
+      ],
+      "limitation": "The external benchmark protocol is static and single-turn, so it does not directly test the two-session QA1-writeback phenomenon central to DRM-Bench."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-21d3a72e47",
+          "quote": "Input tokens / scenario 11,149.76 3,524.76"
+        },
+        {
+          "block_id": "b00105-21d3a72e47",
+          "quote": "Pilot peak process-tree RSS (MiB) 1,736.08 758.44"
+        }
+      ],
+      "limitation": "DUNE is substantially more expensive than BM25 in the reported pilot: it uses 11,149.76 input tokens per scenario versus 3,524.76 and has peak process-tree RSS of 1,736.08 MiB versus 758.44 MiB."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00074-a43de6b7c4",
+          "quote": "Full results (%) on DRM."
+        },
+        {
+          "block_id": "b00076-d86c04dc88",
+          "quote": "Experiments are shown in Table 3."
+        }
+      ],
+      "limitation": "The supplied blocks do not specify statistical confidence intervals, significance tests, or cross-seed variance for the main benchmark comparison."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "A downstream answer can be represented as evidence whose currentness depends on its premises.",
+      "Natural-language dependencies can be recovered sufficiently well from proposition structure, provenance, discourse cues, and temporal ordering.",
+      "A proposition should remain active only when it is both supported and current.",
+      "The benchmark’s two-session chronology and QA1 writeback represent the intended stale-derived-memory failure mode."
+    ],
+    "key_components": [
+      "DRM-Bench uses Session 1 source and derived queries, writes actual Round 1 responses back into memory, appends Session 2, and evaluates Round 2 source and derived queries.",
+      "DUNE constructs proposition-level nodes with normalized subject, predicate, object, effective time, and source attributes.",
+      "The propagation objective uses separate validity and currentness losses with relation-specific hinge-loss penalties.",
+      "The solver first optimizes validity, then currentness, projects depends-on pairs onto the dependency constraint, and retrieves by activity ai=vi∗ci∗."
+    ],
+    "overview": "DUNE alternates incremental evidence-graph construction with full-graph propagation. Evidence becomes proposition-level nodes; supports, contradicts, depends-on, and supersedes relations become edges. Each node receives validity and currentness values, and retrieval ranks nodes by their product."
+  },
+  "open_questions": [
+    "Can DUNE maintain its derived-update advantage on real conversational traces with noisy, incomplete, or conflicting provenance?",
+    "What is the effect of replacing heuristic edge extraction with oracle dependency edges?",
+    "How do accuracy, token cost, memory growth, and latency scale with graph size and update depth?",
+    "Can the method support multiple sequential updates beyond the two-session evaluation protocol?",
+    "Which components are necessary across episodic and procedural memory, where the reported gains differ substantially?"
+  ],
+  "problem": {
+    "importance": "The paper argues that direct source correction is insufficient because memory systems may retrieve their own obsolete generated answers. In the running example, changing a meeting from 16:00 to 15:30 should change the departure answer from 15:15 to 14:45.",
+    "scope": "The task covers semantic, episodic, and procedural memory in two-session scenarios. It evaluates source and derived probes after Round 1 answers are written back and Session 2 updates the evidence.",
+    "statement": "The paper studies stale downstream memories: a stored conclusion may remain unchanged after the source evidence used to derive it is updated."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "DUNE with the paper’s extracted edges; additionally compare against DUNE with gold edges on the same scenarios.",
+      "hypothesis": "Oracle dependency edges will substantially improve DerivedUpdate and reduce the gap between graph construction quality and downstream performance.",
+      "primary_metric": "DerivedUpdate accuracy, with edge precision/recall as a secondary metric.",
+      "stop_condition": "Stop after evaluating the full DRM-Bench test set and report the experiment as inconclusive if the oracle-edge condition does not improve DerivedUpdate by at least 3 percentage points."
+    },
+    {
+      "baseline": "The reported Qwen-Flash generation and GLM-5.3 judge configuration.",
+      "hypothesis": "DUNE’s derived-update advantage persists across answer-generation and judging models rather than depending on Qwen-Flash and GLM-5.3.",
+      "primary_metric": "Macro-average DerivedUpdate across at least three generation/judge configurations.",
+      "stop_condition": "Stop if the method ranking reverses in two or more configurations or if DUNE’s macro-average DerivedUpdate advantage falls below 3 percentage points in every alternative configuration."
+    },
+    {
+      "baseline": "BM25 RAG and DUNE evaluated under the existing two-session protocol.",
+      "hypothesis": "Explicit dependency propagation provides greater benefit as update depth increases.",
+      "primary_metric": "DerivedUpdate as a function of minimum intended reasoning depth and number of sequential updates.",
+      "stop_condition": "Stop after matched scenarios at each depth have been evaluated; reject the hypothesis if DUNE shows no monotonic or statistically reliable advantage over BM25 as depth increases."
+    }
+  ],
+  "provenance": {
+    "block_count": 225,
+    "document_sha256": "3a3412d40c38868b9480336d01ad7e848235a74866ce3ad17acab69f39c494a5",
+    "generated_at": "2026-12-04T11:27:36.555230+00:00",
+    "metadata_sha256": "e2e813d318b1a2560e20fb9674f0e3fe88c5cfde94c6b57d9ac5410576c81fda",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied blocks specify the benchmark composition, evaluation chronology, model names, judge name, retrieval cutoff, DUNE weights, and optimization limits.",
+      "The supplied blocks include metric definitions, an ablation table, sensitivity results, a cost profile, and a formal evaluation protocol."
+    ],
+    "assessment": "The evaluation protocol is comparatively explicit, especially about method-specific stores, QA1 writeback, and session order. Reproduction remains partial because the supplied document blocks do not identify executable artifacts or complete experiment logs.",
+    "missing": [
+      "No code repository, benchmark download, graph-construction implementation, model checkpoints, or run scripts are identified in the supplied blocks.",
+      "No complete per-scenario predictions, random seeds for the main comparison, confidence intervals, or significance tests are supplied.",
+      "The text gives implementation settings but not every parser, prompting, or judge-detail required for independent reproduction."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "These are macro averages across DRM-SE, DRM-EP, and DRM-Tool in the main comparison.",
+      "evidence": [
+        {
+          "block_id": "b00075-80803b2309",
+          "quote": "Dune 48.3 58.3 85.5% 66.3% 73.7 81.3 90.0% 89.3% 34.0 68.0 78.8% 65.3% 52.0 69.2 84.8% 73.6%"
+        }
+      ],
+      "result": "Across the three memory types, DUNE reports 52.0% average F1, 84.8% SourceUpdate, and 73.6% DerivedUpdate."
+    },
+    {
+      "context": "The comparison is against the reported eight baselines.",
+      "evidence": [
+        {
+          "block_id": "b00003-5af8dffe9a",
+          "quote": "improves averaged F1, LLM Judge, SourceUpdate accuracy, and DerivedUpdate accuracy by 9.6, 14.8, 22.2, and 22.5 points, respectively."
+        }
+      ],
+      "result": "The paper reports that DUNE improves averaged F1, Judge accuracy, SourceUpdate accuracy, and DerivedUpdate accuracy by 9.6, 14.8, 22.2, and 22.5 points, respectively."
+    },
+    {
+      "context": "The paper presents these domain differences as evidence that memory type affects the benefit of dependency propagation.",
+      "evidence": [
+        {
+          "block_id": "b00078-8f2f580879",
+          "quote": "DUNE ’s DerivedUpdate advantage is most pronounced on EP (89.3%)"
+        },
+        {
+          "block_id": "b00078-8f2f580879",
+          "quote": "On Tool, however, DUNE ’s DerivedUpdate score (65.3%)"
+        }
+      ],
+      "result": "DUNE’s strongest reported derived-update result is on DRM-EP at 89.3%, while its DRM-Tool derived-update score is 65.3%."
+    },
+    {
+      "context": "These metrics are reported on the full 3,200-scenario benchmark.",
+      "evidence": [
+        {
+          "block_id": "b00097-6a5e3ea704",
+          "quote": "DUNE has the highest macro-average propagation accuracy (69.7%) and the lowest macro-average old-answer residual (2.4%)."
+        }
+      ],
+      "result": "DUNE has the highest macro-average propagation accuracy at 69.7% and the lowest macro-average exact old-answer residual at 2.4%."
+    },
+    {
+      "context": "The ablation compares update strategies on the reported 200-scenario sample.",
+      "evidence": [
+        {
+          "block_id": "b00086-d020183b59",
+          "quote": "Single activity 61.50% 45.50% 53.50% Simple invalidation 74.00% 50.50% 62.25% Full (DUNE) 81.50% 51.00% 66.25%"
+        },
+        {
+          "block_id": "b00083-61a3ab5e3e",
+          "quote": "We conduct ablation experiments on a random 200 scenarios from the SE dataset"
+        }
+      ],
+      "result": "In the component ablation on 200 DRM-SE scenarios, full DUNE reaches 81.50% Source Update and 51.00% Derived Update; single activity reaches 61.50% and 45.50%, while simple invalidation reaches 74.00% and 50.50%."
+    }
+  ],
+  "title": "DUNE: Keeping Derived Memories Consistent with Changing Facts",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00168-60f51418fd",
+          "quote": "it does not constitute a factorial test of representation and propagation."
+        }
+      ],
+      "uncertainty": "How much of DUNE’s improvement comes from graph structure, the depends-on relation, or the propagation solver independently?",
+      "why_it_matters": "The appendix compares selected variants but explicitly says it is not a factorial test."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00066-a14b7096c5",
+          "quote": "We uses Qwen-Flash for answer generation"
+        },
+        {
+          "block_id": "b00066-a14b7096c5",
+          "quote": "GLM-5.3 is used to evaluates the answer."
+        }
+      ],
+      "uncertainty": "How robust are the reported gains to different answer-generation models and judge models?",
+      "why_it_matters": "The main setup uses Qwen-Flash for generation and GLM-5.3 for evaluation, while sensitivity uses Claude Haiku 4.5."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00030-02383e65e6",
+          "quote": "GPT-5.6-sol generates scenarios, which are manually checked."
+        }
+      ],
+      "uncertainty": "Whether synthetic benchmark construction generalizes to naturally occurring long-term agent interactions.",
+      "why_it_matters": "The benchmark is generated by GPT-5.6-sol and manually checked, while the central phenomenon depends on realistic dependencies and updates."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00037-2b93002ded",
+          "quote": "We extract 40 scenarios randomly"
+        },
+        {
+          "block_id": "b00039-283abfcc3e",
+          "quote": "All edges 31.51% 43.24% 37.38%"
+        }
+      ],
+      "uncertainty": "How performance changes when graph extraction errors are measured on the full benchmark rather than a small annotated sample.",
+      "why_it_matters": "The reported edge annotation F1 is low and can directly affect propagation quality."
+    }
+  ]
+}

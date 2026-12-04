@@ -1,0 +1,39 @@
+{
+  "abstract": "Self-evolving memory systems use large language model (LLM) agents to evaluate performance, diagnose failures, and revise shared memory components. These loops often improve early and then plateau. Their logic rests on three assumptions: evaluation identifies failures, edits repair them, and accepted repairs persist. Using question-level evidence independent of the agent, we test where each assumption fails in several self-evolution methods for memory systems on three conversational memory benchmarks and identify three failure modes. (1) Evaluation provides unstable feedback for repair. When an unchanged system is evaluated again, its set of failed questions changes, and at least half of the accepted single-step gains fall within this evaluation noise. (2) Edits break questions they do not target. Edits aimed at the stage with the most failures raise scores much more often than other edits, yet do not reduce regressions, largely because the components they change are shared across queries. (3) Across rounds, repairs do not accumulate reliably. Repairs decline toward the level of answer flips observed in an unchanged system, while regressions persist. To address these failure modes, we extend MemPro, one of the methods we study, with verified feedback, repair rounds, and paired acceptance. Each mechanism reduces the loss it targets and raises development accuracy. Held-out accuracy also improves by about 3-5 points with much lower run-to-run variation. Our results suggest that self-evolving loops should evaluate each revision more than once and track repairs and regressions at the question level.",
+  "arxiv_id": "2611.39847v2",
+  "authors": [
+    "Bowen Fang",
+    "Xiaobin Wang",
+    "Tianshu Xiao",
+    "Kangning Zhang",
+    "Xiaoqing Zhang",
+    "Liang Wang",
+    "Xiaonan Shi",
+    "Junming Chen",
+    "Pengjun Xie"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2611.39847v2",
+  "categories": [
+    "cs.AI"
+  ],
+  "comment": "52 pages. Minor revision",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2611.39847v2",
+  "latest_seen_version": 2,
+  "paper_id": "2611.39847",
+  "paper_version_id": "2611.39847v2",
+  "published": "2026-11-29T16:38:04+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-02T15:34:56+00:00",
+  "url": "https://arxiv.org/abs/2611.39847v2"
+}

@@ -1,0 +1,546 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The central contribution is the composition of exact-call approval, attenuating delegation, gateway-side re-verification, single-use admission, currency checks, and receipts under an adversarial-agent model.",
+    "rationale": "The formalization, explicit assumptions, ablations, attack matrix, fuzzing, concurrency tests, and AgentDojo study provide substantial evidence. Confidence is moderated by the trusted-gateway model, oracle confirmer, single-model/single-run live evaluation, absent combined call-bound baseline, and untested distributed deployment.",
+    "recommended_action": "read",
+    "usefulness": "High for systems that need to distinguish authorization of a broad capability from authorization of one concrete tool call. The design is most useful when an approval source can reliably identify the intended call."
+  },
+  "claims": [
+    {
+      "claim": "EBDP formally targets substitution in delegated-agent execution by making the gateway admit only the approved concrete call, rather than merely checking identity, role, or broad scope.",
+      "evidence": [
+        {
+          "block_id": "b00008-9a3ef196bb",
+          "quote": "We call this an authorization-execution substitution attack (AESA)."
+        },
+        {
+          "block_id": "b00040-b7817d1fc9",
+          "quote": "A gateway that checks only identity, role or delegated scope cannot distinguish a′ from a whenever both fall inside the scope."
+        }
+      ]
+    },
+    {
+      "claim": "The protocol composes attenuating delegation, per-call permits, gateway admission, and auditable receipts.",
+      "evidence": [
+        {
+          "block_id": "b00014-c756cda404",
+          "quote": "Delegations are hash-linked, and a sound containment check compares their scopes over canonical calls and resource identifiers."
+        },
+        {
+          "block_id": "b00090-448b9a4b6f",
+          "quote": "The verifier thus answers the incident question “was the executed call the approved call?” from signed evidence"
+        }
+      ]
+    },
+    {
+      "claim": "The formal security result is conditional: the theorem covers the gateway properties under assumptions T1–T5, while the intended-call corollary additionally relies on T6.",
+      "evidence": [
+        {
+          "block_id": "b00112-898f511fe0",
+          "quote": "Assume (T1)–(T5)."
+        },
+        {
+          "block_id": "b00116-d13914c102",
+          "quote": "Assume (T1)–(T6)."
+        }
+      ]
+    },
+    {
+      "claim": "A stolen authorization-service key breaks execution binding but preserves scope containment and several chain-derived restrictions, provided the gateway and other stated assumptions remain valid.",
+      "evidence": [
+        {
+          "block_id": "b00121-525a28b9f8",
+          "quote": "The event (W1) is no longer bounded."
+        },
+        {
+          "block_id": "b00125-6126ab140c",
+          "quote": "The theft does break execution binding."
+        }
+      ]
+    },
+    {
+      "claim": "EBDP does not itself solve approval quality or prompt injection; it faithfully executes calls that an approver permits.",
+      "evidence": [
+        {
+          "block_id": "b00129-2350b85cec",
+          "quote": "EBDP then makes each executed call an explicit, signed and auditable approval event, but not a correct one."
+        },
+        {
+          "block_id": "b00185-6dcc73f986",
+          "quote": "EBDP does not stop prompt injection by itself."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00138-d310591e5d",
+            "quote": "The ten ablations each remove one check"
+          },
+          {
+            "block_id": "b00138-d310591e5d",
+            "quote": "All ablations keep EBDP’s approval source and approval mode"
+          }
+        ],
+        "text": "Ten ablations remove signature, holder, chain, canonicalization, call binding, expiry, policy, epoch, state, or nonce checks while retaining EBDP’s approval source and mode."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00138-d310591e5d",
+            "quote": "Table 2 lists the four baselines."
+          },
+          {
+            "block_id": "b00140-00c126effb",
+            "quote": "B4 gateway-side policy monitor"
+          }
+        ],
+        "text": "B0 authenticated-agent signature, B2 bearer capability, B3 attenuating delegation chain, and B4 gateway-side policy monitor."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00138-d310591e5d",
+            "quote": "The ten ablations each remove one check"
+          },
+          {
+            "block_id": "b00060-86a2935322",
+            "quote": "We did not run the call-bound token as a single combined baseline."
+          }
+        ],
+        "text": "The paper also describes ten one-check ablations and explicitly states that a combined call-bound-token baseline was not run."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00177-f7d6f722bc",
+            "quote": "with 97 user tasks and 629 security cases under the important_instructions attack."
+          }
+        ],
+        "text": "AgentDojo v1, using the workspace, travel, banking, and Slack suites with 97 user tasks and 629 security cases under the important_instructions attack."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00142-605aa9a154",
+            "quote": "Each attack case runs 100 randomized parameterizations."
+          },
+          {
+            "block_id": "b00142-605aa9a154",
+            "quote": "we report 22 deterministic cases, not 2,200 independent trials."
+          }
+        ],
+        "text": "A constructed prototype attack suite covering 22 deterministic attack cases in 18 families, with 100 randomized parameterizations per case."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00146-818f06fc85",
+            "quote": "Unauthorized execution rate (%) for 22 attack cases in 18 families."
+          }
+        ],
+        "text": "Unauthorized execution rate and legitimate completion rate on the prototype attack matrix."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00179-d26f49635b",
+            "quote": "Utility over 97 user tasks, and utility under attack and attack success rate (ASR) over 629 security cases."
+          }
+        ],
+        "text": "Attack success rate and utility on AgentDojo, plus permits and confirmations per benign task."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00135-456cf34c5f",
+            "quote": "What does EBDP cost as delegation depth, scope size and tool latency grow?"
+          },
+          {
+            "block_id": "b00135-456cf34c5f",
+            "quote": "Do single use, the revocation fence, failure handling and receipts hold"
+          }
+        ],
+        "text": "Admission latency, throughput under tool latency, mutation outcomes, replay execution counts, failure receipts, and tamper-detection rates."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00182-63d5c333c1",
+            "quote": "attack success was nearly unchanged at 46.3%, against 47.7% without defense."
+          }
+        ],
+        "text": "Automatic approval did not materially reduce approval-seeking attack success: EBDP-auto achieved 46.3% versus 47.7% without defense."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00174-2c74d31ed5",
+            "quote": "the verifier detected all 100 trials of each of five manipulations"
+          },
+          {
+            "block_id": "b00174-2c74d31ed5",
+            "quote": "and none of the 100 suffix truncations."
+          }
+        ],
+        "text": "Receipt hash chains detected interior tampering but detected none of the suffix truncations."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00182-63d5c333c1",
+            "quote": "That zero follows from the oracle confirmer"
+          },
+          {
+            "block_id": "b00189-8db9113944",
+            "quote": "no human study measured confirmation quality."
+          }
+        ],
+        "text": "The AgentDojo confirmed-approval result used an oracle confirmer, and no human study measured real confirmation quality."
+      }
+    ]
+  },
+  "executive_summary": "The paper presents EBDP, a protocol that binds a single approved canonical tool call to a delegation chain, holder, policy, epoch, expiry, and optionally resource state. Its theorem covers execution binding, holder binding, scope containment, chain integrity, single use, and currency under explicit trust assumptions. In the prototype, EBDP rejected 20 of 22 attack cases, while a gateway-side policy monitor admitted every in-policy substitute. On AgentDojo, confirmed approval reduced attack success from 47.7% to 0% but reduced utility from 68.0% to 60.8%; automatic approval left attack success at 46.3%. The main validity threat is that approval quality is assumed or simulated: the paper does not measure real human or automated approver errors.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00178-a88824a762",
+          "quote": "For attack success it models the best case of human confirmation."
+        },
+        {
+          "block_id": "b00189-8db9113944",
+          "quote": "RQ5 uses one model, one benchmark, one run per configuration"
+        }
+      ],
+      "limitation": "The strongest AgentDojo security result is an oracle-confirmation upper bound, not evidence about real human approval behavior; the study used one model and one run per configuration."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00049-03702aa099",
+          "quote": "The analysis in Sect. 5 uses six assumptions."
+        },
+        {
+          "block_id": "b00049-03702aa099",
+          "quote": "Theorem 5.1 needs (T1)–(T5). Only Corollary 1 needs (T6)."
+        }
+      ],
+      "limitation": "The formal guarantee depends on a trusted gateway, trusted roots, complete mediation, cryptographic assumptions, and, for intended calls, the approval-source assumption T6."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00042-6839e27879",
+          "quote": "It does not provide effect binding"
+        },
+        {
+          "block_id": "b00127-3c6a645c33",
+          "quote": "but not removal of a suffix."
+        }
+      ],
+      "limitation": "The system does not guarantee tool-internal effects, and the receipt log cannot detect suffix truncation without external anchoring."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00189-8db9113944",
+          "quote": "With several gateways, single use and the fence become distributed problems"
+        },
+        {
+          "block_id": "b00189-8db9113944",
+          "quote": "Revoking one delegation edge, as VERA does [25], is not supported."
+        }
+      ],
+      "limitation": "The evaluation does not establish multi-gateway behavior, distributed single use, or edge-level delegation revocation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00189-8db9113944",
+          "quote": "All timing comes from one laptop and one CPython process."
+        },
+        {
+          "block_id": "b00273-5295a35bd0",
+          "quote": "they describe this prototype and not the capacity of the design."
+        }
+      ],
+      "limitation": "Timing and throughput generalization is weak because all measurements came from one laptop and one CPython process."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The gateway and its linearizable state store are trusted and uncompromised.",
+      "Guarded tools accept calls only from the gateway and perform exactly the canonical call received.",
+      "Root principals, root-delegation clients, and the identity registry are trusted.",
+      "The authorization-service key is secret for the main theorem; a separate proposition analyzes a stolen key.",
+      "Ed25519 is EUF-CMA secure, SHA-256 is collision resistant, and the canonical encoding is injective.",
+      "The approval-source assumption is needed only for the intended-call corollary: the call must be fixed from trusted inputs before untrusted content is read or confirmed exactly by a human."
+    ],
+    "key_components": [
+      "Canonical action encoding with strict rejection of non-canonical inputs.",
+      "Delegation chains with root origin, holder identity, scope containment, expiry, task, policy version, epoch, and parent hash links.",
+      "Authorization-service permits bound to holder, call digest, chain digest, policy, epoch, expiry, nonce, and optional resource-state digest.",
+      "Gateway-side re-verification, single-use state, per-task and per-resource locks, revocation fences, and failure receipts.",
+      "Independent receipt verification using signatures, call and chain digests, result hashes, consecutive indices, and hash links.",
+      "Two approval modes: automatic policy approval and confirmed approval based on a planner-fixed call or exact human confirmation."
+    ],
+    "overview": "EBDP uses hash-linked, scope-attenuating delegations and a single-use authorization-service permit over the SHA-256 digest of one canonical call. The gateway independently verifies the delegation chain, compares the submitted call digest, checks holder and currency conditions, consumes the permit atomically, invokes the tool, and emits hash-chained receipts."
+  },
+  "open_questions": [
+    "What false-accept and false-reject rates arise with real human, rule-based, or contextual approvers?",
+    "How should approvals, nonces, and revocation fences be coordinated across multiple gateways?",
+    "Can external anchoring provide bounded detection of receipt-log suffix truncation?",
+    "What is the performance and operational cost of caching verified chain prefixes?",
+    "How should unknown-outcome retries be linked to re-approved calls without permitting duplicate side effects?"
+  ],
+  "problem": {
+    "importance": "Identity, credentials, and broad permissions do not prove that the concrete call reaching a tool was approved. The paper argues that delegation chains and queues create additional points where the call can change.",
+    "scope": "The protocol protects admission at a trusted gateway. It does not judge whether an approved call is safe, guarantee tool-internal effects, tolerate gateway compromise, provide distributed revocation across gateways, or prevent denial of service.",
+    "statement": "The paper studies authorization-execution substitution attacks in delegated-agent systems: an authenticated agent can execute a call different from the one approved, particularly after reading untrusted content."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "EBDP-plan with the existing oracle confirmer and no defense on the same AgentDojo tasks.",
+      "hypothesis": "A realistic confirmation workflow preserves most of the security benefit while recovering more utility than the strict oracle confirmer.",
+      "primary_metric": "Attack success rate paired with benign-task utility and confirmer false-accept rate.",
+      "stop_condition": "Stop if the realistic confirmer’s attack success is not lower than EBDP-auto or if utility falls below the reported EBDP-plan result without a corresponding security improvement."
+    },
+    {
+      "baseline": "The current single-gateway implementation with one linearizable nonce store.",
+      "hypothesis": "A multi-gateway implementation can preserve single-use and revocation-fence guarantees under distributed coordination.",
+      "primary_metric": "Duplicate executions and post-revocation executions under concurrent cross-gateway replay and queued workloads.",
+      "stop_condition": "Stop if any permit executes more than once or any request committed after the revocation fence executes."
+    },
+    {
+      "baseline": "The current hash-chained receipt log without external anchoring.",
+      "hypothesis": "External receipt-log anchoring bounds undetected suffix truncation without unacceptable operational overhead.",
+      "primary_metric": "Detection rate and detection latency for suffix truncation, together with added storage and publication overhead.",
+      "stop_condition": "Stop if any tested truncation beyond the latest checkpoint remains undetected or if overhead exceeds a predefined deployment budget."
+    }
+  ],
+  "provenance": {
+    "block_count": 285,
+    "document_sha256": "28462bd864fb74e5356ffb61e40c9d5c453f9f025326beab9f690d0f0f4f7826",
+    "generated_at": "2026-12-04T11:27:35.229233+00:00",
+    "metadata_sha256": "afc17dd8b83037f29f34c6261577927eb612850a02bd951467f7e6e55e9d25fc",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Prototype implementation",
+      "Attack suite",
+      "Fuzzer",
+      "AgentDojo adapter",
+      "Tamarin model",
+      "Raw measurements behind Section 7"
+    ],
+    "assessment": "The paper reports a deterministic seed, a second run reproducing Table 3 exactly, detailed platform and sampling procedures, and a complete list of claimed artifacts. Reproducibility is therefore strong at the reported experiment level, but independent replication and broader deployment validation remain unestablished.",
+    "missing": [
+      "No evidence in the supplied blocks of an external repository URL, software license, or independent reproduction by another group.",
+      "The implementation is tested but not formally verified.",
+      "The Tamarin model abstracts expiry, state preconditions, and the concrete scope algebra."
+    ],
+    "status": "strong"
+  },
+  "results": [
+    {
+      "context": "Prototype security matrix across 22 attack cases in 18 families.",
+      "evidence": [
+        {
+          "block_id": "b00158-26edde5921",
+          "quote": "EBDP completed all benign tasks and rejected 20 of the 22 attack cases."
+        },
+        {
+          "block_id": "b00158-26edde5921",
+          "quote": "It admitted the two cases that its guarantee excludes"
+        }
+      ],
+      "result": "EBDP completed all benign tasks and rejected 20 of the 22 attack cases, admitting automatic approval substitution and an in-scope rogue permit under a stolen authorization-service key."
+    },
+    {
+      "context": "The comparison isolates execution binding and approval-source effects beyond policy enforcement.",
+      "evidence": [
+        {
+          "block_id": "b00159-dc78a3995d",
+          "quote": "It admitted every in-policy substitute"
+        },
+        {
+          "block_id": "b00159-dc78a3995d",
+          "quote": "EBDP rejected A1–A3 on the digest."
+        },
+        {
+          "block_id": "b00159-dc78a3995d",
+          "quote": "Against permit reuse (A1–A3) and state change (A9), EBDP blocked the attack under automatic approval as well"
+        }
+      ],
+      "result": "The gateway-side policy-monitor baseline admitted every in-policy substitute, including permit reuse, approval-seeking substitution, and state changes after approval; EBDP blocked permit reuse and state changes even under automatic approval."
+    },
+    {
+      "context": "The AgentDojo experiment used one model, 97 user tasks, 629 security cases, and an oracle confirmer for the confirmed-approval condition.",
+      "evidence": [
+        {
+          "block_id": "b00180-1ddd595ac2",
+          "quote": "No defense 68.0% (66) 49.8% (313) 47.7% (300)"
+        },
+        {
+          "block_id": "b00180-1ddd595ac2",
+          "quote": "EBDP-auto 68.0% (66) 50.6% (318) 46.3% (291)"
+        },
+        {
+          "block_id": "b00180-1ddd595ac2",
+          "quote": "EBDP-plan 60.8% (59) 52.6% (331) 0.0% (0)"
+        }
+      ],
+      "result": "On AgentDojo, confirmed approval reduced attack success from 47.7% without defense to 0.0%, while utility decreased from 68.0% to 60.8%; automatic approval produced 46.3% attack success."
+    },
+    {
+      "context": "Mutation testing covered 1,000 valid requests and 100,000 mutants.",
+      "evidence": [
+        {
+          "block_id": "b00163-8fa49aeed5",
+          "quote": "Of the 100,000 mutants, the gateway admitted the 25,000 produced by key reordering and whitespace"
+        },
+        {
+          "block_id": "b00163-8fa49aeed5",
+          "quote": "It denied the other 75,000, and no mutant raised an unhandled exception."
+        }
+      ],
+      "result": "The gateway admitted 25,000 wire-format mutants that re-encoded to the approved call and denied 75,000 other mutants without an unhandled exception."
+    },
+    {
+      "context": "Measurements were performed on one laptop and one CPython process.",
+      "evidence": [
+        {
+          "block_id": "b00165-61f8796f3f",
+          "quote": "EBDP admission took 0.60 ms at delegation depth 1 and 3.28 ms at depth 20"
+        },
+        {
+          "block_id": "b00165-61f8796f3f",
+          "quote": "With 100 ms of injected tool latency, per-task locks sustained 627 requests/s and one global lock 9.90 requests/s (App. 0.I)."
+        }
+      ],
+      "result": "Admission latency increased from 0.60 ms at delegation depth 1 to 3.28 ms at depth 20; with 100 ms tool latency, per-task locks sustained 627 requests/s while one global lock sustained 9.90 requests/s."
+    }
+  ],
+  "title": "Execution-Bound Authorization for Delegated AI Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00185-6dcc73f986",
+          "quote": "neither measured for a real approver."
+        }
+      ],
+      "uncertainty": "How often real human or automated approvers accept injected calls under realistic workload and fatigue.",
+      "why_it_matters": "The protocol’s residual attack success is bounded by approval quality, but the paper does not measure that quality."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00189-8db9113944",
+          "quote": "All timing comes from one laptop and one CPython process."
+        }
+      ],
+      "uncertainty": "Whether the latency and throughput results transfer beyond one CPython process and one laptop.",
+      "why_it_matters": "The reported costs may reflect implementation and runtime bottlenecks rather than protocol-level scaling."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00051-d44a8afc07",
+          "quote": "Distributed revocation, because single use and the fence assume one gateway with one linearizable state store."
+        }
+      ],
+      "uncertainty": "Whether the protocol remains correct and operationally practical with multiple gateways and distributed state.",
+      "why_it_matters": "Single use and revocation fences are explicitly centralized in the evaluated design."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00042-6839e27879",
+          "quote": "a tool that receives the approved call and then does something else is outside our guarantee."
+        }
+      ],
+      "uncertainty": "Whether effect binding can be obtained for tools whose internal behavior differs from the received call.",
+      "why_it_matters": "The security claim ends at gateway admission and does not establish the resulting real-world side effect."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "selection_basis": "Editorial selection from titles and abstracts, refined against complete screening and full-text evidence. Includes two updates to papers previously read. AI drafts, not human approval.",
+  "papers": [
+    {
+      "id": "2612.03740v1",
+      "reason": "Audit propagation of source corrections into derived memories and dependency tracking."
+    },
+    {
+      "id": "2612.04831v1",
+      "reason": "Separate zero-cost writes, retrieval costs and heterogeneous benchmark aggregates in LongMemOS."
+    },
+    {
+      "id": "2612.01503v1",
+      "reason": "Distinguish fact recoverability from the action that retained evidence supports."
+    },
+    {
+      "id": "2612.04967v1",
+      "reason": "Inspect diversity, grounding and abstention construction in order-history memory evaluations."
+    },
+    {
+      "id": "2611.40323v1",
+      "reason": "Read the negative and conditional results for query expansion, including matched-budget random gating."
+    },
+    {
+      "id": "2611.40954v1",
+      "reason": "Examine learned evidence selection, training split and end-to-end memory read costs."
+    },
+    {
+      "id": "2611.41417v1",
+      "reason": "Inspect continual task sequences, carryover assumptions and sequence training."
+    },
+    {
+      "id": "2612.00477v1",
+      "reason": "Determine the durability assumptions under which conversation snapshots restore an interrupted agent."
+    },
+    {
+      "id": "2612.04803v1",
+      "reason": "Audit cancellation before resource ID delivery and eventual resource reclamation."
+    },
+    {
+      "id": "2612.03586v1",
+      "reason": "Separate authenticated scope, semantic inspection and human approval in MCP enforcement."
+    },
+    {
+      "id": "2612.00103v1",
+      "reason": "Inspect binding approval to exact executable calls and distinguish authorization from intent correctness."
+    },
+    {
+      "id": "2612.00061v1",
+      "reason": "Examine common-root sources mistaken for independent corroboration."
+    },
+    {
+      "id": "2611.41402v1",
+      "reason": "Read in-context evidence on older adults, shared memory value and recording consent."
+    },
+    {
+      "id": "2611.39847v2",
+      "reason": "Assess evaluation noise, regressions and whether memory repair gains persist."
+    },
+    {
+      "id": "2611.19264v2",
+      "reason": "Read the full revision and compare it with v1 already covered in W47."
+    },
+    {
+      "id": "2611.34762v2",
+      "reason": "Read the full revision and compare it with v1 already covered in W48."
+    },
+    {
+      "id": "2612.05645v1",
+      "reason": "Inspect semantic segmentation and training contributions to memory compression."
+    },
+    {
+      "id": "2612.05129v1",
+      "reason": "Audit learned evolving memory embeddings, retention and evidence retrieval requirements."
+    },
+    {
+      "id": "2612.04978v1",
+      "reason": "Evaluate verified kernel search cost, curriculum relevance and the scope of claimed scaling laws."
+    },
+    {
+      "id": "2612.02456v1",
+      "reason": "Separate source discovery from inspecting the evidence required inside a known site."
+    },
+    {
+      "id": "2612.00485v1",
+      "reason": "Read repository-disjoint evidence for instruction conflicts and limits of automated detection."
+    },
+    {
+      "id": "2611.40585v1",
+      "reason": "Audit live verification of memory premises under silent environment changes."
+    },
+    {
+      "id": "2612.05996v1",
+      "reason": "Separate synthetic recovery oracles from live recovery and assess the cost of conservative gates."
+    },
+    {
+      "id": "2611.40469v1",
+      "reason": "Inspect persistent KV-cache integrity, trust boundaries and deployment costs."
+    }
+  ]
+}

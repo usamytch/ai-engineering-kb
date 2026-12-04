@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "article.html": {
+      "available": false,
+      "bytes": 0,
+      "cached": false,
+      "error": "HTTP Error 404: Not Found",
+      "fetched_at": "2026-12-04T11:27:38.585786+00:00",
+      "mime_type": "text/html",
+      "name": "article.html",
+      "path": null,
+      "sha256": null,
+      "status": 404,
+      "url": "https://arxiv.org/html/2612.05996v1"
+    },
+    "paper.pdf": {
+      "available": true,
+      "bytes": 597614,
+      "cached": true,
+      "error": null,
+      "fetched_at": "2026-12-04T11:19:09.435964+00:00",
+      "mime_type": "application/pdf",
+      "name": "paper.pdf",
+      "path": ".aidb/artifacts/arxiv/2612.05996/v1/paper.pdf",
+      "sha256": "b4eb7b027656ecab3b2c7d3dfe51c2f8045f3ba0caabfe30b8079798a64848de",
+      "status": "cached",
+      "url": "https://arxiv.org/pdf/2612.05996v1"
+    },
+    "source.tar.gz": {
+      "available": true,
+      "bytes": 597614,
+      "cached": true,
+      "error": null,
+      "fetched_at": "2026-12-04T11:19:10.477826+00:00",
+      "mime_type": "application/x-tar",
+      "name": "source.tar.gz",
+      "path": ".aidb/artifacts/arxiv/2612.05996/v1/source.tar.gz",
+      "sha256": "b4eb7b027656ecab3b2c7d3dfe51c2f8045f3ba0caabfe30b8079798a64848de",
+      "status": "cached",
+      "url": "https://export.arxiv.org/e-print/2612.05996v1"
+    }
+  },
+  "base_id": "2612.05996",
+  "extraction": {
+    "block_count": 33,
+    "document_jsonl_sha256": "512bfe7a61979ad1dd98dc54ad9b6a5604f86dccad4f33d10e1a60ff73b18b7d",
+    "document_markdown_sha256": "cab68672bc8eeaf087b1c5caf96140ea58a60b1309592f3d6ca29de9d77eebdc",
+    "extracted_at": "2026-12-04T11:27:39.088333+00:00",
+    "extractor_version": 1,
+    "source_format": "pdf"
+  },
+  "html_usable": false,
+  "path_key": "2612.05996",
+  "pipeline_version": 1,
+  "policy": "normal",
+  "schema_version": 1,
+  "source": "arxiv",
+  "summary": {
+    "analysis_sha256": "20008bf0b872ece4aa9fd14d2c0849353bb5f2a8d8e683c6c1192b37ec11dd41",
+    "document_jsonl_sha256": "512bfe7a61979ad1dd98dc54ad9b6a5604f86dccad4f33d10e1a60ff73b18b7d",
+    "generated_at": "2026-12-04T11:27:39.093078+00:00",
+    "metadata_sha256": "10718b699e53e017a117fc523d37c2c36198434e9e2e089217bf426a76ed120c",
+    "pipeline_version": 1,
+    "profile": "deep",
+    "prompt_sha256": "753fcae4b2a63db5542a73036bb295579dfa0096727f5dbedfc8c87462265258",
+    "provider": "reviewed-candidate",
+    "schema_sha256": "8c703ea226fda477d6522236d796e523af9dc6dc2110cbf27fa7b645a7487ecd",
+    "status": "ai-draft",
+    "summary_sha256": "956b59620a9e8a129fc87ffbd98fdc89231476213e7418ee6d235fea743259a9"
+  },
+  "updated_at": "2026-12-04T11:27:39.096070+00:00",
+  "version_id": "2612.05996v1",
+  "version_tag": "v1"
+}

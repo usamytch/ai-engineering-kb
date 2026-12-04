@@ -91,9 +91,11 @@ def _read_source_files(raw: bytes, *, max_files: int, max_total: int, max_file: 
     if raw.startswith(b"\x1f\x8b"):
         try:
             with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as stream:
-                return [("source.tex", _read_limited(stream, max_total))]
+                raw = _read_limited(stream, max_total)
         except (OSError, EOFError) as error:
             raise UnsafeArchiveError(f"invalid gzip source: {error}") from error
+    if raw.startswith(b"%PDF-"):
+        raise UnsafeArchiveError("source is a PDF, not a TeX document")
     return [("source.tex", raw)]
 
 

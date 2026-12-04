@@ -1,0 +1,546 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High methodological novelty within the supplied evidence: the paper combines independent intervention-based attribution with per-question repair, regression, and no-edit-flip accounting across an evolving lineage.",
+    "rationale": "The central diagnosis is supported by repeated evaluations, multiple methods, three benchmarks, controlled intervention arms, and explicit negative results. Confidence is medium because held-out effects are partly inconclusive, some arms have limited repetitions, stage attribution depends on probes, and the supplied material does not verify released artifacts.",
+    "recommended_action": "adopt",
+    "usefulness": "High for evaluating self-improving agents and memory systems. The decomposition directly exposes whether an aggregate gain is stable, attributable, and non-regressive."
+  },
+  "claims": [
+    {
+      "claim": "Evaluation is unstable: re-evaluation changes failed-question sets, and accepted gains frequently fall within evaluation variation.",
+      "evidence": [
+        {
+          "block_id": "b00039-f2c1fde039",
+          "quote": "re-evaluation alone alters the set of failed questions"
+        },
+        {
+          "block_id": "b00039-f2c1fde039",
+          "quote": "50–96% of the accepted steps change the score by less than 2​σ of this variation"
+        }
+      ]
+    },
+    {
+      "claim": "Answer generation is the main source of observed evaluation variation in the MemPro root analysis, rather than fixed-answer judging.",
+      "evidence": [
+        {
+          "block_id": "b00039-f2c1fde039",
+          "quote": "rejudging fixed answers flips 0.4% of outcomes, whereas regenerating from fixed memory flips 7.5% and rebuilding memory first flips 7.8%"
+        }
+      ]
+    },
+    {
+      "claim": "Only a minority of reported MemPro root failures are attributable to memory stages.",
+      "evidence": [
+        {
+          "block_id": "b00042-4fe5239f6e",
+          "quote": "these attributable root failures are a minority, accounting for 34% (40/117) on LoCoMo, 26% (35/136) on Mem-Gallery, and 40% (10/25) on LongMemEval"
+        }
+      ]
+    },
+    {
+      "claim": "Stage-aligned edits repair more failures, but shared components leave regressions largely unchanged.",
+      "evidence": [
+        {
+          "block_id": "b00052-2057ecacfe",
+          "quote": "aligned edits repair 34–41% of their parents’ failures, compared with 8–20% for misaligned ones"
+        },
+        {
+          "block_id": "b00052-2057ecacfe",
+          "quote": "Aligned and misaligned edits break 4–6% of previously correct questions"
+        }
+      ]
+    },
+    {
+      "claim": "Repairs do not reliably accumulate across rounds: repair volume declines while regressions persist.",
+      "evidence": [
+        {
+          "block_id": "b00065-3e378b05ee",
+          "quote": "repair volume falls from early to late revisions in all eighteen settings"
+        },
+        {
+          "block_id": "b00065-3e378b05ee",
+          "quote": "late revisions break at least as many questions as they repair in sixteen of the eighteen settings"
+        }
+      ]
+    },
+    {
+      "claim": "The intervention design targets distinct failure modes, but its paired acceptance threshold is a design choice rather than a significance test.",
+      "evidence": [
+        {
+          "block_id": "b00070-388071e32a",
+          "quote": "We add one mechanism per failure mode to MemPro"
+        },
+        {
+          "block_id": "b00224-2df17dca6e",
+          "quote": "The threshold z≥1 of the gate is a design choice rather than a significance test."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-2393fcaed5",
+            "quote": "E1 provides the ledger (three runs), while E2 adds the failure stages"
+          },
+          {
+            "block_id": "b00071-2393fcaed5",
+            "quote": "Adding repair rounds and paired acceptance yields E1 + repair (three runs) and E2 + repair (one run)"
+          }
+        ],
+        "text": "The paper ablates verified feedback, failure-stage labels, repair rounds, and paired acceptance through E0, E1, E2, E1 + repair, and E2 + repair."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-cdaf729184",
+            "quote": "To check whether E1 + repair’s stability comes simply from evaluating twice, we run five matched controls per arm"
+          }
+        ],
+        "text": "A matched control tests whether evaluating twice alone explains E1 + repair."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00180-0dc3fb505a",
+            "quote": "The two arms differ in this one choice"
+          }
+        ],
+        "text": "Mem-Gallery compares query-image and caption inputs while holding the protocol fixed."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-2393fcaed5",
+            "quote": "we compare unmodified MemPro (E0, four runs) with four intervention arms"
+          }
+        ],
+        "text": "Unmodified MemPro (E0) is the principal intervention baseline."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00061-571f121991",
+            "quote": "As a baseline, we compare both volumes with the flips of an unchanged system between two evaluations"
+          }
+        ],
+        "text": "No-edit flips from unchanged-system re-evaluation are the baseline for repair and regression volumes."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-cdaf729184",
+            "quote": "Evaluating unmodified MemPro twice and selecting by the mean"
+          }
+        ],
+        "text": "A matched control evaluates unmodified MemPro twice and selects by the mean."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00169-60c4cc6af8",
+            "quote": "LoCoMo 10 conversations 1,540 (categories 1–4) 154 (seeds 2026–2029)"
+          },
+          {
+            "block_id": "b00169-60c4cc6af8",
+            "quote": "LoCoMo, larger split 10 conversations 1,540 308 (stratified)"
+          }
+        ],
+        "text": "LoCoMo: 1,540 category 1–4 questions, with a 154-question development split; the larger split has 308 development questions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00169-60c4cc6af8",
+            "quote": "Mem-Gallery, caption-only 20 scenarios 1,711 171 (seeds 2026–2029)"
+          }
+        ],
+        "text": "Mem-Gallery caption-only: 1,711 questions over 20 scenarios, with 171 development questions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00169-60c4cc6af8",
+            "quote": "LongMemEval_S 500 histories of about 48 sessions 500 100 (seed 2028)"
+          },
+          {
+            "block_id": "b00178-b3275f93f2",
+            "quote": "hold out the other 400"
+          }
+        ],
+        "text": "LongMemEval_S: 500 histories/questions, with 100 development and 400 held-out questions."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00020-e394b723b2",
+            "quote": "select by their native F1-based score, whereas MemPro and GEPA evolve on a random 10% of the questions, select by judge accuracy"
+          }
+        ],
+        "text": "EvolveMem and ARC use mixed F1; MemPro and GEPA use judge accuracy for selection."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00032-b6c18952b8",
+            "quote": "ℱ={q:yq(R)=0,yq(R′)=1},ℬ={q:yq(R)=1,yq(R′)=0}."
+          }
+        ],
+        "text": "Question-level repair and regression volumes are wrong-to-right and right-to-wrong transitions against the actual parent."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-2393fcaed5",
+            "quote": "the mean of its two evaluations, and its held-out gain, the paired change over the root"
+          }
+        ],
+        "text": "Run-to-run variation is reported with standard deviation, and held-out gains are paired changes over the root."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00074-31961841e0",
+            "quote": "Feedback verification alone, however, leaves acceptance exposed to evaluation flips."
+          }
+        ],
+        "text": "Feedback verification alone leaves acceptance exposed to evaluation flips."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00052-2057ecacfe",
+            "quote": "Alignment does not reliably lower the regression rate"
+          }
+        ],
+        "text": "Aligned edits do not reliably lower regression rates."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-cdaf729184",
+            "quote": "the differences of E1 and E1 + repair from E0 are not significant, with 95% intervals below +3 pp"
+          }
+        ],
+        "text": "Held-out differences between E1 and E1 + repair and E0 were not significant under the reported intervals."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00076-c4b1f41a7e",
+            "quote": "It remains open why the larger development gains carry over to held-out questions only in part"
+          }
+        ],
+        "text": "The larger development gains transfer to held-out questions only in part."
+      }
+    ]
+  },
+  "executive_summary": "This paper argues that self-evolving memory loops lose gains through three interacting failures: evaluation noise, regressions from edits to shared components, and non-persistent repairs. Re-evaluating unchanged systems changes failure sets; at least half of accepted single-step gains fall within this noise. Bottleneck-aligned edits repair more failures but do not reduce regressions. Across rounds, repair volume declines while regressions persist. In MemPro, verified feedback, repair rounds, and paired acceptance reduce targeted losses and improve development accuracy; E1 + repair reaches 92.31 versus 86.69 for E0, while held-out improvements are less decisive. The strongest contribution is the question-level decomposition of repairs, regressions, and no-edit flips. The principal validity threat is that development gains transfer only partially to held-out questions, and several intervention arms have limited run counts.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00076-c4b1f41a7e",
+          "quote": "We leave it to future work to combine our mechanisms with larger or withheld selection sets and to check whether held-out gains come from the same kinds of failures as development gains."
+        }
+      ],
+      "limitation": "Held-out transfer is incomplete and the paper explicitly leaves the relationship between development and held-out failure types unresolved."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00071-2393fcaed5",
+          "quote": "E2 adds the failure stages of Section 2 in an exploratory run"
+        },
+        {
+          "block_id": "b00071-2393fcaed5",
+          "quote": "E2 + repair (one run)"
+        }
+      ],
+      "limitation": "Several intervention arms have small run counts, including exploratory configurations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00165-7b4dbb7adc",
+          "quote": "we count an answer as correct when its category 1–4 F1 is nonzero, which is a lenient criterion rather than a check of semantic correctness"
+        }
+      ],
+      "limitation": "The binary correctness criterion for EvolveMem and ARC is lenient because it treats nonzero category 1–4 F1 as correct rather than checking semantic correctness."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00212-bff600b09e",
+          "quote": "Repeated probes show that the labels are stable, not that they name the stage a reader would name."
+        },
+        {
+          "block_id": "b00212-bff600b09e",
+          "quote": "The probe stage matches the manual stage on 86% of the failures"
+        }
+      ],
+      "limitation": "Probe labels are stable but not necessarily identical to a human reader’s stage attribution; manual agreement was 86% on failures assigned a stage by both."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00159-8187d4cc91",
+          "quote": "MemPro departs from the paper in three settings."
+        },
+        {
+          "block_id": "b00159-8187d4cc91",
+          "quote": "The released root already contains evolved components"
+        }
+      ],
+      "limitation": "The main MemPro setup differs from the original paper in models, temperature, and split construction, and the released root already contains evolved components."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The loop uses evaluation to identify repairable failures.",
+      "A revision aimed at a diagnosed bottleneck should improve the relevant questions.",
+      "Accepted repairs should persist along the accepted lineage.",
+      "No-edit re-evaluation provides a useful reference for evaluation noise."
+    ],
+    "key_components": [
+      "Independent failure-stage probes based on replay and gold evidence.",
+      "Repair and regression sets defined as wrong-to-right and right-to-wrong transitions against the actual parent.",
+      "Repeated evaluation of unchanged versions as the noise reference.",
+      "Verified feedback, repair rounds, and paired acceptance in MemPro."
+    ],
+    "overview": "The authors record per-question outcomes for every evaluated version, re-evaluate unchanged versions, replay failures, inject annotated evidence, attribute failures to memory extraction, retrieval, or answer generation, and pair each edit with its actual parent. They then compare repairs and regressions with no-edit flips and add three MemPro mechanisms."
+  },
+  "open_questions": [
+    "Do the three mechanisms retain their held-out benefit when selection uses larger or withheld development sets?",
+    "Do stable development repairs and regressions predict held-out question-level transitions?",
+    "How do the intervention results change when the answer model, judge, or memory pipeline is replaced?",
+    "Can shared-component edits be constrained to reduce regressions without reducing aligned repairs?"
+  ],
+  "problem": {
+    "importance": "Aggregate score changes can conceal evaluation flips, regressions, and repairs that would occur without an edit. The paper therefore argues that loop decisions need repeated evaluation and question-level accounting.",
+    "scope": "The study examines EvolveMem, ARC, MemPro, and GEPA on LoCoMo, Mem-Gallery, and LongMemEval, with interventions and repeated evaluations at the question level.",
+    "statement": "The paper studies why self-evolving memory systems improve early and then plateau, focusing on whether evaluation identifies failures, edits repair them, and accepted repairs persist."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Unmodified MemPro and E1 + repair on the 154-question development split.",
+      "hypothesis": "A larger, repeatedly evaluated selection set improves held-out transfer by filtering late changes that fall within development noise.",
+      "primary_metric": "Held-out judge-accuracy gain over the root, with run-to-run standard deviation.",
+      "stop_condition": "Stop if the larger-set arm does not exceed the baseline held-out gain or does not reduce variation across preregistered repeated runs."
+    },
+    {
+      "baseline": "Single-evaluation acceptance using aggregate development accuracy.",
+      "hypothesis": "Question-level stable-repair and stable-regression labels predict held-out transitions better than single-evaluation score changes.",
+      "primary_metric": "Calibration or rank correlation between development stable net repair and held-out net repair per accepted revision.",
+      "stop_condition": "Stop if stable labels do not improve prediction over aggregate score change in repeated runs."
+    },
+    {
+      "baseline": "Current shared-component edits with bottleneck alignment.",
+      "hypothesis": "Restricting edits to non-shared or query-local components reduces regressions while preserving the repair advantage of bottleneck alignment.",
+      "primary_metric": "Held-out regression rate among parent-correct questions at matched repair rate.",
+      "stop_condition": "Stop if regression rate is not lower at a statistically comparable repair rate, or if repair rate falls below the baseline without a held-out gain."
+    }
+  ],
+  "provenance": {
+    "block_count": 231,
+    "document_sha256": "45ba7aa86b291b7e372e1199a0d14f33f06d10fd2bdfd6cb97a7dac978d86698",
+    "generated_at": "2026-12-04T11:27:33.254184+00:00",
+    "metadata_sha256": "541d7ed32a02ec31513b968bf1d63965149ff084e76670c5f60254807516761b",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The authors state that they will release the harness code.",
+      "The authors state that they will release analysis scripts.",
+      "The authors state that they will release question-level records of every evaluated version."
+    ],
+    "assessment": "The protocol, model roles, datasets, splits, measurement conventions, prompts, and intervention rules are described in the supplied blocks, but artifact availability is prospective and the evaluation depends partly on service behavior that the authors report as variable.",
+    "missing": [
+      "The supplied blocks do not provide the release URLs or confirm that the artifacts are already available.",
+      "Some appendix references are incomplete in the supplied extraction, so not every pooled number can be independently reconstructed from the blocks alone.",
+      "The paper uses external model services whose temperature-zero outputs are non-deterministic in the reported setup."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Evaluation instability and no-edit noise.",
+      "evidence": [
+        {
+          "block_id": "b00039-f2c1fde039",
+          "quote": "about 3% of outcomes flip in the F1-selected loops, and about a tenth in the judge-selected ones"
+        },
+        {
+          "block_id": "b00186-df1c8c237b",
+          "quote": "It turns 39 of their 117 failures correct and 22 of their 345 correct answers wrong"
+        }
+      ],
+      "result": "On repeated evaluation, fixed versions changed outcomes at approximately 3% in F1-selected loops and about a tenth in judge-selected loops; MemPro’s root re-evaluation changed 39 of 117 failures to correct and 22 of 345 correct answers to wrong."
+    },
+    {
+      "context": "Revision targeting and regressions.",
+      "evidence": [
+        {
+          "block_id": "b00052-2057ecacfe",
+          "quote": "17 of the 28 aligned edits in EvolveMem and ARC closed/r0 (24 of 38 across all three loops) raise the score, compared with 1 of the 42 misaligned ones (1 of 46 overall)"
+        }
+      ],
+      "result": "Among EvolveMem and ARC closed/r0 revisions, 17 of 28 aligned edits raised the score beyond the stated noise criterion, compared with 1 of 42 misaligned edits; across all three loops the comparison was 24 of 38 versus 1 of 46."
+    },
+    {
+      "context": "Retention failure after subtracting no-edit flips.",
+      "evidence": [
+        {
+          "block_id": "b00065-3e378b05ee",
+          "quote": "noise accounts for a third of late flips, repairs above noise fall from 4.0 to 1.9 pp, and regressions above noise rise from 1.3 to 2.3 pp"
+        }
+      ],
+      "result": "In EvolveMem on LoCoMo, noise accounted for a third of late flips; repairs above noise fell from 4.0 to 1.9 percentage points, while regressions above noise rose from 1.3 to 2.3 percentage points."
+    },
+    {
+      "context": "End-to-end intervention comparison.",
+      "evidence": [
+        {
+          "block_id": "b00073-e5699204d6",
+          "quote": "E0 (MemPro) 69 52 — — 86.69 +3.79"
+        },
+        {
+          "block_id": "b00073-e5699204d6",
+          "quote": "E1 + repair — — 2.5 1.4 92.31 +3.50"
+        },
+        {
+          "block_id": "b00075-cdaf729184",
+          "quote": "every arm gains about 3–4 pp on held-out questions"
+        }
+      ],
+      "result": "For the five MemPro intervention arms after ten rounds, E1 + repair reached 92.31 development accuracy versus 86.69 for E0, with a held-out gain of +3.50 versus +3.79 for E0; the paper reports that every arm gained about 3–4 percentage points held out."
+    },
+    {
+      "context": "Control for the possibility that intervention gains come only from evaluating twice.",
+      "evidence": [
+        {
+          "block_id": "b00075-cdaf729184",
+          "quote": "Evaluating unmodified MemPro twice and selecting by the mean (+2.59±2.12 pp) improves neither held-out gain nor variance over single-evaluation E0 (+3.24±1.40 pp), whereas E1 + repair gains +4.76±0.84 pp"
+        },
+        {
+          "block_id": "b00075-cdaf729184",
+          "quote": "two-sided 95% intervals still include zero"
+        }
+      ],
+      "result": "In matched controls, evaluating unmodified MemPro twice produced a held-out gain of +2.59±2.12 percentage points, compared with +3.24±1.40 for single-evaluation E0 and +4.76±0.84 for E1 + repair; the paper states that two-sided 95% intervals still included zero."
+    }
+  ],
+  "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00076-c4b1f41a7e",
+          "quote": "to check whether held-out gains come from the same kinds of failures as development gains."
+        }
+      ],
+      "uncertainty": "How much of the held-out gain comes from the same failure types as the development gain remains unresolved.",
+      "why_it_matters": "If development and held-out failures differ, mechanisms optimized for development repair may not generalize."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00071-2393fcaed5",
+          "quote": "E2 adds the failure stages of Section 2 in an exploratory run"
+        },
+        {
+          "block_id": "b00071-2393fcaed5",
+          "quote": "E2 + repair (one run)"
+        }
+      ],
+      "uncertainty": "The relative contribution of each MemPro mechanism is not fully isolated across equally replicated arms.",
+      "why_it_matters": "Attributing the end-to-end improvement to verified feedback, repair rounds, or paired acceptance individually is limited by the reported run allocation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00210-c1aa6cb113",
+          "quote": "Record-level agreement is therefore lower than round-level agreement"
+        }
+      ],
+      "uncertainty": "Probe-stage agreement may overstate record-level reliability because agreement is stronger at the bottleneck-round level than at the individual-record level.",
+      "why_it_matters": "The revision-alignment conclusions depend on stage labels used as the independent reference."
+    }
+  ]
+}
