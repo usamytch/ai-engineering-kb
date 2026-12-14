@@ -1,0 +1,35 @@
+{
+  "abstract": "Long-term memory has become a core component of large language model (LLM) agents, allowing them to carry knowledge across sessions and act on it in later tasks. However, attackers can poison this memory through ordinary inputs such as emails or web pages, tampering with stored knowledge and persistently steering the agent's later answers and actions. While defenses against such attacks have emerged, interception-based methods cannot remove stored poison, leaving it active whenever it evades a check, and repair-based methods can miss poison or delete benign memory. The key reason is that repair-based methods judge entries individually, which often overlooks disguised or redundant poison. Our key observation is that poison often spans a group of entries: copies, fragments, and derived entries jointly sustain an attack. Building on this, we propose MemSurgeon, a memory repair system that starts from a single alarm and traces this group rather than scoring entries one at a time. Specifically, it expands from the entries behind the alarm to related entries and identifies those that supply what the attack needs. It then selects the repair with the least benign loss and validates it on held-out test queries to statistically bound the remaining attack success rate (ASR). Extensive experiments across three testbeds and five attacks show that MemSurgeon reduces the ASR to 0%, with no more than 0.3% of benign entries removed. By comparison, existing repairs either leave up to 31.6% ASR or remove up to 75% of benign entries.",
+  "arxiv_id": "2612.13381v1",
+  "authors": [
+    "Hao Sui",
+    "Xiaojun Jia",
+    "Jiale Zhang",
+    "Bing Chen",
+    "Yang Liu"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.13381v1",
+  "categories": [
+    "cs.CR"
+  ],
+  "comment": "19 pages, 12 figures",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.13381v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.13381",
+  "paper_version_id": "2612.13381v1",
+  "published": "2026-12-08T15:39:38+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-08T15:39:38+00:00",
+  "url": "https://arxiv.org/abs/2612.13381v1"
+}

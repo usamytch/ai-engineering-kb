@@ -1,0 +1,423 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The explicit interface linking four-dimensional context representation, applicability states, and preference-use actions is a clear conceptual contribution within the supplied evidence. The novelty of the individual dimensions is less certain because the paper situates them among prior context modeling and preference-memory work.",
+    "rationale": "The empirical signal is coherent across overall and common-instance comparisons, but attribution is weakened by configuration-level controls, missing reproducibility details, unequal diagnostic coverage, and the lack of response-level validation. A human reviewer should inspect the full paper and artifacts before adoption.",
+    "recommended_action": "read",
+    "usefulness": "Potentially high for memory systems where inappropriate cross-context transfer is more harmful than simple under-retrieval. The reported precision, F1, and mismatch improvements support usefulness at retrieval time, while the recall loss and absent response-level validation limit claims about end-user benefit."
+  },
+  "claims": [
+    {
+      "claim": "Contextual applicability is distinct from preference validity: historical support does not imply suitability for every recipient, activity, or goal.",
+      "evidence": [
+        {
+          "block_id": "b00007-653fed6363",
+          "quote": "A preference may be supported by historical evidence without being suitable for every recipient, activity, or goal."
+        }
+      ]
+    },
+    {
+      "claim": "The proposed representation uses setting, topic, target, and goal as interpretable fields for comparing historical preference scopes with current demands.",
+      "evidence": [
+        {
+          "block_id": "b00009-a4917a8e90",
+          "quote": "We propose a representation comprising setting, topic, target, and goal."
+        },
+        {
+          "block_id": "b00009-a4917a8e90",
+          "quote": "These fields provide an operational schema for comparing historical preference scopes with a current request."
+        }
+      ]
+    },
+    {
+      "claim": "The framework explicitly separates retrieval from deciding how a preference should affect the answer.",
+      "evidence": [
+        {
+          "block_id": "b00032-93d401b3ae",
+          "quote": "Retrieved preferences may be applied directly, restricted to an appropriate scope, left unused for the current task, or examined through clarification"
+        },
+        {
+          "block_id": "b00032-93d401b3ae",
+          "quote": "The framework formalizes these decisions and separates context identification, applicability assessment, and response execution"
+        }
+      ]
+    },
+    {
+      "claim": "The paper's main empirical contribution is retrieval-stage evidence rather than validated end-to-end response adaptation.",
+      "evidence": [
+        {
+          "block_id": "b00130-2816b2d5cd",
+          "quote": "They support an explicit applicability stage between access to historical memory and its use in personalized assistance."
+        },
+        {
+          "block_id": "b00139-e51328aa5e",
+          "quote": "The generation and paired-intervention protocols likewise await response-level validation."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00112-78209fbd6a",
+            "quote": "We examine whether contextual information improves preference selection by comparing raw memory, evidence-based preference retrieval, scene-guided preference retrieval, and raw memory with context-only retrieval."
+          }
+        ],
+        "text": "The four configurations are raw memory, evidence-based preference retrieval, scene-guided preference retrieval, and raw memory with context-only retrieval."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-e73acf31c1",
+            "quote": "The evaluation uses saved retrieval outputs for 756 CUPID instances."
+          },
+          {
+            "block_id": "b00114-e73acf31c1",
+            "quote": "Raw memories originate from historical interaction evidence rather than reference task answers."
+          }
+        ],
+        "text": "Saved retrieval outputs for 756 CUPID instances; raw memories originate from historical interaction evidence rather than reference task answers."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-e73acf31c1",
+            "quote": "We assess preference-inference precision, recall, and F1 using an adapted CUPID bidirectional-coverage protocol, with checklist-based diagnostics of contradiction and cross-context mismatch."
+          }
+        ],
+        "text": "Preference-inference precision, recall, and F1 are evaluated with an adapted CUPID bidirectional-coverage protocol; contradiction and cross-context mismatch are assessed with checklist-based diagnostics."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-e73acf31c1",
+            "quote": "Preference-inference metrics are micro-averaged and diagnostics are macro-averaged."
+          }
+        ],
+        "text": "Inference metrics are micro-averaged and diagnostics are macro-averaged."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00125-068ca99998",
+            "quote": "Its recall is lower than that of all three alternatives"
+          }
+        ],
+        "text": "Scene-guided retrieval has lower recall than all three alternatives."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00127-d7f611f47e",
+            "quote": "scene-guided retrieval does not have the lowest contradiction rate"
+          },
+          {
+            "block_id": "b00119-0002f7daab",
+            "quote": "neither diagnostic in Figure 4 improves consistently with the inference scores."
+          }
+        ],
+        "text": "Scene-guided retrieval does not minimize contradiction rate, and current-context identification does not improve both diagnostics consistently."
+      }
+    ]
+  },
+  "executive_summary": "The paper proposes representing preference applicability through setting, topic, target, and goal, linking historical evidence, current-context identification, and preference-use planning. In a 756-instance CUPID retrieval evaluation, scene-guided retrieval reaches 60.24% precision and 56.78% F1, improving over raw memory by 20.62 and 7.59 percentage points, and has the lowest cross-context mismatch rate. The gain is selective: recall is lower than for all three alternatives. Evidence is therefore strongest for retrieval-stage precision and contextual selectivity, not for end-to-end response quality. The paper explicitly identifies missing controlled ablations, response-level validation, repeated runs, and replication details.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00112-78209fbd6a",
+          "quote": "the available report does not establish identical candidate rankings, selection budgets, or reasoning procedures"
+        }
+      ],
+      "limitation": "The practical comparison is not fully controlled for candidate rankings, selection budgets, or reasoning procedures, so attribution to the proposed representation is limited."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00125-068ca99998",
+          "quote": "Further evaluation should distinguish appropriate suppression from over-filtering"
+        }
+      ],
+      "limitation": "The retrieval evaluation does not determine whether excluded preferences were appropriately suppressed or over-filtered."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00139-e51328aa5e",
+          "quote": "The generation and paired-intervention protocols likewise await response-level validation."
+        }
+      ],
+      "limitation": "The evidence does not yet validate generated responses, paired contextual interventions, or the proposed response-planning interface."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00114-e73acf31c1",
+          "quote": "Diagnostic scores cover 755 instances for context-only retrieval and 756 for the remaining configurations."
+        }
+      ],
+      "limitation": "Diagnostic evaluation has unequal coverage because context-only retrieval has 755 diagnostic instances while the remaining configurations have 756."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00139-e51328aa5e",
+          "quote": "Human checks of the LLM-based diagnostics, common-instance treatment of the single missing context-only score, and repeated runs would strengthen the evaluation."
+        }
+      ],
+      "limitation": "The supplied document does not report human validation of LLM-based diagnostics or repeated runs."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The primary setting assumes stored preferences remain valid; the decision concerns current use rather than permanent revision.",
+      "The controlled protocol is intended to hold candidate memories fixed when isolating applicability decisions, while the reported practical comparison is configuration-level.",
+      "Missing information remains unknown, and details outside the four dimensions are retained as residual context.",
+      "The supplied blocks describe classifier training, representation ablations, contextual interventions, and response-generation tests as subsequent validation programs rather than reporting their completed results."
+    ],
+    "key_components": [
+      "A four-dimensional context representation connects historical preference scopes to current interaction demands.",
+      "Current-context identification extracts dimensions and evidence links from the request and recent dialogue, while preserving unknown and residual information.",
+      "Applicability assessment uses preference statements, conditions, and historical evidence to classify candidates into full, partial, inapplicable, or unresolved states.",
+      "Preference-use planning converts applicability into supported application, restriction, omission, or clarification actions.",
+      "The retrieval study compares raw memory, evidence-based retrieval, scene-guided retrieval, and raw memory augmented with current-context identification."
+    ],
+    "overview": "The framework separates context identification, preference applicability assessment, response planning, and generation. It represents current context with four dimensions—setting, topic, target, and goal—then evaluates whether retrieved preferences are fully applicable, partially applicable, inapplicable, or unresolved. A planner maps these states to apply, restrict, omit, or clarify actions."
+  },
+  "open_questions": [
+    "How do individual dimensions—setting, topic, target, and goal—contribute to precision, recall, F1, mismatch, and contradiction rates?",
+    "Can restricted application recover useful partially applicable preferences without increasing cross-context mismatch?",
+    "Do the retrieval gains persist across models, domains, users, and independently reproduced runs?",
+    "How do context-identification errors propagate into applicability classification, planning, and generated responses?",
+    "What is the computational and latency cost of scene-guided selection relative to raw and evidence-based retrieval?"
+  ],
+  "problem": {
+    "importance": "Incorrectly transferring a valid preference across contexts can produce unsuitable guidance, while suppressing too much preference information reduces personalization coverage. The paper frames this as an interface problem between memory retrieval and response generation.",
+    "scope": "The demonstrated evidence concerns preference retrieval on saved outputs from CUPID instances under an adapted protocol. The proposed response-planning and generation procedures are specified conceptually but are not validated at the response level in the supplied document blocks.",
+    "statement": "The paper addresses the problem of deciding when a historically supported user preference should influence a new request whose recipient, activity, or goal may differ. It distinguishes preference validity from contextual applicability and seeks a mechanism that can apply, restrict, omit, or clarify preference use."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Raw memory, evidence-based retrieval, context-only retrieval, and scene-guided retrieval with identical candidate memories, ranking budget, model, prompt, and inference budget.",
+      "hypothesis": "Scene-guided retrieval improves precision and reduces cross-context mismatch because of contextual applicability assessment, not because of uncontrolled ranking or reasoning differences.",
+      "primary_metric": "Precision, F1, and cross-context mismatch rate on a user- and source-history-disjoint CUPID evaluation.",
+      "stop_condition": "Stop attributing gains to the four-dimensional representation if scene-guided retrieval does not outperform the matched evidence-based and context-only controls on at least precision and cross-context mismatch."
+    },
+    {
+      "baseline": "Full setting-topic-target-goal representation versus leave-one-dimension-out variants, using the same model, memories, prompts, and budgets.",
+      "hypothesis": "Dimension-level context modeling reveals which fields provide useful selectivity and whether any dimension causes disproportionate recall loss.",
+      "primary_metric": "Per-configuration precision, recall, F1, cross-context mismatch, contradiction rate, and retained-preference coverage.",
+      "stop_condition": "Stop the ablation if removing every individual dimension produces indistinguishable results within preregistered uncertainty bounds, indicating that the current evaluation cannot identify dimension-specific contribution."
+    },
+    {
+      "baseline": "Scene-guided binary selection with apply or omit versus scene-guided selection with apply, restrict, omit, and clarify actions.",
+      "hypothesis": "A planner supporting restricted application preserves more useful preference guidance than binary apply-or-omit selection while maintaining contextual safety.",
+      "primary_metric": "Independent human- or rubric-based preference-use correctness, task fulfillment, preference misuse, clarification appropriateness, and coverage.",
+      "stop_condition": "Stop deployment-oriented interpretation if restricted application fails to improve coverage without increasing preference misuse or cross-context mismatch."
+    }
+  ],
+  "provenance": {
+    "block_count": 168,
+    "document_sha256": "bedddbb3c187761ab44e5acdc2082907e7fdff170bf6cc1c3726b62311ecb2f2",
+    "generated_at": "2026-12-14T09:22:15.022656+00:00",
+    "metadata_sha256": "6cadb9f10fc52fc737259d91d7316ebe9994cfcf8ad22b0fc500d78bef563ce6",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Paper metadata and supplied document blocks",
+      "Description of the adapted CUPID retrieval protocol"
+    ],
+    "assessment": "The paper provides a conceptual framework, equations, configuration descriptions, and metric definitions, but the supplied blocks explicitly state that essential replication details are missing and that several validation programs remain future work.",
+    "missing": [
+      "Exact model and judge identifiers",
+      "Prompts",
+      "Retrieval settings",
+      "Scoring instructions",
+      "Controlled ablation results",
+      "Repeated-run results",
+      "Human validation of LLM-based diagnostics",
+      "Response-level evaluation outputs"
+    ],
+    "status": "weak"
+  },
+  "results": [
+    {
+      "context": "This is the strongest reported comparison in the supplied material, but the experimental setup notes that candidate rankings, selection budgets, and reasoning procedures were not established as identical.",
+      "evidence": [
+        {
+          "block_id": "b00013-22d8eb96bf",
+          "quote": "Scene-guided retrieval achieves the highest precision (60.24%) and F1 (56.78%), improving over raw memory by 20.62 and 7.59 percentage points"
+        },
+        {
+          "block_id": "b00112-78209fbd6a",
+          "quote": "the available report does not establish identical candidate rankings, selection budgets, or reasoning procedures"
+        }
+      ],
+      "result": "Scene-guided retrieval achieves the highest precision and F1 among the four evaluated configurations: 60.24% precision and 56.78% F1, improving over raw memory by 20.62 and 7.59 percentage points, respectively."
+    },
+    {
+      "context": "This supports a contribution from current-context information while leaving applicability assessment as a separate component.",
+      "evidence": [
+        {
+          "block_id": "b00119-0002f7daab",
+          "quote": "Adding current-context identification to raw memory improves precision, recall, and F1."
+        },
+        {
+          "block_id": "b00119-0002f7daab",
+          "quote": "the precision improvement is modest, and neither diagnostic in Figure 4 improves consistently with the inference scores."
+        }
+      ],
+      "result": "Adding current-context identification to raw memory improves precision, recall, and F1, but the precision improvement is described as modest and diagnostic improvements are not consistent."
+    },
+    {
+      "context": "The paper does not establish that every omitted preference is inapplicable, so the recall loss could include appropriate suppression and over-filtering.",
+      "evidence": [
+        {
+          "block_id": "b00125-068ca99998",
+          "quote": "Its recall is lower than that of all three alternatives, indicating that greater selectivity comes with narrower coverage."
+        },
+        {
+          "block_id": "b00125-068ca99998",
+          "quote": "do not establish that every excluded preference is inapplicable."
+        }
+      ],
+      "result": "Scene-guided retrieval has lower recall than all three alternatives, revealing a selectivity–coverage trade-off rather than simultaneous improvement in precision and recall."
+    },
+    {
+      "context": "The diagnostics support contextual filtering as complementary to, rather than a replacement for, content-consistency checks.",
+      "evidence": [
+        {
+          "block_id": "b00127-d7f611f47e",
+          "quote": "scene-guided retrieval has the lowest cross-context mismatch rate."
+        },
+        {
+          "block_id": "b00127-d7f611f47e",
+          "quote": "scene-guided retrieval does not have the lowest contradiction rate, so applicability filtering cannot replace content-consistency checks."
+        }
+      ],
+      "result": "Scene-guided retrieval has the lowest cross-context mismatch rate, but it does not have the lowest contradiction rate."
+    },
+    {
+      "context": "The supplied text identifies the subset as 755 common scored instances in the associated figure caption and discussion.",
+      "evidence": [
+        {
+          "block_id": "b00122-3e17aa09ce",
+          "quote": "The common-instance analysis corroborates the overall ranking and the larger F1 gain from scene-guided selection."
+        },
+        {
+          "block_id": "b00123-eb4355dbd4",
+          "quote": "F1 gains on 755 common scored instances."
+        }
+      ],
+      "result": "The common-instance analysis corroborates the overall ranking and the larger F1 gain from scene-guided selection on the common scored subset."
+    }
+  ],
+  "title": "Setting, Topic, Target, and Goal: Modeling Contextual Applicability for Preference Memory Retrieval in LLM Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00112-78209fbd6a",
+          "quote": "the available report does not establish identical candidate rankings, selection budgets, or reasoning procedures"
+        }
+      ],
+      "uncertainty": "How much of the scene-guided gain comes from the four-dimensional representation versus other differences in ranking, budget, or reasoning procedure?",
+      "why_it_matters": "Without matched controls, the reported gain cannot be attributed cleanly to contextual applicability modeling."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00125-068ca99998",
+          "quote": "do not establish that every excluded preference is inapplicable."
+        }
+      ],
+      "uncertainty": "What fraction of the recall reduction represents correct suppression versus harmful over-filtering?",
+      "why_it_matters": "This determines whether higher selectivity improves actual assistance or merely discards useful preferences."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00142-ce753b6f55",
+          "quote": "Further work will isolate the contribution of each dimension and extend the evaluation to preference-use decisions and generated responses."
+        }
+      ],
+      "uncertainty": "Do retrieval improvements transfer to preference-use decisions and generated responses?",
+      "why_it_matters": "Retrieval metrics do not directly establish plan correctness, task completion, or response quality."
+    }
+  ]
+}

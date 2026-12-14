@@ -1,0 +1,35 @@
+{
+  "abstract": "Aggregating multiple large language model (LLM) judges by majority vote, the \"LLM-as-a-jury\" recipe, is widely assumed to beat any single judge. We test this assumption on adversarial AgentDojo agent-trace evaluation with the panel, judge prompt, and aggregation rule fixed before scoring, and we find the opposite ordering: the five-vendor frontier majority trails a single judge selected on labeled data by cross-fitting by $+0.084$ balanced accuracy (cluster CI $[-.008,.155]$), and trails a judge frozen before the final trace batch by $+0.110$ (CI $[.032,.185]$) on fresh injections of previously seen tasks. We prove why votes alone cannot avert this: judge accuracy and error dependence are not identifiable from unlabeled votes, and committing to the majority or to one judge from votes alone is minimax-hard ($K=3$, worst-case regret $\\geq 1/20$, machine-checked). A small audit set improves mean accuracy but still harms in a fraction of deployments at tiny label budgets, and a gate designed to bound that harm failed its prespecified criterion under a strict re-analysis. On a task-disjoint injection benchmark whose analysis plan was committed before judging, the same frozen judge beats the same majority by $+0.099$ (CI $[.083,.115]$), while an open-weight panel on the same corpus shows a negligible gap ($+0.007$), consistent with the ordering depending on panel composition. Panels therefore need labeled auditing rather than trust in agreement. The reproducibility package includes all deterministic analysis inputs conditional on frozen votes.",
+  "arxiv_id": "2612.11523v1",
+  "authors": [
+    "Zijia Wang",
+    "Linfeng He",
+    "Wenhao Hui",
+    "Haoran Liu",
+    "Yufei Luo"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.11523v1",
+  "categories": [
+    "cs.MA"
+  ],
+  "comment": "Accepted to the AAAI-27 Main Technical Track. 17 pages, including technical supplement",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.11523v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.11523",
+  "paper_version_id": "2612.11523v1",
+  "published": "2026-12-07T17:18:31+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-07T17:18:31+00:00",
+  "url": "https://arxiv.org/abs/2612.11523v1"
+}

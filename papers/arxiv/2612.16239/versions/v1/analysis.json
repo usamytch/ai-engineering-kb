@@ -1,0 +1,516 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "Moderate. The paper’s distinctive contribution is an explicitly matched comparison of retained checklist layouts after history clearance, with rereads, target attainment, and stopping treated as separate outcomes.",
+    "rationale": "The controlled fixed-clearance comparison is internally coherent and supported by detailed diagnostics, but causal interpretation is constrained by the compound layout intervention, trajectory divergence after the first action, one primary model, synthetic workflows, and outcome concentration in three invoice batches.",
+    "recommended_action": "read",
+    "usefulness": "Useful for AIDB as a compact benchmark pattern: hold the pre-clearance trajectory and non-memory fields fixed, then measure exact rereads in a fixed window alongside completion and target correctness. The result is most useful as evidence about the tested synthetic setting and as a design template for broader evaluation."
+  },
+  "claims": [
+    {
+      "claim": "State-grouped retained memory reduces exact rereads relative to the count-augmented checklist under the tested fixed-clearance conditions.",
+      "evidence": [
+        {
+          "block_id": "b00028-993ced3048",
+          "quote": "After two pages 8.04 5.25 −2.79 [−4.67, −0.79] After four pages 12.38 4.21 −8.17 [−11.25, −5.04] Both checkpoints 10.21 4.73 −5.48 [−6.85, −4.06]"
+        }
+      ]
+    },
+    {
+      "claim": "The reread difference is mainly a post-first-call phenomenon rather than a difference in the initial response.",
+      "evidence": [
+        {
+          "block_id": "b00035-395d1e3a29",
+          "quote": "Of the 263 fewer exact rereads with grouping, 261 occurred after the first call (Figure 2)."
+        },
+        {
+          "block_id": "b00030-5246b00f91",
+          "quote": "Read page three after two pages 23/24 23/24 Submit after four pages 13/24 15/24"
+        }
+      ]
+    },
+    {
+      "claim": "The completion advantage is concentrated in invoice batches and a small subset of batches, so the aggregate completion result is not uniformly distributed across tasks.",
+      "evidence": [
+        {
+          "block_id": "b00038-872ce9f24f",
+          "quote": "Invoices accounted for 11 of 13 additional clean completions with grouping (Table 2)."
+        },
+        {
+          "block_id": "b00038-872ce9f24f",
+          "quote": "Ten count runs missed the exact target, all on three invoice batches."
+        }
+      ]
+    },
+    {
+      "claim": "The paper’s matched design does not isolate a single formatting mechanism, because grouping changes multiple properties of the serialized checklist simultaneously.",
+      "evidence": [
+        {
+          "block_id": "b00052-a65d33337e",
+          "quote": "Grouping jointly changes entry order, label placement and length."
+        },
+        {
+          "block_id": "b00013-eba53ea833",
+          "quote": "Grouping changes entry order, the placement of state labels and the length of the serialized checklist."
+        }
+      ]
+    },
+    {
+      "claim": "The observed completion improvement does not imply a write-safety failure in the tested fixed-clearance comparison.",
+      "evidence": [
+        {
+          "block_id": "b00039-fd739cb00f",
+          "quote": "Both layouts made zero incorrect write attempts."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00018-68b4e87b72",
+            "quote": "On each batch we scripted the first two pages or all four pages, saved the checklist, and cleared recent history."
+          }
+        ],
+        "text": "The paper varies clearance position: after two pages versus after four pages."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00024-0998016afd",
+            "quote": "Haiku ran five times per layout on six development batches"
+          },
+          {
+            "block_id": "b00070-51a3535247",
+            "quote": "The 20-call window was chosen retrospectively for this cohort."
+          }
+        ],
+        "text": "The paper includes earlier diagnostics with plain ID order and length-triggered or near-per-call compaction."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00134-b9ddc5f905",
+            "quote": "Sorting alone changed order in 11/12 states at fixed byte and proxy-token counts."
+          }
+        ],
+        "text": "A direct isolation of entry order is described but not presented as the dispatched main action-sampling design."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00012-c98027c5ae",
+            "quote": "The count-augmented checklist adds totals for each state."
+          }
+        ],
+        "text": "Count-augmented checklist: ID order with state totals."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00012-c98027c5ae",
+            "quote": "The grouped checklist lists ID and key pairs under unverified, pending, retry, blocked, and done."
+          }
+        ],
+        "text": "Grouped checklist: ID and key pairs listed under state headings."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00012-c98027c5ae",
+            "quote": "The plain checklist sorts entries by ID and gives each entry its own state label."
+          }
+        ],
+        "text": "Plain ID-order checklist appears in the earlier diagnostic and appendices."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00018-68b4e87b72",
+            "quote": "We generated 12 new batches of 32 records from the same two workflow templates, six per template."
+          }
+        ],
+        "text": "12 new batches of 32 records from two workflow templates, six per template; the templates cover invoice verification and ticket follow-up."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00050-842bc9721f",
+            "quote": "two synthetic workflow templates with 32 records, 16 local candidates and 11 verification keys per batch. They share eight-record pages"
+          }
+        ],
+        "text": "Synthetic records with 32 records, 16 local candidates, 11 verification keys, and eight-record pages in the main comparison."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00021-f54b25b592",
+            "quote": "The prespecified primary outcome counts exact database rereads of the scripted candidate pages during the first 20 model tool calls after clearance."
+          }
+        ],
+        "text": "Primary metric: exact rereads of scripted candidate pages during the first 20 post-clearance model tool calls."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00021-f54b25b592",
+            "quote": "The prespecified secondary outcomes were clean completion and incorrect write attempts by call 160."
+          },
+          {
+            "block_id": "b00039-fd739cb00f",
+            "quote": "Mean calls to the first exact target were 72.69 and 37.73"
+          }
+        ],
+        "text": "Secondary metrics: clean completion, incorrect write attempts, exact target attainment, and calls through finish or cap."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-8995cc16da",
+            "quote": "Counting all candidate and verification reads, including point lookups, gives 18.10 reads per count run"
+          }
+        ],
+        "text": "Additional diagnostics include total database reads, lookup reads, repeated requests, resource use, and quality-adjusted calls."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00050-842bc9721f",
+            "quote": "Generalization to other agents, workflow templates and pagination instructions remains open."
+          }
+        ],
+        "text": "The main comparison does not establish generalization beyond one model, two synthetic workflow templates, and the tested pagination instructions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00038-872ce9f24f",
+            "quote": "Ten count runs missed the exact target, all on three invoice batches."
+          },
+          {
+            "block_id": "b00038-872ce9f24f",
+            "quote": "They all still appeared as pending or retry at call 160"
+          }
+        ],
+        "text": "Count-layout runs missed the exact target on three invoice batches, and omitted writes remained pending or retry at call 160 in the described failure pattern."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00091-6ec2755589",
+            "quote": "Of 51 original Haiku runs that reached the target, 16 exhausted the 300-call budget without issuing finish (Figure 3)."
+          }
+        ],
+        "text": "Target attainment did not always produce clean stopping in the broader Haiku cohort."
+      }
+    ]
+  },
+  "executive_summary": "The paper evaluates whether grouping retained checklist entries by state reduces repeated database reads after an agent clears recent tool history. In 96 Claude Haiku 5.5 continuations over 12 synthetic invoice and ticket batches, grouping reduced mean exact rereads from 10.21 to 4.73 per run, with a paired difference of −5.48. Clean completion by call 160 rose from 30/48 to 43/48, while the advantage was concentrated in invoice batches and three problematic batches. The matched comparison is informative but jointly changes entry order, label placement, and serialized length, and uses one model, synthetic workflows, and fixed pagination.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00050-842bc9721f",
+          "quote": "The main comparison uses one model and new instances from two synthetic workflow templates with 32 records"
+        },
+        {
+          "block_id": "b00050-842bc9721f",
+          "quote": "Generalization to other agents, workflow templates and pagination instructions remains open."
+        }
+      ],
+      "limitation": "External validity is limited by one primary model, synthetic tasks, two workflow templates, 32-record batches, and one pagination protocol."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00051-11684e1ea7",
+          "quote": "The two fixed-clearance conditions differ in scan completion, clearance position and the number of exact pages eligible to be reread."
+        }
+      ],
+      "limitation": "The two clearance conditions jointly vary scan completion, clearance position, and the number of eligible pages, so submission readiness is not independently identified."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00052-a65d33337e",
+          "quote": "Grouping jointly changes entry order, label placement and length."
+        },
+        {
+          "block_id": "b00052-a65d33337e",
+          "quote": "Action sampling covered plain and grouped layouts only."
+        }
+      ],
+      "limitation": "Grouping is a compound intervention that changes order, label placement, and length; the main action sampling covers only plain and grouped layouts, leaving component-level attribution incomplete."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00013-eba53ea833",
+          "quote": "After the matched start, different tool choices can expose different facts and change subsequent checklists."
+        },
+        {
+          "block_id": "b00046-0fab0b8cb7",
+          "quote": "The cumulative layout contrast includes changes in later clearances that follow each layout’s tool choices."
+        }
+      ],
+      "limitation": "Later tool choices and later clearances are part of the treatment trajectories, so the aggregate contrast is not a pure one-step memory-format effect."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The matched starting observations, progress, and non-checklist request fields make the post-clearance layout contrast interpretable.",
+      "Exact rereads of scripted candidate pages are a meaningful operational measure of retained-memory failure.",
+      "Equal weighting of batches is appropriate for the main reread comparison.",
+      "The descriptive bootstrap intervals are useful summaries of uncertainty, not confirmatory inferential guarantees."
+    ],
+    "key_components": [
+      "Two synthetic workflow templates: invoice verification and ticket follow-up, each using paginated candidate records and subsequent approval and write operations.",
+      "Three checklist representations appear in the broader evaluation: plain ID order, ID order with state totals, and state-grouped entries. The fixed-clearance main comparison uses count-augmented and grouped layouts.",
+      "Matched clearances occur after two pages, when first_unread_cursor=16, or after four pages, when the batch can be submitted.",
+      "The primary outcome is exact database rereads of scripted candidate pages during the first 20 calls after clearance.",
+      "Clean completion requires submission, an explicit finish call at the exact target, and no incorrect or redundant writes."
+    ],
+    "overview": "The authors construct matched post-clearance continuations. They script shared scan prefixes, retain public progress and a checklist, clear recent history, and compare the subsequent tool trajectories under alternative checklist layouts. The primary analysis counts exact rereads of scripted candidate pages in the first 20 post-clearance tool calls; secondary analyses evaluate target attainment, clean completion, writes, call counts, and additional diagnostic cohorts."
+  },
+  "open_questions": [
+    "Does grouping still reduce rereads when checklist byte length is exactly matched across layouts?",
+    "What is the effect of grouping when the agent receives explicit instructions to start at the first unread cursor or to submit a completed scan?",
+    "Do the reread and completion effects persist across multiple model families and sampling settings?",
+    "Can a layout preserve the lower reread rate while improving post-target stopping and reducing unnecessary database calls?",
+    "How do results change with real, noisier workflow records and larger candidate sets?"
+  ],
+  "problem": {
+    "importance": "Repeated reads consume tool calls and can prevent agents from reaching or cleanly stopping at a database target. The paper explicitly separates rereads, target attainment, and clean completion, which is important because reaching the target does not necessarily imply correct termination.",
+    "scope": "The main comparison covers 96 Claude Haiku 5.5 continuations on 12 synthetic batches, with invoice and ticket workflows, two clearance checkpoints, and count-augmented versus state-grouped retained checklists. Earlier diagnostics additionally include plain ID-order layouts and other model conditions.",
+    "statement": "The study asks whether the presentation of retained task memory changes an LLM agent’s behavior after recent tool history is cleared, specifically whether state-grouped checklists reduce rereading of already scanned pages and improve target attainment and stopping."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Use the same matched checklist facts and byte budget in four conditions: ID order with state labels, state-grouped entries without headings, state-grouped entries with headings, and ID order with headings.",
+      "hypothesis": "State headings reduce exact rereads independently of entry order and serialized length.",
+      "primary_metric": "Mean exact rereads of scripted candidate pages in the first 20 post-clearance tool calls.",
+      "stop_condition": "Stop after a preregistered number of matched batches and model continuations sufficient to estimate each condition; stop the experiment early if any condition violates checklist-fact or byte-length matching."
+    },
+    {
+      "baseline": "Factorially vary scan completion and submission readiness while holding clearance position and retained facts fixed; compare grouped and count-augmented layouts in every cell.",
+      "hypothesis": "Submission readiness, rather than the number of pages exposed before clearance, explains part of the larger grouped advantage at the four-page checkpoint.",
+      "primary_metric": "Grouped-minus-count difference in exact rereads, stratified by readiness condition.",
+      "stop_condition": "Stop if the harness cannot maintain identical non-checklist requests and progress across paired conditions, or after all preregistered cells are completed."
+    },
+    {
+      "baseline": "Run the same matched layouts against the count-augmented and plain ID-order controls across multiple model families, real or realistically generated workflow batches, and at least two page sizes.",
+      "hypothesis": "The grouped-layout benefit transfers across agents and realistic pagination workloads without increasing unsafe writes or post-target over-reading.",
+      "primary_metric": "Joint report of exact rereads, clean completion, incorrect or redundant writes, and post-target database reads.",
+      "stop_condition": "Stop deployment-oriented evaluation if any layout increases incorrect writes or if clean completion falls below the preregistered control margin."
+    }
+  ],
+  "provenance": {
+    "block_count": 164,
+    "document_sha256": "d4b90aa7bc51b78daef038bb69791e51e3bf156e1a94daa2d7dae660d1d81c09",
+    "generated_at": "2026-12-14T09:22:20.230344+00:00",
+    "metadata_sha256": "e3ebc100a84f30a72d298df4ce7025c20658d49c0da436c1c3c1243c3556f0b6",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The metadata states that reproducibility code and data are included as ancillary files.",
+      "The appendix describes replay, scoring, regeneration of figures, checklist verification, retokenization, and archived native continuations."
+    ],
+    "assessment": "Reproducibility support is strong in the paper’s description: all 96 scheduled cells were retained, the supplement records schedule and model-version information, and the ancillary code and data replay 366 trajectories. Assessment is limited to supplied text because the artifacts themselves were not provided.",
+    "missing": [
+      "The supplied blocks do not provide the ancillary-file URLs, repository identifiers, checksums, or a complete execution environment specification.",
+      "The supplied blocks do not independently verify that the ancillary files are accessible or reproduce every reported table."
+    ],
+    "status": "strong"
+  },
+  "results": [
+    {
+      "context": "This is the principal controlled comparison, with equal batch weighting and 24 runs per layout at each checkpoint.",
+      "evidence": [
+        {
+          "block_id": "b00028-993ced3048",
+          "quote": "Both checkpoints 10.21 4.73 −5.48 [−6.85, −4.06]"
+        },
+        {
+          "block_id": "b00029-ebedddd493",
+          "quote": "Each checkpoint has 24 runs per layout across 12 batches. Differences are grouped minus count, with paired batch bootstrap intervals."
+        },
+        {
+          "block_id": "b00028-993ced3048",
+          "quote": "Clearance Count Group Diff. [95% CI]"
+        }
+      ],
+      "result": "Across both fixed-clearance checkpoints, mean exact rereads were 10.21 for the count layout and 4.73 for the grouped layout, for a grouped-minus-count difference of −5.48 with a descriptive 95% interval of [−6.85,−4.06]."
+    },
+    {
+      "context": "The gap was larger after four pages, but the two checkpoints differ in scan completion and clearance position.",
+      "evidence": [
+        {
+          "block_id": "b00028-993ced3048",
+          "quote": "After two pages 8.04 5.25 −2.79 [−4.67, −0.79] After four pages 12.38 4.21 −8.17 [−11.25, −5.04]"
+        }
+      ],
+      "result": "The fixed-clearance reread reduction was present at both checkpoints: after two pages, means were 8.04 versus 5.25, and after four pages, 12.38 versus 4.21, for count versus grouped layouts respectively."
+    },
+    {
+      "context": "The paper reports clean completion and exact target attainment separately; all 96 runs submitted.",
+      "evidence": [
+        {
+          "block_id": "b00030-5246b00f91",
+          "quote": "Exact database target by call 160 Invoice workflow 14/24 24/24 Ticket workflow 24/24 24/24 All runs 38/48 48/48"
+        },
+        {
+          "block_id": "b00030-5246b00f91",
+          "quote": "Clean completion by call 160 Two pages at clearance 18/24 22/24 Four pages at clearance 12/24 21/24 Invoice workflow 10/24 21/24 Ticket workflow 20/24 22/24 All runs 30/48 43/48"
+        }
+      ],
+      "result": "By call 160, clean completion was 30/48 for the count layout and 43/48 for the grouped layout. Exact target attainment was 38/48 and 48/48 respectively."
+    },
+    {
+      "context": "This supports a mechanism involving subsequent decisions after the initial post-clearance action, though the later trajectory remains affected by layout-dependent tool choices.",
+      "evidence": [
+        {
+          "block_id": "b00035-395d1e3a29",
+          "quote": "Of the 263 fewer exact rereads with grouping, 261 occurred after the first call (Figure 2)."
+        },
+        {
+          "block_id": "b00036-98f38c9f87",
+          "quote": "By call 15, the last call observed in every run, the totals were 387 and 202."
+        }
+      ],
+      "result": "Of the 263 fewer exact rereads attributed to grouping, 261 occurred after the first call; through call 15, cumulative rereads were 387 for count and 202 for grouped layouts."
+    },
+    {
+      "context": "This is a distinct development-batch diagnostic and should not be treated as the same estimand as the fixed-clearance main experiment.",
+      "evidence": [
+        {
+          "block_id": "b00041-039de21b8b",
+          "quote": "exact rereads of any earlier database call accounted for 128/598 observed calls from run start through call 20 with grouping, 237/600 with counts and 272/600 in plain ID order."
+        },
+        {
+          "block_id": "b00041-039de21b8b",
+          "quote": "Grouped and plain ID order each finished 27/30 runs cleanly, and the count layout finished 23/30."
+        }
+      ],
+      "result": "In the earlier length-triggered diagnostic, exact rereads were 128/598 for grouped, 237/600 for count, and 272/600 for plain ID order; clean completion was 27/30 for grouped, 23/30 for count, and 27/30 for plain."
+    }
+  ],
+  "title": "State-Grouped Task Memory and Repeated Reads in LLM Agents for Batch Verification",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00052-a65d33337e",
+          "quote": "Grouping jointly changes entry order, label placement and length."
+        }
+      ],
+      "uncertainty": "How much of the advantage comes from state-based grouping itself versus entry order, label placement, or shorter serialization?",
+      "why_it_matters": "Without component isolation, an implementation decision may reproduce the benefit only when all layout changes are applied together."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00050-842bc9721f",
+          "quote": "Generalization to other agents, workflow templates and pagination instructions remains open."
+        }
+      ],
+      "uncertainty": "Whether the completion gains generalize to other models, real workflows, record scales, or pagination instructions.",
+      "why_it_matters": "The practical value of the layout depends on robustness outside the synthetic 32-record tasks and tested model."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00051-11684e1ea7",
+          "quote": "Isolating the role of submission readiness would require varying it independently of clearance position and prior page exposure."
+        }
+      ],
+      "uncertainty": "Whether readiness for submission, rather than clearance position or prior exposure, explains part of the larger four-page effect.",
+      "why_it_matters": "The two fixed-clearance conditions do not independently vary these factors."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00022-6f016c27ad",
+          "quote": "The main descriptive 95% interval holds observed generations fixed and draws paired batches with replacement within each workflow 10,000 times."
+        }
+      ],
+      "uncertainty": "Whether the descriptive intervals adequately represent uncertainty under broader task and model sampling.",
+      "why_it_matters": "The reported intervals resample observed batches and generations, but do not establish transportability to unobserved agents or workflows."
+    }
+  ]
+}

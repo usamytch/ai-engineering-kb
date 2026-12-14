@@ -1,0 +1,577 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: CARTA unifies planned logical compaction, execution-time prefix-preservation checks, compaction-aware admission, and compaction-aware eviction.",
+    "rationale": "The controlled comparisons and ablations are substantial, but the task-quality result is not conclusive, the replay workload fixes future behavior, and generalization to shared histories or other engines is explicitly open.",
+    "recommended_action": "read",
+    "usefulness": "High for systems evaluating memory-constrained batch agent serving. The strongest evidence is the same-engine throughput improvement across models and memory pools, plus explicit ablations of eviction terms."
+  },
+  "claims": [
+    {
+      "claim": "CARTA’s core contribution is coordination across context compaction, admission, and eviction using planned reductions before the rewrite is applied.",
+      "evidence": [
+        {
+          "block_id": "b00013-63c9682340",
+          "quote": "use planned compaction to guide admission and eviction"
+        }
+      ]
+    },
+    {
+      "claim": "The system preserves reusable prefix state by applying a plan only when the reusable cached prefix ends at or before the first edit.",
+      "evidence": [
+        {
+          "block_id": "b00072-d3c9e8cc0a",
+          "quote": "the engine applies the plan only if the tool results it would mask have lost their cached state"
+        }
+      ]
+    },
+    {
+      "claim": "The pricing policy accounts for both future context savings and recovery work.",
+      "evidence": [
+        {
+          "block_id": "b00081-9976dcd378",
+          "quote": "The rule therefore accounts for both the result’s reuse and the session in which recovery occurs."
+        }
+      ]
+    },
+    {
+      "claim": "Admission and eviction use different footprint and cost signals rather than a manually tuned static cap.",
+      "evidence": [
+        {
+          "block_id": "b00018-cae595cbb5",
+          "quote": "Admission control uses projected post-compaction memory footprints for idle sessions"
+        },
+        {
+          "block_id": "b00018-cae595cbb5",
+          "quote": "eviction selects idle sessions based on their compaction plans"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00375-f34cb2896d",
+            "quote": "without Δ, CARTA gains nothing over LRU. Without T, CARTA re-prefills 6–12% less than LRU but serves 0.5–3.3 percentage points less than with T"
+          },
+          {
+            "block_id": "b00377-edcbfb1155",
+            "quote": "evicting the cache whose plan masks the most (Largest plan)"
+          }
+        ],
+        "text": "Eviction ablations remove the future-savings term, planned reduction, or queued-last ordering; single-quantity Largest plan is also compared."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00295-d05921b2ce",
+            "quote": "The padded ablation switches under the same condition but pads the masked results back to full length."
+          }
+        ],
+        "text": "A padded ablation separates prompt switching from actual context reduction."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00358-a692623cc9",
+            "quote": "we run no compaction, rolling masking, clearing, summarization and SinkWin under CARTA’s admission limit"
+          }
+        ],
+        "text": "Admission is tested with no compaction, rolling masking, clearing, summarization, and SinkWin under CARTA’s limit."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-19fa711f80",
+            "quote": "Concur also runs on our engine to separate the benefit of CARTA’s compaction and admission from that of the retention substrate."
+          }
+        ],
+        "text": "Concur on the same engine and stock vLLM."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-19fa711f80",
+            "quote": "we evaluate a static admission cap, Concur [7], ThunderAgent [23], Continuum’s TTL pin [27], Agentix-style program-level attained-service priority (PLAS) [38], and no admission control"
+          }
+        ],
+        "text": "Static admission cap, ThunderAgent, Continuum TTL pin, Agentix-style PLAS, and no admission control."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00151-92b25a39f0",
+            "quote": "rolling observation masking [59, 31], tool-result clearing [3], summarization [31], and SinkWin"
+          }
+        ],
+        "text": "Compaction and cache alternatives: rolling masking, tool-result clearing, summarization, and SinkWin."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00366-6be242db2b",
+            "quote": "We compare CARTA, which evicts in the order of Eq. (4), with LRU"
+          }
+        ],
+        "text": "LRU for the eviction ablation."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00127-20d493a640",
+            "quote": "The default base library contains prefixes of 119 mini-SWE-agent trajectories on SWE-bench tasks, averaging 17 requests per session"
+          }
+        ],
+        "text": "Base library: prefixes of 119 mini-SWE-agent trajectories; sessions average 17 requests."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00242-db37dedc6a",
+            "quote": "The long sessions replay a second library of 119 complete trajectories."
+          },
+          {
+            "block_id": "b00242-db37dedc6a",
+            "quote": "A long session ends before any request that would pass 38,000 tokens"
+          }
+        ],
+        "text": "Long-session library: 119 complete trajectories, truncated before prompts exceed 38K tokens."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00339-31f403b5dd",
+            "quote": "The benchmark’s released runs of GPT-5 and o3 with BM25 search supply 119 sessions"
+          }
+        ],
+        "text": "BrowseComp-Plus search-agent workload with 119 sessions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00154-ba39511ce0",
+            "quote": "the 27B model continues 106 states, or forks, from recorded trajectories of 49 SWE-bench Verified tasks"
+          }
+        ],
+        "text": "Model-in-the-loop task-quality study: 106 forks from 49 SWE-bench Verified tasks."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00129-96806f957e",
+            "quote": "Request throughput counts agent requests completed from 300 to 1,200 s, divided by 900 s."
+          },
+          {
+            "block_id": "b00255-3e46fc116a",
+            "quote": "Cohort completion counts the sessions of the scored cohort"
+          }
+        ],
+        "text": "Request throughput in requests per second and cohort completion."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00257-782d1530c0",
+            "quote": "Live sessions is the mean number of sessions admitted at a time"
+          },
+          {
+            "block_id": "b00261-a78be140aa",
+            "quote": "Re-prefill per lost cache is the mean number of tokens that a request with a lost cache prefills beyond its new tokens."
+          }
+        ],
+        "text": "Live sessions, running-request memory, cold returns, lost caches, and prefill/re-prefill."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00422-e6f0333ffb",
+            "quote": "Resolved is the share of forks whose submitted patch passes SWE-bench’s tests"
+          },
+          {
+            "block_id": "b00422-e6f0333ffb",
+            "quote": "Cumulative context (“Tokens held” in Figure 11) sums over a continuation’s requests"
+          }
+        ],
+        "text": "Resolved task rate, steps, cumulative context ratio, generated tokens, repeated calls, and missing-file errors."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00291-0649965e64",
+            "quote": "Concur admits 21.4 sessions on average against 22.2 without compaction and serves 4.50 requests per second against 4.61."
+          }
+        ],
+        "text": "Adding compaction to the tested Concur configuration does not improve throughput because admission remains near its previous level."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00153-88cf1bc562",
+            "quote": "Rolling masking serves less than no compaction because its rewrites make 71% of returning requests cold."
+          }
+        ],
+        "text": "Rolling masking serves less than no compaction because its rewrites make 71% of returning requests cold."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00157-3c9545dd36",
+            "quote": "The quality intervals do not establish equivalence to no compaction."
+          }
+        ],
+        "text": "The quality intervals do not establish equivalence to no compaction."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00149-df50024f62",
+            "quote": "A simpler largest-plan policy achieves higher throughput in some extended-tool-time scenarios, but incurs more re-prefill."
+          }
+        ],
+        "text": "The largest-plan eviction heuristic can outperform CARTA in some extended-tool-time scenarios but incurs more re-prefill."
+      }
+    ]
+  },
+  "executive_summary": "CARTA coordinates planned context compaction with session admission and cache eviction for memory-constrained LLM-agent serving. Its engine applies masking only when reusable cached tokens survive, while admission budgets idle sessions at projected compacted footprints and eviction weighs immediate and future savings against reconstruction cost. Across paired GPU replays, it improves throughput over Concur on the same engine by 14–32%, with larger gains at tighter memory pools. In a separate 106-fork task-quality study, CARTA reduces cumulative context to 0.64 of no compaction while resolving 71.7% versus 72.6%; the reported interval does not establish equivalence. Evidence is strong for the tested vLLM, models, workloads, and session-specific histories, but generalization to shared histories and other engines remains unresolved.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-20d493a640",
+          "quote": "These replays measure serving cost without modeling changes in agent behavior."
+        }
+      ],
+      "limitation": "The primary replay evaluation uses fixed recorded trajectories and does not model changes in agent behavior caused by compaction."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00157-3c9545dd36",
+          "quote": "The quality intervals do not establish equivalence to no compaction."
+        },
+        {
+          "block_id": "b00157-3c9545dd36",
+          "quote": "The pooled study includes 36 forks whose continuations contributed to fitting."
+        }
+      ],
+      "limitation": "The task-quality result is uncertain because the reported intervals do not establish equivalence to no compaction, and 36 forks contributed to fitting the pricing model."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00086-ba5a9a6758",
+          "quote": "In our experiments, every replayed session has its own synthetic tokens, so sessions share no cached state of tool results."
+        }
+      ],
+      "limitation": "The experiments use session-specific synthetic tool-result tokens, so shared histories and shared cache ownership are not evaluated."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00168-143ab0906a",
+          "quote": "These results were obtained on a single serving engine with session-specific tool-result histories."
+        }
+      ],
+      "limitation": "The demonstrated system is implemented on one serving engine; the authors identify multiple engines and shared histories as future work."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00366-6be242db2b",
+          "quote": "Both run in a timing model of the Qwen3.5-9B engine."
+        }
+      ],
+      "limitation": "Compaction-aware eviction gains are partly supported by a timing model rather than direct GPU execution across all tested scenarios."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The re-fetch probability can be learned offline from sessions of the target model.",
+      "Projected reductions are useful admission estimates even though planned savings are not yet physical free memory.",
+      "Session-specific histories dominate the evaluated workloads; shared tool-result cache ownership is not evaluated.",
+      "The timing-model analysis approximates GPU behavior sufficiently for the eviction comparison."
+    ],
+    "key_components": [
+      "Prefix-preserving compaction: the engine checks the plan before allocation and reports whether it was applied; the harness commits the matching history.",
+      "Re-fetch-aware tool-result pricing: masking is selected when expected cumulative context savings exceed the expected cost of recovering the result.",
+      "Compaction-aware admission: idle sessions are budgeted at planned compacted footprints, while queued and running requests use full footprints.",
+      "Compaction-aware eviction: idle caches are ranked by memory savings over time per token re-prefilled.",
+      "vLLM integration: the implementation modifies the prefix-cache manager while leaving the scheduler unchanged."
+    ],
+    "overview": "CARTA prepares a per-session masking plan while a session is idle, estimates its post-compaction footprint, and sends the plan with the next request. The engine checks actual prefix residency at lookup time and applies the plan only when all reusable cached tokens survive. Admission uses projected compacted footprints for idle sessions; eviction ranks idle caches using released memory, future compaction savings, return-time estimates, and re-prefill cost."
+  },
+  "open_questions": [
+    "Does CARTA retain its throughput and task-quality trade-off with shared histories, replicated agents, or multi-engine state transfer?",
+    "Can the re-fetch predictor be trained without using continuations that also contribute to task-quality evaluation?",
+    "How does performance change under online, behavior-changing trajectories rather than fixed replays?",
+    "What is the end-to-end benefit when compaction planning, model inference, tool execution, and cache movement contend on production workloads?"
+  ],
+  "problem": {
+    "importance": "The paper identifies a coupled systems problem: compaction alone may not increase concurrency, and cache-aware admission alone does not shorten logical histories. The central question is how to coordinate the three controls so memory savings improve throughput without causing excessive recomputation or task degradation.",
+    "scope": "The study covers an implementation on vLLM, Qwen3.5-9B and Qwen3.5-27B, RTX PRO 6000 and RTX PRO 5000 GPUs, SWE-bench and BrowseComp-Plus replay workloads, and a separate model-in-the-loop study of SWE-bench Verified continuations. The authors explicitly limit the demonstrated setting to session-specific tool-result histories.",
+    "statement": "Batch agent sessions alternate inference and tool execution while accumulating prompt history and prefix-cache state. Under a fixed GPU memory budget, excessive admission causes cache eviction, context recomputation, and throughput collapse. Compaction can reduce memory, but rewriting may invalidate reusable prefixes and require re-prefill or tool recovery."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Same-engine Concur and CARTA with session-specific histories, evaluated under identical shared-history workloads.",
+      "hypothesis": "CARTA’s throughput advantage persists when multiple sessions share tool-result prefixes and cache ownership is explicitly modeled.",
+      "primary_metric": "Mean request throughput with cohort completion and realized versus projected memory savings.",
+      "stop_condition": "Stop if CARTA’s throughput advantage is below 5% over Concur in at least 3 of 5 held-out seeds or if shared-state accounting causes projected savings to differ from realized savings by more than 10%."
+    },
+    {
+      "baseline": "No compaction, fixed-window masking, and CARTA on identical live agent tasks with identical initial seeds.",
+      "hypothesis": "Online behavior changes caused by masking preserve task resolution while reducing cumulative context relative to no compaction.",
+      "primary_metric": "Task resolution rate with 95% task-bootstrap interval, plus cumulative context ratio and repeated tool calls.",
+      "stop_condition": "Stop if CARTA’s resolution interval is more than 5 percentage points below no compaction or if cumulative context is not at least 20% lower."
+    },
+    {
+      "baseline": "A per-domain refit, a constant re-fetch probability, and CARTA’s original predictor.",
+      "hypothesis": "The re-fetch pricing model transfers across models and repositories without materially increasing recovery work.",
+      "primary_metric": "Held-out re-fetch-count ratio, calibration error, task resolution, and throughput.",
+      "stop_condition": "Stop if the original predictor’s held-out predicted-to-observed re-fetch ratio leaves [0.8,1.2] or if task resolution falls more than 5 percentage points below the best baseline."
+    }
+  ],
+  "provenance": {
+    "block_count": 454,
+    "document_sha256": "3395cca2499a1cec3d1a482505e60eb479b6e0d168ae5b15344dfa7ec8839b31",
+    "generated_at": "2026-12-14T09:22:18.718187+00:00",
+    "metadata_sha256": "5887080dd191172821aac3ffb86e1f4bf18a047d9cb855217546b437d0adfc5d",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied blocks specify models, GPUs, cache pools, workloads, arrival process, baselines, metrics, seeds, aggregation, and many implementation details.",
+      "The paper reports the vLLM base version as 0.22.1rc1.dev327.",
+      "The paper states that CARTA’s engine changes are about 440 lines in three prefix-cache-manager modules."
+    ],
+    "assessment": "The experimental protocol is unusually detailed and includes paired and held-out seeds, but independent reproduction remains partial because executable artifacts and raw data are not supplied.",
+    "missing": [
+      "No code repository, commit, executable artifact, or complete configuration bundle is supplied in the document blocks.",
+      "The full per-seed raw measurements and all appendix tables are not available as structured artifacts here.",
+      "The exact implementation of every baseline is not independently inspectable from the supplied blocks."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "These are paired comparisons on the same engine and isolate CARTA’s compaction and admission from the shared retention substrate.",
+      "evidence": [
+        {
+          "block_id": "b00131-0dc253984a",
+          "quote": "Across five paired seeds, CARTA improves mean request throughput over Concur on the same engine by 24% and 14% on Qwen3.5-9B at 10.9 and 15.7 GiB, and by 32% and 17% on Qwen3.5-27B at 20.0 and 34.0 GiB"
+        },
+        {
+          "block_id": "b00131-0dc253984a",
+          "quote": "At the larger 23.6 GiB pool on the 9B model, the gain falls to 3%."
+        }
+      ],
+      "result": "Across five paired seeds, CARTA improves mean request throughput over same-engine Concur by 24% and 14% for Qwen3.5-9B at 10.9 and 15.7 GiB, and by 32% and 17% for Qwen3.5-27B at 20.0 and 34.0 GiB. The gain falls to 3% at the 23.6 GiB 9B pool."
+    },
+    {
+      "context": "This is a representative serving-throughput and completion-time comparison, not the full cross-condition average.",
+      "evidence": [
+        {
+          "block_id": "b00131-0dc253984a",
+          "quote": "Qwen3.5-9B at 10.9 and 15.7 GiB"
+        },
+        {
+          "block_id": "b00132-59c6dbe8d5",
+          "quote": "CARTA serves 5.82 requests per second, compared with 4.80 for Concur on our engine and 3.25 for the best baseline on stock vLLM."
+        },
+        {
+          "block_id": "b00132-59c6dbe8d5",
+          "quote": "CARTA finishes all 485 arrivals in the run after 1,647 s, compared with 1,945 s for Concur"
+        }
+      ],
+      "result": "At Qwen3.5-9B with a 10.9 GiB pool, CARTA serves 5.82 requests per second versus 4.80 for Concur on the same engine and 3.25 for Concur on stock vLLM; it finishes all 485 arrivals after 1,647 seconds versus 1,945 seconds for same-engine Concur."
+    },
+    {
+      "context": "The comparison shows the throughput–concurrency trade-off and the residual cold-return cost under CARTA.",
+      "evidence": [
+        {
+          "block_id": "b00141-ec199cb0e2",
+          "quote": "CARTA 34.6 88 5.7 5.78"
+        },
+        {
+          "block_id": "b00141-ec199cb0e2",
+          "quote": "Concur, our engine 20.9 56 0.0 4.51"
+        },
+        {
+          "block_id": "b00140-a5e0e20992",
+          "quote": "Cold returns have less than 5% of their prompt cached."
+        },
+        {
+          "block_id": "b00140-a5e0e20992",
+          "quote": "Table 2: Concurrency and cache use on Qwen3.5-9B at 10.9 GiB and 0.40 arrivals per second, averaged over two seeds."
+        }
+      ],
+      "result": "Under the 0.40 sessions-per-second load at Qwen3.5-9B and 10.9 GiB, CARTA supports 34.6 live sessions and 5.78 requests per second, versus 20.9 and 4.51 for same-engine Concur, with 5.7% versus 0.0% cold returns."
+    },
+    {
+      "context": "The study continues recorded states from 49 SWE-bench Verified tasks on Qwen3.5-27B; the interval does not establish equivalence to no compaction.",
+      "evidence": [
+        {
+          "block_id": "b00155-7ead04f8f0",
+          "quote": "Across all 106 forks, the price, clearing and the reference rule each resolve 71.7%, compared with 72.6% without compaction"
+        },
+        {
+          "block_id": "b00155-7ead04f8f0",
+          "quote": "Its cumulative context ratio is 0.64"
+        },
+        {
+          "block_id": "b00157-3c9545dd36",
+          "quote": "The quality intervals do not establish equivalence to no compaction."
+        },
+        {
+          "block_id": "b00155-7ead04f8f0",
+          "quote": "The price’s resolution difference is −0.9 percentage points with a 95% interval of [−9.3,+6.6]."
+        }
+      ],
+      "result": "In the 106-fork task-quality study, CARTA resolves 71.7% versus 72.6% without compaction and has cumulative context ratio 0.64. The resolution difference is −0.9 percentage points with a 95% interval of [−9.3,+6.6]."
+    },
+    {
+      "context": "The eviction study uses a fitted timing model rather than direct GPU measurements for every scenario.",
+      "evidence": [
+        {
+          "block_id": "b00149-df50024f62",
+          "quote": "Averaged over six seeds, the policy improves throughput over LRU by 1.6% on the base library and 2.1% on long sessions at 10.9 GiB."
+        },
+        {
+          "block_id": "b00149-df50024f62",
+          "quote": "gains range from 1.7% to 5.5%"
+        },
+        {
+          "block_id": "b00149-df50024f62",
+          "quote": "ignoring the planned reduction Δ provides no consistent gain."
+        }
+      ],
+      "result": "Compaction-aware eviction improves throughput over LRU by 1.6% on the base library and 2.1% on long sessions at 10.9 GiB; across extended scenarios it improves by 1.6–5.5% on average. Removing the future-savings term reduces gains, while ignoring planned reduction provides no consistent gain."
+    }
+  ],
+  "title": "CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00086-ba5a9a6758",
+          "quote": "Pricing tool results shared among sessions is necessary for systems with complex agent behaviors like replication. We leave this for future work."
+        }
+      ],
+      "uncertainty": "How CARTA performs when sessions share tool-result histories or cached prefixes.",
+      "why_it_matters": "The pricing and projected savings may overestimate realized memory reduction when shared state prevents a plan from being applied."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-20d493a640",
+          "quote": "future requests remain fixed."
+        },
+        {
+          "block_id": "b00127-20d493a640",
+          "quote": "These replays measure serving cost without modeling changes in agent behavior."
+        }
+      ],
+      "uncertainty": "Whether the task-resolution rate is preserved under genuinely interactive, behavior-changing trajectories.",
+      "why_it_matters": "Replay experiments fix future requests, while compaction can induce re-fetches and additional agent steps."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-779245e2bf",
+          "quote": "The probability p is learned offline from sessions of the target model."
+        },
+        {
+          "block_id": "b00157-3c9545dd36",
+          "quote": "The pooled study includes 36 forks whose continuations contributed to fitting."
+        }
+      ],
+      "uncertainty": "Whether the pricing model transfers across models, repositories, tool distributions, and task domains.",
+      "why_it_matters": "The predictor is learned from target-model sessions and the task-quality fit uses a subset of forks."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00168-143ab0906a",
+          "quote": "These results were obtained on a single serving engine"
+        }
+      ],
+      "uncertainty": "How sensitive results are to GPU architecture, scheduler interactions, and cache-unit design beyond the tested vLLM substrate.",
+      "why_it_matters": "The reported implementation and strongest comparisons use one serving engine and a limited set of hardware/model combinations."
+    }
+  ]
+}

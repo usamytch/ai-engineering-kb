@@ -1,0 +1,518 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High relative to the supplied paper description: the contribution combines compiled execution, coded monitoring, externalized state, resumable phase contracts, and on-demand recovery with explicit hand-back.",
+    "rationale": "The main simulated comparisons are strong enough to justify close technical review: ReCaP Hybrid reaches 62% upset success and shows lower nominal token cost, while ablations support the claimed role of RCS plus hand-back. Confidence remains medium because CaM variance, development-contaminated ID data, limited physical reporting, and incomplete reproducibility details leave important deployment questions unresolved.",
+    "recommended_action": "read",
+    "usefulness": "Potentially high for repeated robotic deployments where routine inference cost matters and faults are sparse enough for bounded recovery to amortize synthesis."
+  },
+  "claims": [
+    {
+      "claim": "ReCaP changes runtime inference from routine execution scaling toward fault-driven scaling.",
+      "evidence": [
+        {
+          "block_id": "b00009-30e264be02",
+          "quote": "inference cost no longer grows linearly with task repetitions, but instead scales with the real-world dynamics of the environment"
+        }
+      ]
+    },
+    {
+      "claim": "RCS and hand-back are jointly necessary for efficient mid-episode recovery.",
+      "evidence": [
+        {
+          "block_id": "b00062-16f2bc6dd9",
+          "quote": "Only when RCS is paired with an explicit hand-back instruction do the code structure and directive work together"
+        }
+      ]
+    },
+    {
+      "claim": "The monitor is a central cost–coverage trade-off, not merely an implementation detail.",
+      "evidence": [
+        {
+          "block_id": "b00066-f5d9b26b44",
+          "quote": "minimizing outcome-based FNR is the primary objective and lowering FPR is secondary"
+        }
+      ]
+    },
+    {
+      "claim": "The architecture supports physical recovery beyond simulation.",
+      "evidence": [
+        {
+          "block_id": "b00078-b97271a0be",
+          "quote": "we also replicate and test 12 SEUs from roboSEUBench on the physical testbed"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00046-792339ec59",
+            "quote": "Configurations progress from unstructured Naive (Flat) code to ReCaP Hybrid, which combines RCS, specialized skills (+Sk.), and an explicit hand-back instruction (+hb)"
+          }
+        ],
+        "text": "RCS, specialized skills, and explicit hand-back are varied individually and in combination."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00069-451c2bb74d",
+            "quote": "Multi-CaM cuts median FNR from 14.3% to 2.9% while raising FPR to 54.5%"
+          }
+        ],
+        "text": "Monitor ablation compares coded CaM, Multi-CaM, and LLM Watcher history and thinking-effort variants."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-5bb552cdba",
+            "quote": "Fig. 7 varies test-time thinking effort (off, low, xhigh)"
+          }
+        ],
+        "text": "Recovery thinking-effort ablation compares off, low, and xhigh."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00056-36915cbfb7",
+            "quote": "we compare three compiled CaP baselines against Direct Agent and ReCaP Hybrid"
+          }
+        ],
+        "text": "Direct Agent, three compiled CaP variants, and ReCaP Hybrid."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00057-7eb69334ab",
+            "quote": "CaP (gen) runs a single debug-and-refine loop across all ID tasks"
+          },
+          {
+            "block_id": "b00058-cb1133b347",
+            "quote": "CaP (notice) also receives a general warning that the environment may change"
+          },
+          {
+            "block_id": "b00058-cb1133b347",
+            "quote": "its success drops to 20%"
+          }
+        ],
+        "text": "CaP (gen), CaP (task tuned), and CaP (notice); the warning variant improves upset success but remains weak on far-OOD upsets."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00061-f4207ffb0d",
+            "quote": "we compare Flat and RCS-structured code with and without an explicit hand-back instruction"
+          },
+          {
+            "block_id": "b00067-5ef9837824",
+            "quote": "we evaluate an LLM-based monitor baseline called the Watcher"
+          }
+        ],
+        "text": "Naive Hybrid, RCS without hand-back, hand-back without RCS, Watcher variants, Multi-CaM, and CaM."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-af66ce907d",
+            "quote": "38 physically plausible single-event upsets across 9 categories spanning 3 domains"
+          }
+        ],
+        "text": "roboSEUBench: 38 physically plausible single-event upsets across 9 categories and 3 domains, with paired clean and perturbed runs."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00049-0edcbc0b41",
+            "quote": "roboSEUBench provides a common tool interface across five simulators: LIBERO-PRO, SimplerENV, ManiSkill3, RoboCasa365, and photorealistic BEHAVIOR-1K"
+          }
+        ],
+        "text": "Five simulator environments: LIBERO-PRO, SimplerENV, ManiSkill3, RoboCasa365, and BEHAVIOR-1K."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00078-b97271a0be",
+            "quote": "using a 7-DoF xArm7 equipped with wrist-mounted and external ego cameras"
+          },
+          {
+            "block_id": "b00078-b97271a0be",
+            "quote": "we also replicate and test 12 SEUs from roboSEUBench on the physical testbed"
+          }
+        ],
+        "text": "Physical RoboNEST evaluation with a 7-DoF xArm7; the paper reports a grasp-loss demonstration and replication of 12 SEUs."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00048-586a7d1349",
+            "quote": "score task completion over the resulting trajectory"
+          },
+          {
+            "block_id": "b00052-c5bfbefcb3",
+            "quote": "unseen out-of-distribution (OOD) tasks excluded from development better reflect realistic performance"
+          }
+        ],
+        "text": "Task success rate on clean, perturbed, ID, near-OOD, and far-OOD conditions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00072-fcf13b2c5a",
+            "quote": "Fig. 6 examines how runtime token cost scales with upset intensity under a Poisson arrival rate λ"
+          }
+        ],
+        "text": "Runtime input and output token consumption, including nominal cost, upset-rate scaling, and break-even behavior."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00036-515649fb2e",
+            "quote": "the false-positive rate (FPR) is the fraction of unassisted successes flagged"
+          },
+          {
+            "block_id": "b00043-63aa52143d",
+            "quote": "Fault rescue captures the share of otherwise failing episodes recovered through intervention, whereas harm captures how often an unnecessary summons disrupts an episode"
+          }
+        ],
+        "text": "Outcome-based FNR and FPR for monitors, plus fault rescue and false-alarm harm for interventions."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00061-f4207ffb0d",
+            "quote": "takes over full task execution in 83% of summonses or attempts to debug and rewrite the policy at runtime"
+          },
+          {
+            "block_id": "b00062-16f2bc6dd9",
+            "quote": "restarts the task from phase zero in 64% of summonses"
+          }
+        ],
+        "text": "Flat code with recovery tends toward full-task takeover or runtime rewrite, and hand-back without resumable phase contracts restarts from phase zero in 64% of summonses."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00062-16f2bc6dd9",
+            "quote": "using RCS alone without a hand-back instruction still leaves the agent defaulting to full takeover in 79% of summonses"
+          }
+        ],
+        "text": "RCS alone still leaves full takeover in 79% of summonses."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-58e2021db8",
+            "quote": "Watchers consume 1.0k–2.4k output tokens per episode even on clean runs"
+          },
+          {
+            "block_id": "b00068-58e2021db8",
+            "quote": "reintroducing linear token scaling with task execution"
+          }
+        ],
+        "text": "LLM Watchers improve detection but reintroduce recurring token cost, including on clean runs."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00075-5bb552cdba",
+            "quote": "Given these diminishing returns on reasoning tokens, we adopt low thinking effort for ReCaP Hybrid"
+          }
+        ],
+        "text": "Higher recovery reasoning has diminishing returns relative to token cost."
+      }
+    ]
+  },
+  "executive_summary": "ReCaP combines compiled Code-as-Policy with a zero-token coded monitor and an on-demand LLM recovery agent. Its central contribution is resumable execution: externalized state, phase contracts, fail-fast escalation, and level-triggered reconciliation let recovery repair a disturbance and return control without editing policy code. On roboSEUBench, ReCaP Hybrid reaches 62% upset success, versus 47% for task-tuned CaP with a warning and 83% for Direct Agent. It reduces nominal runtime output-token consumption 11.5× versus Direct Agent and reaches output-token break-even at roughly 2,470 episodes under 10% upset prevalence. The evidence supports a meaningful cost–resilience trade-off, but monitoring variance, incomplete reporting of experimental details, and limited physical validation constrain confidence in deployment-scale generality.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00069-451c2bb74d",
+          "quote": "CaM exhibits substantial variance across independent code-generation runs"
+        }
+      ],
+      "limitation": "The paper reports substantial variance across independently synthesized CaMs, so a single deployed monitor may not represent the distribution of possible generated monitors."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00052-c5bfbefcb3",
+          "quote": "ID scores naturally overstate generalization"
+        }
+      ],
+      "limitation": "ID performance is development-contaminated and therefore may overstate generalization."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00048-586a7d1349",
+          "quote": "We inject a single upset during an applicable phase"
+        }
+      ],
+      "limitation": "The simulated fault protocol focuses on one upset per episode, limiting direct evidence about interacting or repeated disturbances."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-b97271a0be",
+          "quote": "we also replicate and test 12 SEUs from roboSEUBench on the physical testbed"
+        }
+      ],
+      "limitation": "The physical evidence is a transfer demonstration and a reported replication of 12 SEUs; the supplied blocks do not provide physical success rates, repetitions, variance, or statistical uncertainty."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00081-4421fefb43",
+          "quote": "Frequent false summonses can erode runtime savings even under zero-token checks"
+        }
+      ],
+      "limitation": "The reported cost advantage depends on the monitor avoiding frequent false summonses and on recovery staying bounded."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The paired unassisted CaP run is an appropriate counterfactual for judging whether an alarm rescues a failure or harms a self-recovering episode. Evidence: [b00034-274726e774] \"we judge alarms strictly against the paired unassisted CaP outcome on the same task, randomized initialization, and upset\".",
+      "Runtime recovery can act through checked tools and externalized state without editing the compiled code. Evidence: [b00044-1196a4ea3f] \"the recovery agent acts through the same checked tools and externalized state Ot\".",
+      "The selected CaM and recovery configuration represents a practical deployment choice despite observed synthesis variance. Evidence: [b00069-af6a899ed2] \"CaM exhibits substantial variance across independent code-generation runs\"."
+    ],
+    "key_components": [
+      "ReCaP Coding Standard: re-entrant atomic phases with entry preconditions and physical postconditions. Evidence: [b00020-7e98ec01a1] \"Every phase function fi must be re-entrant to support interruption and re-entry\".",
+      "Externalized program state containing task intent, ephemeral scene state, and policy parameters or calibration, exposed through checked policy seams. Evidence: [b00023-044cb5c1d0] \"The runtime exposes checked interfaces, termed policy seams, for updating Θt\".",
+      "Fail-fast escalation that prohibits hidden retries and halts when preconditions, tools, or postconditions fail. Evidence: [b00024-b7a7c17bb8] \"Hidden retry loops that mask hardware or perception faults are prohibited\".",
+      "Level-triggered reconciliation that skips completed phases and resumes at a valid unfinished phase. Evidence: [b00027-9b22dee500] \"skipping completed phases 1–2 to resume directly at Lift\".",
+      "Offline multilevel skill discovery for execution, monitoring, and repair. Evidence: [b00033-21225edf33] \"across three nested development environments (CaP world ⊂ Monitor world ⊂ Repair world\".",
+      "Explicit hand-back instruction to prevent full-episode takeover. Evidence: [b00017-25257f3aea] \"an explicit runtime hand-back directive to the recovery agent to fix only what is needed and return control promptly to CaP\"."
+    ],
+    "overview": "ReCaP runs compiled CaP for nominal task execution, compiled CaM for zero-token monitoring, and an LLM recovery agent only after escalation. Recovery modifies the externalized physical or policy state, then a deterministic reconciler selects the highest valid phase for resumption. Evidence: [b00016-a178a6a5e6] \"a compiled Code-as-Monitor (CaM) program observes tool calls and scene feedback, also at zero runtime token cost\"; [b00025-e6379c33a1] \"the runtime refreshes Ot and runs the deterministic reconciler\"."
+  },
+  "open_questions": [
+    "How do results change under multiple interacting upsets within one episode?",
+    "What are the per-category and per-severity rescue, harm, FNR, and FPR distributions?",
+    "How many independent CaP, CaM, and recovery generations were evaluated, and how were seeds and confidence intervals handled?",
+    "What exact prompts, tool interfaces, code templates, and policy-seam safety checks are required for an independent implementation?",
+    "How does ReCaP behave when a persistent fault cannot be corrected through exposed policy parameters?",
+    "What physical success, latency, and token-cost distributions arise across the 12 reported real-world SEUs?"
+  ],
+  "problem": {
+    "importance": "The problem matters because repeated robotic deployment combines routine execution cost with unpredictable faults. The paper argues that a useful system must both handle repetitive work efficiently and invoke an agent when needed. Evidence: [b00008-8c03857527] \"handling repetitive tasks efficiently with code while invoking an agent only when a fault occurs or an unfamiliar situation arises\".",
+    "scope": "The evaluation covers simulated single-event upsets across five simulators and a physical xArm7 testbed. Evidence: [b00047-af66ce907d] \"38 physically plausible single-event upsets across 9 categories spanning 3 domains\"; [b00049-0edcbc0b41] \"across five simulators\"; [b00078-b97271a0be] \"using a 7-DoF xArm7\".",
+    "statement": "The paper identifies a trade-off between Direct Agent control, which is more fault-resilient but incurs inference throughout execution, and compiled CaP, which has zero operational inference cost but is brittle under unexpected disturbances. Evidence: [b00007-6d0c836004] \"Direct Agent incurs inference costs throughout execution, token consumption grows with execution length and scales linearly with task repetitions. In contrast, CaP pays a fixed upfront cost\"."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Direct Agent and compiled CaP with warning under the same multi-upset episodes.",
+      "hypothesis": "ReCaP Hybrid retains a success and cost advantage over Direct Agent when episodes contain multiple independent disturbances, provided the recovery agent can hand back after each local repair.",
+      "primary_metric": "Task success rate, with runtime output tokens per episode as a co-primary efficiency measure.",
+      "stop_condition": "Stop if ReCaP Hybrid does not exceed compiled CaP success while using fewer runtime output tokens than Direct Agent across three consecutive upset-rate settings."
+    },
+    {
+      "baseline": "The reported median CaM and ReCaP Hybrid configuration, compared with at least 20 independently synthesized CaMs evaluated on held-out tasks and upsets.",
+      "hypothesis": "The reported aggregate result is robust to CaM synthesis variance and task resampling.",
+      "primary_metric": "Median and interquartile range of task success, outcome-based FNR, FPR, fault rescue, and output tokens per episode.",
+      "stop_condition": "Stop if the interquartile success range spans more than 20 percentage points or if the median no longer exceeds the compiled warning baseline."
+    },
+    {
+      "baseline": "Physical Direct Agent, compiled CaP, and ReCaP Hybrid on the 12 replicated SEUs plus additional held-out physical upsets.",
+      "hypothesis": "Physical recovery generalizes beyond grasp loss and matches the simulated recovery ordering across upset categories.",
+      "primary_metric": "Physical task success rate with 95% confidence intervals, recovery latency, and output tokens per episode.",
+      "stop_condition": "Stop if ReCaP Hybrid fails to improve success over compiled CaP on two or more upset categories or if physical recovery latency exceeds the Direct Agent baseline without a compensating success gain."
+    }
+  ],
+  "provenance": {
+    "block_count": 115,
+    "document_sha256": "faf3c1ffb1147adbc311da50aa9fad0a907b23c6c7339c2a7cbcf5ada8ca8462",
+    "generated_at": "2026-12-14T09:22:21.989624+00:00",
+    "metadata_sha256": "f4ad068aca9ab1c625c51942c1273d066701f54054702a203361bad9a15ab81f",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied text specifies the benchmark structure, simulator names, controller variants, model families, tool-call budgets, and several evaluation metrics.",
+      "The supplied text identifies development and runtime models."
+    ],
+    "assessment": "Reproduction of the headline comparisons is conceptually specified but not operationally complete from the supplied material. The status is therefore partial rather than strong.",
+    "missing": [
+      "No code, prompts, generated CaP/CaM programs, skill libraries, seeds, exact task lists, sample counts, confidence intervals, or per-category result tables are supplied.",
+      "The supplied blocks do not state release locations or artifact identifiers for benchmark implementations or physical-test procedures.",
+      "The supplied text does not fully specify the Poisson-rate experiment, token accounting implementation, or statistical aggregation beyond selected reported values."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper's main controlled comparison among compiled and online controllers.",
+      "evidence": [
+        {
+          "block_id": "b00058-cb1133b347",
+          "quote": "This notice lifts upset success from 30% to 47%"
+        },
+        {
+          "block_id": "b00059-84eddddb00",
+          "quote": "ReCaP Hybrid, by contrast, lifts upset success to 62%"
+        },
+        {
+          "block_id": "b00059-84eddddb00",
+          "quote": "closing much of the gap to Direct Agent (83%)"
+        }
+      ],
+      "result": "Under single-event upsets, ReCaP Hybrid reaches 62% task success, compared with 47% for CaP with a warning and 83% for Direct Agent."
+    },
+    {
+      "context": "The comparison is at λ=0, with CaM fixed as the zero-token monitor.",
+      "evidence": [
+        {
+          "block_id": "b00072-fcf13b2c5a",
+          "quote": "At λ=0, corresponding to a nominal workspace with little to no faults, ReCaP Hybrid reduces runtime token consumption by 11.5× in output tokens and 15.7× in input tokens relative to Direct Agent"
+        }
+      ],
+      "result": "At nominal execution, ReCaP Hybrid reduces runtime consumption by 11.5× in output tokens and 15.7× in input tokens relative to Direct Agent."
+    },
+    {
+      "context": "The result supports shallower runtime cost growth as upset prevalence rises.",
+      "evidence": [
+        {
+          "block_id": "b00072-fcf13b2c5a",
+          "quote": "Even as upset prevalence rises to λ=30%, ReCaP Hybrid’s token cost grows much more slowly, reaching only 0.49k output tokens per episode compared to 2.49k for Direct Agent"
+        }
+      ],
+      "result": "At the modeled 30% upset rate, ReCaP Hybrid uses 0.49k output tokens per episode versus 2.49k for Direct Agent."
+    },
+    {
+      "context": "This ablation isolates the interaction between RCS and explicit hand-back.",
+      "evidence": [
+        {
+          "block_id": "b00062-16f2bc6dd9",
+          "quote": "ReCaP Hybrid returns control to a named mid-episode phase in 80% of summonses, cutting overall episode token cost by 29% in output and 65% in input relative to Naive Hybrid"
+        }
+      ],
+      "result": "ReCaP Hybrid returns control to a named mid-episode phase in 80% of summonses and reduces overall episode token cost by 29% in output and 65% in input relative to Naive Hybrid."
+    },
+    {
+      "context": "The paper reports modest recovery gains against a large reasoning-token increase.",
+      "evidence": [
+        {
+          "block_id": "b00075-5bb552cdba",
+          "quote": "lifting ReCaP Hybrid’s overall success rate from 62% to 69%"
+        },
+        {
+          "block_id": "b00075-5bb552cdba",
+          "quote": "from 0.53k to 16.6k for ReCaP Hybrid"
+        }
+      ],
+      "result": "Increasing recovery reasoning from off to xhigh raises overall ReCaP Hybrid success from 62% to 69%, while output tokens rise from 0.53k to 16.6k."
+    }
+  ],
+  "title": "ReCaP: Resumable Code as Policy with On-Demand LLM Recovery",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00069-451c2bb74d",
+          "quote": "CaM exhibits substantial variance across independent code-generation runs"
+        },
+        {
+          "block_id": "b00052-c5bfbefcb3",
+          "quote": "ID scores naturally overstate generalization"
+        }
+      ],
+      "uncertainty": "How sensitive are the headline success and cost results to task composition, upset-category balance, random seeds, and the particular synthesized CaM?",
+      "why_it_matters": "The paper reports CaM generation variance and development exposure, so aggregate results may not transfer uniformly across tasks or synthesis runs."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-b97271a0be",
+          "quote": "we also replicate and test 12 SEUs from roboSEUBench on the physical testbed"
+        }
+      ],
+      "uncertainty": "What is the physical-test success rate and variability across the reported 12 replicated SEUs?",
+      "why_it_matters": "Simulation-to-real transfer is central to the deployment argument, but the supplied text reports replication without outcome detail."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00080-323228655f",
+          "quote": "sustained Direct Agent control can justify the additional inference cost"
+        }
+      ],
+      "uncertainty": "At what upset frequency, persistence, or repair complexity does Direct Agent control become preferable?",
+      "why_it_matters": "The discussion explicitly says sustained Direct Agent control may be justified when repeated diagnosis or continuous replanning is required."
+    }
+  ]
+}

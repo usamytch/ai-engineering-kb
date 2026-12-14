@@ -1,0 +1,117 @@
+{
+  "selection_basis": "Editorial selection from titles and complete abstracts; refined against full screening and source evidence. Includes one update to a previously read paper. AI drafts, not human approval.",
+  "papers": [
+    {
+      "id": "2612.16892v1",
+      "reason": "Distinguish incognito, forgetting and temporary withholding and inspect control-utility tradeoffs."
+    },
+    {
+      "id": "2612.18217v1",
+      "reason": "Separate tentative answers from memory admission; audit substring support and matched withholding controls."
+    },
+    {
+      "id": "2612.12564v1",
+      "reason": "Inspect claim persistence after source revocation and collateral loss under targeted invalidation."
+    },
+    {
+      "id": "2612.12108v1",
+      "reason": "Audit memory write-path isolation, shared-namespace assumptions and owner-scoped reconciliation."
+    },
+    {
+      "id": "2612.15367v1",
+      "reason": "Separate availability, semantic readout and actionability under late-bound counterfactual probes."
+    },
+    {
+      "id": "2612.12493v1",
+      "reason": "Inspect exact recoverable context pointers and comparisons on ephemeral observations."
+    },
+    {
+      "id": "2612.16433v1",
+      "reason": "Test whether benchmarks isolate pixel memory from captions and trajectory context."
+    },
+    {
+      "id": "2612.16239v1",
+      "reason": "Inspect the causal scope of state grouping under identical facts and scripted history clearing."
+    },
+    {
+      "id": "2612.10557v1",
+      "reason": "Inspect contextual applicability of preferences and precision-recall tradeoffs."
+    },
+    {
+      "id": "2612.09750v1",
+      "reason": "Separate retrieval from evidence composition and inspect the small hard multi-evidence subset."
+    },
+    {
+      "id": "2612.12580v1",
+      "reason": "Inspect joint schema-content maintenance, reward supervision and unavailable artifacts."
+    },
+    {
+      "id": "2612.14007v1",
+      "reason": "Audit counterfactual credit assignment and false-negative hypothesis recovery in memory."
+    },
+    {
+      "id": "2612.17124v1",
+      "reason": "Inspect record ownership, derived insights and collaboration graph scope."
+    },
+    {
+      "id": "2612.07772v1",
+      "reason": "Inspect canonical state, derived indexes, freshness and governed evidence reconstruction."
+    },
+    {
+      "id": "2612.15274v1",
+      "reason": "Inspect clean-state tool-target authorization and the boundary of serving-layer enforcement."
+    },
+    {
+      "id": "2612.15113v1",
+      "reason": "Separate correct authorization decisions from protected historical influence on generation."
+    },
+    {
+      "id": "2612.13381v1",
+      "reason": "Inspect group-wise poisoned-memory repair, benign loss and statistical validation assumptions."
+    },
+    {
+      "id": "2612.17848v1",
+      "reason": "Inspect resumable execution contracts, fault-triggered recovery and amortization assumptions."
+    },
+    {
+      "id": "2612.11982v1",
+      "reason": "Separate memory quality gains, KV reuse, offline construction and inference cost."
+    },
+    {
+      "id": "2612.14381v1",
+      "reason": "Inspect coordinated admission, compaction and eviction, separating replay speed from live quality."
+    },
+    {
+      "id": "2612.11419v2",
+      "reason": "Distinguish prefix rewrites from eviction and replay estimates from live task outcomes."
+    },
+    {
+      "id": "2612.10360v1",
+      "reason": "Inspect query-agnostic KV retention, rereading overhead and task-quality boundaries."
+    },
+    {
+      "id": "2612.16742v1",
+      "reason": "Audit metric reversals caused by criteria, attribution and observation windows."
+    },
+    {
+      "id": "2612.14861v1",
+      "reason": "Inspect evidence-spread construction, encoder dependence and multi-evidence retrieval stress tests."
+    },
+    {
+      "id": "2612.11523v1",
+      "reason": "Inspect frozen judge panels, correlated errors, confidence intervals and failed harm-control gates."
+    },
+    {
+      "id": "2612.13308v1",
+      "reason": "Inspect least-privilege evaluation cues, verbalized awareness and utility controls."
+    },
+    {
+      "id": "2612.09954v1",
+      "reason": "Inspect harness-dependent safety shifts with matched models and component ablations."
+    },
+    {
+      "id": "2611.41402v2",
+      "reason": "Compare the new Memoro 2 revision against the full-text v1 analysis from W49."
+    }
+  ]
+}

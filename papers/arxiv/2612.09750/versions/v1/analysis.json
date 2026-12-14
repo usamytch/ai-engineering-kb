@@ -1,0 +1,509 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: the paper explicitly distinguishes an agent replacing retrieval from an agent invoking an optimised retrieval pipeline as a tool, and studies query-time event organisation.",
+    "rationale": "The strongest evidence is replicated across three-run Hard-split experiments and supported by oracle-gap and trace analyses. Confidence is moderated by the small single-persona evaluation, within-split retrieval tuning, incomplete isolation of scaffold components, unresolved event-definition effects, and the absence of the original deployment snapshot.",
+    "recommended_action": "read",
+    "usefulness": "High for systems design and evaluation planning. The controlled comparisons suggest that retrieval quality and multi-evidence composition should be assigned to different components, while model capability should determine whether procedural scaffolding is used."
+  },
+  "claims": [
+    {
+      "claim": "The main bottleneck is not retrieval alone; answer generation and multi-evidence aggregation remain limiting factors.",
+      "evidence": [
+        {
+          "block_id": "b00004-8a7bd5a882",
+          "quote": "Even oracle retrieval leaves most multi-evidence questions unanswered, indicating that answer generation falls short as well."
+        },
+        {
+          "block_id": "b00041-778c59ae98",
+          "quote": "The remaining failure lies after retrieval: six evidence items scattered through a ten-item context, spanning up to 933 days, must be temporally ordered, cross-referenced, and jointly reasoned over."
+        }
+      ]
+    },
+    {
+      "claim": "A hybrid, query-adaptive retriever is a strong retrieval floor on ATM-Bench.",
+      "evidence": [
+        {
+          "block_id": "b00034-ef9ee20a89",
+          "quote": "The full pipeline is first among Memory and RAG systems on both splits, on both QS and R@10."
+        },
+        {
+          "block_id": "b00033-970e27d889",
+          "quote": "The four ranked lists are fused with weighted reciprocal-rank fusion"
+        }
+      ]
+    },
+    {
+      "claim": "Replacing the retrieval pipeline with autonomous agentic search is ineffective at smaller evaluated model scales and expensive at larger scale.",
+      "evidence": [
+        {
+          "block_id": "b00038-118e58f0b6",
+          "quote": "In the single-pass Hard results, the autonomous variants score 0.0–2.5 QS at 8–14B, at 14–1,000 times the baseline token cost."
+        },
+        {
+          "block_id": "b00114-8a8ce63da4",
+          "quote": "Autonomous agent (Qwen3.6-27B) Hard none 3 38.61 +27.02 0–1 ∼208,000 40–48"
+        }
+      ]
+    },
+    {
+      "claim": "Query-time organisation is capability-dependent, and tool-equipped organisation is the strongest evaluated approach within the reported model conditions.",
+      "evidence": [
+        {
+          "block_id": "b00065-b68968a03a",
+          "quote": "org_dynamic runs the identical design under both models: it gains +3.5 under the weak model but +16.0 under the strong one."
+        },
+        {
+          "block_id": "b00066-5a9606153e",
+          "quote": "The tool-equipped agent is the best system under both models."
+        }
+      ]
+    },
+    {
+      "claim": "The procedural scaffold helps the weak model but is not uniformly beneficial for the strong model.",
+      "evidence": [
+        {
+          "block_id": "b00070-6e37921318",
+          "quote": "Relative to REMMI, its mean QS is 7.8 points higher under the weak model and 5.8 points lower under the strong model."
+        },
+        {
+          "block_id": "b00072-1c87431aec",
+          "quote": "The weak model does best when given -Scaffold’s procedure"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00050-7057db5c97",
+            "quote": "One system occupies each evaluated cell: the flat-store agent baseline; org_heuristic and org_static"
+          }
+        ],
+        "text": "The study varies organisation timing, organisation type, retrieval-tool availability, and procedural scaffolding through flat, heuristic, static, hybrid, dynamic, REMMI-Scaffold, and REMMI systems."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00069-0f6c3cae04",
+            "quote": "The comparison between org_dynamic and REMMI evaluates the addition of the retrieval tool"
+          },
+          {
+            "block_id": "b00070-6e37921318",
+            "quote": "REMMI-Scaffold adds a package of prompt-level constraints"
+          }
+        ],
+        "text": "The component-wise comparison contrasts org_dynamic with REMMI for tool availability and REMMI with REMMI-Scaffold for procedural scaffolding."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00056-a15996db12",
+            "quote": "The flat-store baseline is the same agent loop over the unorganised corpus, with native search only and no organisation instructions"
+          }
+        ],
+        "text": "The flat-store agent baseline uses the same agent loop over the unorganised corpus, with native search only and no organisation instructions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00031-d326f3be19",
+            "quote": "Baselines as on the public leaderboard"
+          }
+        ],
+        "text": "Retrieval comparisons include ATM-RAG, MemPalace, ScrapMem, Self-RAG, MemoryOS, A-Mem, HippoRAG2, and mem0."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00037-bab0d3c545",
+            "quote": "Three LLM-agentic designs"
+          }
+        ],
+        "text": "Agentic replacement baselines include an autonomous retrieval agent, an LLM router, and query decomposition."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00024-0e04cb2db4",
+            "quote": "6,741 emails, 3,759 images, and 533 videos, totalling 11,033 memory items."
+          }
+        ],
+        "text": "ATM-Bench contains roughly four years of one persona’s data: 6,741 emails, 3,759 images, and 533 videos, totalling 11,033 memory items."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00024-0e04cb2db4",
+            "quote": "The Standard split has 1,013 predominantly single-evidence questions. The Hard split has 31 multi-hop questions that require 6.3 evidence items on average, spanning up to 933 days."
+          }
+        ],
+        "text": "The Standard split has 1,013 predominantly single-evidence questions; the Hard split has 31 multi-hop questions requiring 6.3 evidence items on average and spanning up to 933 days."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00025-1dc8e4c340",
+            "quote": "QS is the mean judgement over all questions in a split, as a percentage. Recall@10 (R@10) is the fraction of a question’s gold evidence among the top-10 retrieved items"
+          }
+        ],
+        "text": "QS is the benchmark answer-quality score, computed by an LLM judge and averaged over questions in a split; R@10 measures the fraction of gold evidence among the top-ten retrieved items."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00025-1dc8e4c340",
+            "quote": "We additionally report billed tokens per question and total tokens per QS point"
+          }
+        ],
+        "text": "The paper also reports billed tokens per question and total tokens per QS point."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00039-6bc91b0f3f",
+            "quote": "Takeaway: At 8–14B scale, the evaluated autonomous systems have lower QS than the hybrid baseline. The 27B system achieves higher QS at substantially greater token cost. These observations motivate integrating retrieval within the agent’s workflow."
+          }
+        ],
+        "text": "The evaluated autonomous systems at smaller scales have lower answer quality than the hybrid baseline; the larger autonomous system attains higher quality at substantially greater token cost."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00064-400b484dae",
+            "quote": "Heuristic day-gap structure is level with the flat baseline under the weak model (−0.1)"
+          },
+          {
+            "block_id": "b00064-400b484dae",
+            "quote": "for the strong answerer its effect (+4.7±7.7) does not exceed run noise."
+          }
+        ],
+        "text": "Heuristic organisation was approximately level with the weak flat baseline, and static structure did not exceed run noise for the strong answerer."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00069-0f6c3cae04",
+            "quote": "The strong-model comparison provides no clear evidence of a quality improvement"
+          }
+        ],
+        "text": "The strong-model addition of the retrieval tool to org_dynamic did not provide clear evidence of a quality improvement."
+      }
+    ]
+  },
+  "executive_summary": "This paper studies multi-evidence question answering over a personal corpus of emails, images, and videos. On ATM-Bench-Hard, a hybrid query-adaptive retriever reaches 19.2 QS, while oracle evidence reaches 40.1 QS, locating a substantial bottleneck after retrieval. Three retrieval-replacement agents underperform or incur very high token costs. REMMI keeps the retriever as a tool and builds a query-time event timeline: QS rises from 32.8 to 49.8 for the strong model, with lower tokens per QS point. The evidence supports a useful division of labour—pipelines retrieve individual evidence, while agents organise and compose it—but generalisation is limited by one persona, one benchmark, a small Hard split, and unresolved event-definition effects.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "All findings are on one benchmark and one persona."
+        },
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "Repeated runs estimate variability within this setting but do not characterise variation across users, corpus sizes, or modality compositions."
+        }
+      ],
+      "limitation": "External validity is limited because all findings use one benchmark and one persona; repeated runs do not characterize variation across users, corpus sizes, or modality compositions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "The Hard split is small (n=31); our paired-replicate protocol mitigates but cannot remove this."
+        }
+      ],
+      "limitation": "The Hard split is small, so split-level significance is weak despite paired-replicate analysis."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "the query-time comparisons do not independently vary event-definition strategies. Their individual effects therefore remain unquantified."
+        }
+      ],
+      "limitation": "Event-definition strategies are not independently varied in the query-time comparisons, so their individual effects remain unknown."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "The mechanistic account of the two operating modes, though supported by trace analyses, remains partly interpretive."
+        },
+        {
+          "block_id": "b00070-6e37921318",
+          "quote": "they do not isolate the contributions of its individual instructions."
+        }
+      ],
+      "limitation": "The mechanistic explanation for the two operating modes remains partly interpretive, and the scaffold’s individual instructions are not isolated."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00123-8006d93295",
+          "quote": "Fusion weights were tuned on the reporting splits and then held fixed across tool-equipped conditions"
+        },
+        {
+          "block_id": "b00123-8006d93295",
+          "quote": "the original server deployment snapshot is unavailable."
+        }
+      ],
+      "limitation": "Retrieval scores reflect within-split tuning, and the original server deployment snapshot is unavailable."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The fixed SGM ingestion is an appropriate common representation for all systems.",
+      "The benchmark’s LLM-judge QS is an informative measure of answer quality.",
+      "The Hard split is intended to represent multi-evidence personal-memory questions.",
+      "The retrieved evidence and event timeline provide the relevant information needed for answering."
+    ],
+    "key_components": [
+      "A four-channel retriever combines metadata filtering, BM25, dense text retrieval, and CLIP-style text-to-image matching; weighted reciprocal-rank fusion is followed by reranking.",
+      "REMMI analyses question anchors, alternates between native search and the hybrid retrieval tool, organises candidates into a chronological event timeline, and answers from that organised view.",
+      "REMMI-Scaffold mandates the retrieval tool and adds tool-use rules, answer-format typing, and verification.",
+      "The experimental controls hold the SGM memory representation fixed and vary retrieval, organisation, answering model, and procedural scaffolding."
+    ],
+    "overview": "The study first strengthens retrieval, then tests agents that replace retrieval, measures the oracle ceiling, and finally equips an organising agent with the frozen hybrid retriever as a callable tool."
+  },
+  "open_questions": [
+    "Does query-time semantic event definition outperform heuristic or static event construction when varied independently?",
+    "Which scaffold component—mandatory tool use, answer typing, or verification—drives weak-model gains?",
+    "Does the tool-equipped organisation strategy retain its advantage across additional users, corpus scales, and modality compositions?",
+    "How much of REMMI’s gain comes from event organisation versus iterative search and answer verification?",
+    "Can the arithmetic and aggregation failures on Number questions be reduced without increasing token cost?"
+  ],
+  "problem": {
+    "importance": "The task is difficult because the evidence is scattered across modalities and time, while existing systems perform poorly on multi-evidence questions.",
+    "scope": "The study evaluates ATM-Bench, using one persona’s multi-year corpus, Standard and Hard splits, fixed SGM ingestion, retrieval comparisons with a fixed answerer, and query-time organisation experiments on Hard.",
+    "statement": "The paper addresses questions whose evidence is distributed across heterogeneous personal-memory items and must be retrieved, grouped into episodes, ordered, and composed into an answer."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "REMMI with the paper’s current event-definition strategy.",
+      "hypothesis": "Independent semantic event-definition ablations will identify a component that improves Hard QS beyond query-time organisation with the current event construction.",
+      "primary_metric": "Hard-split QS with paired per-question comparisons and tokens per QS point.",
+      "stop_condition": "Stop if no event-definition variant improves mean QS over the baseline while its paired confidence interval excludes zero, or if token cost increases without a quality gain."
+    },
+    {
+      "baseline": "REMMI-Scaffold with all three procedural constraints enabled.",
+      "hypothesis": "The weak-model benefit of REMMI-Scaffold is attributable primarily to answer typing and verification rather than mandatory tool use alone.",
+      "primary_metric": "Hard-split QS and paired win/loss counts for leave-one-component-out variants.",
+      "stop_condition": "Stop if no leave-one-component-out variant changes QS or error composition meaningfully relative to the full scaffold."
+    },
+    {
+      "baseline": "Flat store, org_dynamic, REMMI, and REMMI-Scaffold under the same answerer and evaluation protocol.",
+      "hypothesis": "The placement principle generalizes across users and modality mixtures, with REMMI or REMMI-Scaffold selected according to model capability.",
+      "primary_metric": "Per-user Hard QS, confidence intervals, and tokens per QS point.",
+      "stop_condition": "Stop if the tool-equipped systems do not maintain a consistent QS advantage over flat and organisation-only baselines across held-out settings."
+    }
+  ],
+  "provenance": {
+    "block_count": 125,
+    "document_sha256": "c241bb5be6900ac80cd7ea40767e2325203f0d9fd00b6cb8d42cfa61d8d4e19d",
+    "generated_at": "2026-12-14T09:22:14.078166+00:00",
+    "metadata_sha256": "72ce9b370ecb80209c8956e737b6d8a675bb65c4e36c7361122cef150245ba01",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Code, prompts, and the reconstructed retrieval configuration are stated to be available in the REMMI repository.",
+      "The paper reports retrieval implementation details, model identifiers, fusion weights, routing rules, retrieval budgets, and interface details as repository documentation items."
+    ],
+    "assessment": "The experimental design and major controls are described in detail, and the paper reports three independent runs for organisation systems. Reproduction is therefore plausible but not fully verifiable from the supplied document blocks, especially for the reconstructed retriever and repository-dependent implementation details.",
+    "missing": [
+      "The original server deployment snapshot is unavailable.",
+      "The supplied blocks do not provide the repository contents, exact prompts, full configuration values, or raw per-question outputs.",
+      "The retrieval configuration is reconstructed from retained drivers and optimisation outputs rather than the original deployment."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Main retrieval comparison against leaderboard systems.",
+      "evidence": [
+        {
+          "block_id": "b00032-423e48c090",
+          "quote": "Ours (hybrid) RAG 60.3 83.3 19.2 42.0"
+        },
+        {
+          "block_id": "b00032-423e48c090",
+          "quote": "Standard Hard System Type QS↑ R@10↑ QS↑ R@10↑"
+        }
+      ],
+      "result": "The hybrid retriever achieves 60.3 Standard QS and 19.2 Hard QS, with R@10 of 83.3 and 42.0 respectively, under the fixed Qwen3-VL-8B answerer."
+    },
+    {
+      "context": "Oracle-gap analysis on Hard.",
+      "evidence": [
+        {
+          "block_id": "b00041-778c59ae98",
+          "quote": "Handing the ground-truth evidence directly to the fixed answerer yields only 40.1 QS on Hard"
+        }
+      ],
+      "result": "Even with the gold evidence handed directly to the fixed answerer, Hard answer quality reaches only 40.1 QS. This establishes a post-retrieval limitation in that answerer, while imperfect retrieval remains another bottleneck."
+    },
+    {
+      "context": "Three-run organisation experiment on ATM-Bench-Hard.",
+      "evidence": [
+        {
+          "block_id": "b00118-74c28a702d",
+          "quote": "Flat store (baseline) 32.8±3.4 — 22/71/3 2 335k 321k"
+        },
+        {
+          "block_id": "b00118-74c28a702d",
+          "quote": "REMMI 49.8±5.5 +17.0 33/73/36 0 360k 225k"
+        }
+      ],
+      "result": "For the strong model, REMMI reaches 49.8±5.5 QS and 225k tokens per QS point, compared with 32.8±3.4 QS and 321k for the flat-store baseline."
+    },
+    {
+      "context": "Three-run organisation experiment on ATM-Bench-Hard.",
+      "evidence": [
+        {
+          "block_id": "b00116-ab3241280d",
+          "quote": "Flat store (baseline) 18.3±1.7 — 17/36/3 26 325k 554k"
+        },
+        {
+          "block_id": "b00116-ab3241280d",
+          "quote": "REMMI-Scaffold 30.5±7.0 +12.1 33/37/23 15 366k 376k"
+        }
+      ],
+      "result": "For the weak model, REMMI-Scaffold reaches 30.5±7.0 QS and 376k tokens per QS point, compared with 18.3±1.7 QS and 554k for the flat-store baseline."
+    },
+    {
+      "context": "Component-wise tool-availability comparison.",
+      "evidence": [
+        {
+          "block_id": "b00069-0f6c3cae04",
+          "quote": "Mean QS increases by 0.9 points under the weak model and 1.0 under the strong model."
+        },
+        {
+          "block_id": "b00069-0f6c3cae04",
+          "quote": "The strong-model comparison provides no clear evidence of a quality improvement (7 wins / 6 losses / 18 ties)."
+        },
+        {
+          "block_id": "b00069-0f6c3cae04",
+          "quote": "Tokens per QS point decrease from 707k to 589k and from 277k to 225k"
+        }
+      ],
+      "result": "The strong-model comparison between org_dynamic and REMMI improves mean QS by 1.0 and lowers tokens per QS point from 277k to 225k, but the paired comparison provides no clear evidence of a quality improvement."
+    }
+  ],
+  "title": "Equip, Don’t Replace: Query-Time Memory Organisation with Retrieval as a Tool",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00069-0f6c3cae04",
+          "quote": "The strong-model comparison provides no clear evidence of a quality improvement (7 wins / 6 losses / 18 ties)."
+        }
+      ],
+      "uncertainty": "The incremental quality effect of retrieval-tool availability is unclear for the strong model.",
+      "why_it_matters": "The mean improvement is small relative to uncertainty, and the paired comparison reports no clear quality improvement."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00070-6e37921318",
+          "quote": "they do not isolate the contributions of its individual instructions."
+        },
+        {
+          "block_id": "b00074-842c9cdd05",
+          "quote": "the discipline that accompanies the mandate: tool-usage rules, answer typing, and verification, which the traces cannot disentangle further."
+        }
+      ],
+      "uncertainty": "It is unclear which individual scaffold components cause the weak-model gain.",
+      "why_it_matters": "Tool-use rules, answer typing, and verification are bundled, so deployment guidance cannot attribute benefit to one intervention."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "The capability interaction is established at two model points."
+        },
+        {
+          "block_id": "b00078-77b6dd5929",
+          "quote": "The proposed placement principle therefore remains subject to validation in additional settings"
+        }
+      ],
+      "uncertainty": "The placement principle may not transfer beyond the tested model points and corpus setting.",
+      "why_it_matters": "The evidence does not establish how the capability interaction changes across models, users, corpus sizes, or modality mixtures."
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: the paper combines late-bound access contracts, paired single-member counterfactuals, typed state/action scoring, and staged failure localization into one benchmark.",
+    "rationale": "The construct has strong internal controls, shared executor contracts, complete-evidence diagnostics, and explicit denominator handling. Confidence is moderated by descriptive cross-track comparisons, one dynamic backend, limited source-file blocks for sensitivity analysis, and partial full-rerun reproducibility.",
+    "recommended_action": "adopt",
+    "usefulness": "High for evaluating long-horizon memory and context-management systems when the review question concerns whether retained information remains actionable. The explicit access envelopes and state/action decomposition make failure modes more interpretable than final-task success alone."
+  },
+  "claims": [
+    {
+      "claim": "CATCH measures actionable state preservation rather than isolated fact recall or token retention.",
+      "evidence": [
+        {
+          "block_id": "b00010-4e04a9ab42",
+          "quote": "CATCH organizes context-management failures into three stages: whether the required state remains available after commitment, whether the route can read it out once the probe arrives, and whether the recovered state supports the correct action."
+        }
+      ]
+    },
+    {
+      "claim": "The paired intervention reduces credit for invariant answers that ignore the changed causal member.",
+      "evidence": [
+        {
+          "block_id": "b00031-04f2740d03",
+          "quote": "Because the gold state and action change, an invariant response cannot earn pair credit even when one side happens to match a frequent action."
+        }
+      ]
+    },
+    {
+      "claim": "The benchmark explicitly evaluates access contracts rather than treating heterogeneous routes as an unqualified leaderboard.",
+      "evidence": [
+        {
+          "block_id": "b00045-c4adbe59f1",
+          "quote": "These tracks share the downstream executor and final context ceiling, but not retained storage or upstream resources."
+        },
+        {
+          "block_id": "b00059-ca84ac2250",
+          "quote": "we do not attribute them to any single design factor such as commitment timing or semantic hardening."
+        }
+      ]
+    },
+    {
+      "claim": "Fresh is a readout stress test, but its split contrast is not a causal estimate of semantic hardening.",
+      "evidence": [
+        {
+          "block_id": "b00151-6ec4495824",
+          "quote": "Their difference is therefore a descriptive contrast, not an estimate of the causal effect of semantic hardening."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00169-74acc12f61",
+            "quote": "The mean is 1.0 before the Fresh transformation and 0.00625 after it."
+          }
+        ],
+        "text": "Fresh applies deterministic aliases, indirect state implications, lexical bridges, and tentative distractors; the reported mean probe-term recall changes from 1.0 before transformation to 0.00625 afterward."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00079-3275d4805f",
+            "quote": "Complete minimal evidence and full context yield 319/320 and 318/320 correct variants, while all 956 leave-one-out and 956 single-member controls abstain."
+          },
+          {
+            "block_id": "b00079-3275d4805f",
+            "quote": "Rule-only and rule-removed controls produce the required abstention on 317/320 and 320/320 variants"
+          }
+        ],
+        "text": "Complete-evidence, full-context, single-member, leave-one-out, rule-only, and rule-removed controls test sufficiency, necessity, and rule dependence."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00189-ff2d39b363",
+            "quote": "we remove every pair whose core uses each Fresh source file in turn."
+          }
+        ],
+        "text": "A zero-call leave-one-source-file-out sensitivity analysis tests whether the Fresh readout advantage depends on one source file."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-d30b93dd60",
+            "quote": "Sliding window 16K; rolling summary; mission-aware summary; ACON rolling compression (Kang et al. 2026); structured causal state; LLMLingua-2 compression"
+          }
+        ],
+        "text": "Pre-probe active-context routes: sliding window, rolling summary, mission-aware summary, ACON rolling compression, structured causal state, and LLMLingua-2 compression."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-d30b93dd60",
+            "quote": "BM25 (Robertson and Zaragoza 2009); lexical retrieval; Terra single-query; Terra multi-hop; BGE-M3 dense retrieval (Chen et al. 2024)"
+          }
+        ],
+        "text": "Post-probe raw-history baselines: BM25, lexical retrieval, Terra single-query, Terra multi-hop, and BGE-M3 dense retrieval."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-d30b93dd60",
+            "quote": "Event index + lexical; event index + multi-hop; Mem0 OSS (Chhikara et al. 2025)"
+          }
+        ],
+        "text": "Hybrid baselines: event index plus lexical readout, event index plus multi-hop readout, and Mem0 OSS."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00035-a5700336d7",
+            "quote": "The grid contains 160 pairs (320 variants) per split"
+          },
+          {
+            "block_id": "b00038-3c9dccf41c",
+            "quote": "The source-native split is rendered from 222 previously unused natural agent-trajectory records"
+          }
+        ],
+        "text": "Source-native: 160 pairs and 320 variants per split, rendered from 222 previously unused natural agent-trajectory records."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00038-3c9dccf41c",
+            "quote": "Fresh uses 95 records from six other source files"
+          },
+          {
+            "block_id": "b00161-6cb2f82cd9",
+            "quote": "Pairs / variants 160 / 320 160 / 320"
+          },
+          {
+            "block_id": "b00161-6cb2f82cd9",
+            "quote": "Record overlap across splits 0"
+          }
+        ],
+        "text": "Fresh Semantic-Hard: 160 pairs and 320 variants, using 95 records from six other source files with deterministic semantic transformations and no record overlap."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00160-ffec282d64",
+            "quote": "Each split crosses eight relation families, evidence arities two through four, and 32K, 64K, and 128K horizons."
+          }
+        ],
+        "text": "The shared grid covers eight relation families, evidence arities two through four, and 32K, 64K, and 128K horizons."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-0cba8a34f8",
+            "quote": "The primary score is its mean over 160 pairs."
+          },
+          {
+            "block_id": "b00068-870ace9294",
+            "quote": "PCS requires correct state and action on both variants."
+          }
+        ],
+        "text": "Primary metric: paired compositional success, the mean pair-level score requiring correct state and action on both variants."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-0cba8a34f8",
+            "quote": "State-only and action-only pair success, abstention, structural validity, and state-to-action mapping errors are diagnostics."
+          }
+        ],
+        "text": "Diagnostics include state-only and action-only pair success, abstention, structural validity, and state-to-action mapping errors."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00061-c81710f64c",
+            "quote": "We report 95% percentile intervals from 10,000 bootstrap resamples clustered by 56 source cores under a fixed seed."
+          }
+        ],
+        "text": "Uncertainty intervals are 95% percentile bootstrap intervals using 10,000 resamples clustered by 56 source cores under a fixed seed."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-6d782fe9e7",
+            "quote": "Sliding window 16K 0.0 0.0"
+          },
+          {
+            "block_id": "b00067-6d782fe9e7",
+            "quote": "LLMLingua-2 compression 1.9 0.0"
+          }
+        ],
+        "text": "Pre-probe active-context routes have very low Source-native PCS, including 0.0 for the sliding-window route and 0.0 for LLMLingua-2 compression."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00073-167a7be730",
+            "quote": "Mission-aware summary instead falls to 5.6% with 86.3% abstention."
+          }
+        ],
+        "text": "Mission-aware summary falls to 5.6% PCS on Fresh with 86.3% abstention."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00149-e885f0da2f",
+            "quote": "On WebShop, it gained three goals with Terra and lost one with Sol and three with DS-Flash."
+          }
+        ],
+        "text": "On bounded tool-use tasks, summary policy gains are inconsistent: it improves WebShop for Terra but loses goals for Sol and DS-Flash."
+      }
+    ]
+  },
+  "executive_summary": "CATCH introduces an access-aware benchmark for long-horizon context management. Its paired counterfactual design requires both variants to recover different multi-event states and actions after the route commits before the probe is known. Across fourteen routes, pre-probe artifacts score 0–26.3% PCS on Source-native, while post-probe raw-history retrieval scores 81.3–98.8%. On Fresh Semantic-Hard, lexical and dense retrieval fall to 13.8–21.3%, whereas a single generated-query route reaches 86.3%. Structured routes often recover state without selecting the correct action. The benchmark provides useful failure localization, but comparisons across access envelopes and splits are descriptive, and full reruns are limited by an unlocked backend.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00174-4b1f189642",
+          "quote": "The tracks are capability envelopes, not a shared-resource leaderboard: probe visibility, retained storage, index construction, and upstream model calls differ by design."
+        }
+      ],
+      "limitation": "Cross-envelope route comparisons are not causal because routes differ in probe visibility, storage, commitment timing, indexing, upstream calls, and model resources."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-2f9940d51b",
+          "quote": "Their source cores and collection times differ, so the gap is descriptive."
+        }
+      ],
+      "limitation": "Native–Fresh differences are unpaired descriptive contrasts because the source cores and collection times differ."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00082-2f9940d51b",
+          "quote": "The fourteen-route comparison uses one dynamic Terra backend, a 16K executor ceiling, eight controller-defined families, six source files, and actions without live side effects."
+        }
+      ],
+      "limitation": "The main results are conditional on one dynamic Terra backend, one 16K executor ceiling, eight controller-defined families, six source files, and action outputs without live side effects."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00084-5b96623a37",
+          "quote": "CATCH does not test whether retained state should remain available: privacy, deletion, authorization, provenance expiry, preservation of governance constraints under compaction"
+        }
+      ],
+      "limitation": "The benchmark does not test privacy, deletion, authorization, provenance expiry, governance preservation under compaction, interactive recovery, or live side effects."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00055-72f6af6ab2",
+          "quote": "for abstractive summaries, structured stores, and generated-query chains, surface absence is not equivalent to state loss"
+        }
+      ],
+      "limitation": "Generated-query and abstractive-memory routes cannot be fully audited for internal evidence loss from surface artifacts alone."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The controller-defined evidence sets and deterministic state/action rules are valid representations of the intended task.",
+      "The shared executor and fixed output schema provide a comparable downstream contract within the reported route evaluations.",
+      "Within-envelope paired comparisons are more interpretable than cross-envelope rankings because access privileges differ.",
+      "Frozen outputs support exact rescoring, but rerunning model generation is not assumed to be byte-identical."
+    ],
+    "key_components": [
+      "Controller-private minimal evidence sets contain two to four distant events; complete sets are sufficient and singleton or leave-one-out sets are intended to be insufficient.",
+      "The route contract specifies probe visibility, retained storage, commitment timing, authorized readout, and final artifact or readout limits.",
+      "A common executor returns a typed state, an action or abstention, and a rationale; invalid, terminal, exhausted-retry, and disallowed outcomes remain in the denominator.",
+      "Failure localization audits chain termination, evidence/readout, state recovery, and state-to-action mapping.",
+      "Fresh applies deterministic aliases, indirect implications, cross-event lexical bridges, and tentative distractors before route execution."
+    ],
+    "overview": "Each route commits an artifact or storage state before a late-bound probe is revealed. A paired item changes one necessary causal member while preserving the background and probe, so the two variants require different states and actions. Paired compositional success credits a route only when both variants are correct."
+  },
+  "open_questions": [
+    "Can access envelopes be equalized enough to support causal comparisons between commitment policies?",
+    "Do the observed state-to-action failures persist with independently trained or instruction-matched executors?",
+    "How do privacy, deletion, authorization, provenance expiry, and governance constraints alter the definition of actionable memory?",
+    "Can generated-query routes retain their Fresh advantage across locked model versions and broader source-file populations?"
+  ],
+  "problem": {
+    "importance": "Final-task scores can conflate missing state, failed probe-time retrieval, malformed or terminated chains, and incorrect application of the decision rule. CATCH makes these stages separately inspectable through counterfactual pairs, typed state outputs, and frozen artifacts.",
+    "scope": "The formal study evaluates fourteen routes on Source-native and Fresh Semantic-Hard splits, with counterfactual trajectories spanning eight relation families and 32K–128K horizons. The main comparison uses a shared executor, a 16K executor-visible ceiling, and the Terra backend.",
+    "statement": "Long-horizon agents must decide what to retain before knowing which future evidence will matter. CATCH studies whether a committed context-management route preserves the distributed causal state required for a later action, while separating state availability, readout, and state-to-action errors."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "The existing pre-probe active-context and post-probe raw-history routes, evaluated under a newly matched resource contract.",
+      "hypothesis": "After matching retained storage, upstream model-call budget, probe visibility, and final readout size, late-binding readout still improves PCS over pre-probe commitment for multi-event counterfactual tasks.",
+      "primary_metric": "Paired compositional success on paired counterfactual items, with state-only and action-only success as secondary diagnostics.",
+      "stop_condition": "Stop if the matched-contract PCS difference is not statistically distinguishable from zero across preregistered source cores, or if any route violates the matched access contract."
+    },
+    {
+      "baseline": "Direct lexical retrieval, single-query retrieval with interchangeable query generators, and complete-evidence execution using the same executor.",
+      "hypothesis": "The Terra single-query advantage is primarily caused by semantic query generation rather than Terra-specific planner–executor alignment.",
+      "primary_metric": "Fresh PCS plus readout-chain completion rate, stratified by query generator and executor.",
+      "stop_condition": "Stop if query-generator identity explains less variance than executor identity, or if the advantage disappears when request/response traces and model versions are locked."
+    },
+    {
+      "baseline": "The current structured causal state, event-index multi-hop, and Mem0 routes with the existing executor input.",
+      "hypothesis": "Making the decision rule explicit and separately verifiable reduces state-correct/action-wrong errors in structured-memory routes.",
+      "primary_metric": "State-correct/action-correct pair success and single-variant mapping-error rate.",
+      "stop_condition": "Stop if explicit rule verification does not reduce mapping errors relative to baseline or increases invalid/abstention outcomes enough to reduce PCS."
+    }
+  ],
+  "provenance": {
+    "block_count": 208,
+    "document_sha256": "f250b880f606f696290a3f08837f435e56db0e68382d0339da443935d0f15c0c",
+    "generated_at": "2026-12-14T09:22:19.961316+00:00",
+    "metadata_sha256": "ce064df9d2ddcd5782a98e7a77ed039e86452e97b563defe2310dd5386c41842",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Protocol contracts, data hashes, route authorizations, append-only raw outputs, score receipts, aggregate releases, reference states/actions, per-variant predictions, and scoring contracts are described as frozen artifacts.",
+      "The paper states that the code is available at the supplied repository URL."
+    ],
+    "assessment": "Exact rescoring of a frozen run appears feasible if the released receipts and predictions are available, but full rerun reproducibility is weak because the backend is not locked and seed 42 is only best-effort across versions.",
+    "missing": [
+      "A locked public Terra model snapshot is unavailable.",
+      "Original request and response traces are additionally required to reconstruct every intermediate model exchange.",
+      "Public trajectory files redact credential-like strings, so public-file generations are not identical to the original frozen inputs."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper’s main access-envelope comparison; it is descriptive because the routes have different retained storage, probe visibility, and upstream resources.",
+      "evidence": [
+        {
+          "block_id": "b00071-a4151a5a83",
+          "quote": "On source-native, Table 3 and Figure 2 show post-probe raw-history routes at 81.3–98.8% PCS, pre-probe artifacts at 0–26.3%, and hybrid readouts at 21.3–52.5%."
+        }
+      ],
+      "result": "Availability is strongly conditioned on access timing. On Source-native, post-probe raw-history routes achieve 81.3–98.8% PCS, pre-probe artifacts achieve 0–26.3%, and hybrid routes achieve 21.3–52.5%."
+    },
+    {
+      "context": "The result supports a route-level readout distinction, but the single-query score includes query generation, parsing, and planner–executor reliability.",
+      "evidence": [
+        {
+          "block_id": "b00073-167a7be730",
+          "quote": "Lexical retrieval and BGE-M3 reach 13.8% and 21.3% PCS, whereas Terra single-query reaches 86.3%;"
+        },
+        {
+          "block_id": "b00083-8fe3fa980f",
+          "quote": "Its score therefore includes planning, parsing, and provider reliability as well as evidence selection."
+        }
+      ],
+      "result": "Fresh Semantic-Hard exposes a semantic readout bottleneck: lexical retrieval reaches 13.8% PCS, BGE-M3 reaches 21.3%, and Terra single-query reaches 86.3%."
+    },
+    {
+      "context": "These observations indicate that access to an index does not guarantee a successful semantic readout chain.",
+      "evidence": [
+        {
+          "block_id": "b00073-167a7be730",
+          "quote": "Terra multi-hop terminates 149/320 chains and has 53.4% structural validity"
+        },
+        {
+          "block_id": "b00073-167a7be730",
+          "quote": "the lexical readout abstains on all 160 pairs while multi-hop recovers 70 state pairs and completes 22 joint pairs (13.8%)."
+        }
+      ],
+      "result": "Multi-hop readout reliability is a consequential negative result. Terra multi-hop terminates 149/320 chains and has 53.4% structural validity; the shared event index with lexical readout abstains on all 160 Fresh pairs, while multi-hop completes 22 joint pairs (13.8%)."
+    },
+    {
+      "context": "The gap is attributed to state-to-action mapping errors or loss/misapplication of the trajectory-embedded decision table.",
+      "evidence": [
+        {
+          "block_id": "b00075-a46afc94b0",
+          "quote": "On Fresh, structured state recovers 73/160 state pairs but completes 22 joint pairs; event-index multi-hop moves from 70 to 22, and Mem0 from 48 to 5."
+        },
+        {
+          "block_id": "b00075-a46afc94b0",
+          "quote": "These errors may reflect loss or misapplication of the trajectory-embedded decision table."
+        }
+      ],
+      "result": "Correct state does not guarantee correct action. On Fresh, structured state recovers 73/160 state pairs but completes 22 joint pairs; event-index multi-hop moves from 70 to 22, and Mem0 from 48 to 5."
+    },
+    {
+      "context": "This is a useful diagnostic separation between missing causal evidence and downstream execution, but it does not extend directly to abstractive summaries or generated-query chains.",
+      "evidence": [
+        {
+          "block_id": "b00078-b5e8631e22",
+          "quote": "complete artifacts support 391/397 pairs (98.5%), whereas incomplete artifacts support 0/83"
+        },
+        {
+          "block_id": "b00078-b5e8631e22",
+          "quote": "The six misses despite complete evidence expose downstream execution errors"
+        }
+      ],
+      "result": "For identity-preserving lexical routes, complete evidence supports 391/397 pairs (98.5%), whereas incomplete evidence supports 0/83; six complete-evidence misses remain downstream execution errors."
+    }
+  ],
+  "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00083-8fe3fa980f",
+          "quote": "This end-to-end definition matches deployed routes, but it does not isolate planner quality"
+        }
+      ],
+      "uncertainty": "How much of Terra single-query’s Fresh advantage comes from query generation versus executor compatibility or planner–executor alignment?",
+      "why_it_matters": "The end-to-end route score combines evidence selection, planning, parsing, provider reliability, and execution, so it does not isolate a single algorithmic capability."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00169-74acc12f61",
+          "quote": "This statistic measures a construction property; it does not by itself prove that the two disjoint splits have equal difficulty."
+        }
+      ],
+      "uncertainty": "Whether Fresh and Source-native differ in intrinsic task difficulty beyond lexical hardening.",
+      "why_it_matters": "The splits use disjoint source records and collection times, so cross-split score changes cannot be interpreted as a controlled treatment effect."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00143-fb1c12625c",
+          "quote": "The executor input contained the original rule table in all 11 cases."
+        },
+        {
+          "block_id": "b00143-fb1c12625c",
+          "quote": "This intervention also makes the rule more salient, so it cannot establish what information was absent from the original summary."
+        }
+      ],
+      "uncertainty": "Why some state-correct/action-wrong cases occur when the rule table is present.",
+      "why_it_matters": "This determines whether the bottleneck is rule salience, representation, executor reasoning, or another alignment issue."
+    }
+  ]
+}

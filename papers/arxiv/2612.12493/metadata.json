@@ -1,0 +1,35 @@
+{
+  "abstract": "Long-horizon LLM agents accumulate message histories that repeatedly exceed context windows. Compression-based methods manage this growth by shrinking the working context. These methods are fast and low-overhead, but the original messages are permanently lost. Memory-augmented methods retain past messages in an external store and retrieve them through approximate search, so the recovered content may differ from the original. This paper presents Context Bookmarking (CB), a training-free framework for recoverable compression that combines the bounded active context of compression-based methods with the recoverability of memory-augmented ones. CB compresses in a progressive cascade that removes content in order of increasing semantic cost. Each removed observation remains accessible through a deterministic pointer that a single load call resolves. CB is evaluated on four long-horizon agent benchmarks, where it leads the strongest irrecoverable baseline on all four and especially on those with ephemeral observations, which cannot be re-obtained once compressed.",
+  "arxiv_id": "2612.12493v1",
+  "authors": [
+    "Sungyeon Kim",
+    "Kevin Cheang",
+    "Murali Krishna Ramanathan",
+    "Anoop Deoras"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.12493v1",
+  "categories": [
+    "cs.AI",
+    "cs.CL"
+  ],
+  "comment": "Accepted at AAAI 2027. 14 pages, 3 figures, 6 tables. Sungyeon Kim and Kevin Cheang contributed equally",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.12493v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.12493",
+  "paper_version_id": "2612.12493v1",
+  "published": "2026-12-08T05:21:06+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-08T05:21:06+00:00",
+  "url": "https://arxiv.org/abs/2612.12493v1"
+}

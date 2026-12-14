@@ -1,0 +1,540 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence. The paper’s distinctive contribution is the explicit separation of owner-attributed records, typed collaboration traces, and scope-matched evidence-grounded insights. The novelty is architectural and organizational rather than a new language model or a new benchmark.",
+    "rationale": "The empirical case is broad: multiple benchmarks, framework settings, baselines, ablations, additional backbones, efficiency measurements, and controlled access tests all favor substantial follow-up. Confidence is tempered by single-run reporting in most main settings, fixed-seed repeated runs, author-constructed G-Memory workflows, and missing evidence of public artifacts or independent replication.",
+    "recommended_action": "read",
+    "usefulness": "High for researchers building continual MAS systems. The method provides concrete access-control semantics, bounded graph retrieval, multi-scope memory, and diagnostic tests for reconstruction and relation perturbation. The negative results are also useful because they show that additional context can hurt coordination or judgment aggregation."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s central design claim is that MAS memory should preserve both record ownership and collaboration connectivity explicitly, rather than flattening them into task-level units.",
+      "evidence": [
+        {
+          "block_id": "b00010-ae1bdced87",
+          "quote": "MAS memory should therefore explicitly preserve both local records and their collaborative relations."
+        }
+      ]
+    },
+    {
+      "claim": "RoMem operationalizes this claim through owner-specific raw pools, typed SegmentGraphs, and evidence-grounded multi-scope insights.",
+      "evidence": [
+        {
+          "block_id": "b00011-86067010b0",
+          "quote": "RoMem organizes collaborative history into agent-owned local records and explicit relations among them."
+        },
+        {
+          "block_id": "b00011-86067010b0",
+          "quote": "Third, multi-scope insights evolve recurring private, pairwise, and subteam collaboration patterns into reusable experience while preserving their evidence sources."
+        }
+      ]
+    },
+    {
+      "claim": "The framework enforces owner-only direct access to complete raw segment content while allowing controlled derived information to cross role boundaries.",
+      "evidence": [
+        {
+          "block_id": "b00050-ed75f40fd3",
+          "quote": "Non-owner agents cannot read the full raw entry, but they may receive controlled derived information through graph-routed neighbor views or scope-matched insights."
+        }
+      ]
+    },
+    {
+      "claim": "The graph is intended to be grounded primarily in observed workflow structure rather than freely inferred from the entire transcript.",
+      "evidence": [
+        {
+          "block_id": "b00187-094d53dd2d",
+          "quote": "the graph starts from explicit MAS execution traces, and any semantic label is treated as a compact interpretation of an already observed relation."
+        }
+      ]
+    },
+    {
+      "claim": "The authors interpret the results as evidence that role-owned memory improves task completion while retaining coordination quality across heterogeneous tasks.",
+      "evidence": [
+        {
+          "block_id": "b00090-576f916df1",
+          "quote": "These results show that role-owned memory improves task completion across heterogeneous tasks while retaining strong coordination quality."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00099-40571da249",
+            "quote": "No Memory × × × × × + Segment ✓ × × × × + SegmentGraph ✓ ✓ × × × + Private ✓ ✓ ✓ × × + Pairwise ✓ ✓ ✓ ✓ × Full RoMem ✓ ✓ ✓ ✓ ✓"
+          }
+        ],
+        "text": "Cumulative ablations add role-owned segments, SegmentGraph, private insights, pairwise insights, and subteam insights in sequence."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00232-3b5d47b7a0",
+            "quote": "The variants are denoted by -SegR, -GraphR, -Private, -Pairwise, and -Subteam."
+          }
+        ],
+        "text": "Leave-one-component-out variants remove segment retrieval, graph retrieval, private, pairwise, or subteam components."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00108-06bd188dd8",
+            "quote": "Figure 4 examines the number of retrieved role-private segments."
+          },
+          {
+            "block_id": "b00109-dd9f3e8f75",
+            "quote": "Figure 5 examines SegmentGraph retrieval depth."
+          }
+        ],
+        "text": "Sensitivity analyses vary private-segment top-k and SegmentGraph retrieval depth."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00086-cfe9cd80ee",
+            "quote": "We compare RoMem with representative MAS memory organizations: No Memory, shared-memory methods including MetaGPT (Hong et al. 2024) and G-Memory (Zhang et al. 2025a), role-view shared memory represented by LEGOMem (Han et al. 2026), and local/decentralized memory represented by DECENTMEM (Hao et al. 2026)."
+          }
+        ],
+        "text": "No Memory, MetaGPT, G-Memory, LEGOMem, and DECENTMEM represent no-memory, shared-memory, role-view, and local/decentralized organizations."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00226-45aff7deaa",
+            "quote": "These comparisons use different backbones and task settings and are interpreted separately."
+          }
+        ],
+        "text": "Additional comparisons include LatentMem and MemCollab, but they use different backbones and task settings and are interpreted separately."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00084-1a5f13c9bc",
+            "quote": "From MARBLE, we select Coding, Research, Database, and Bargaining to assess Task Score (TS) and Coordination Score (CS) in collaborative MAS."
+          }
+        ],
+        "text": "MARBLE/MultiAgentBench: Coding, Research, Database, and Bargaining, evaluated with Task Score and Coordination Score."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00084-1a5f13c9bc",
+            "quote": "From G-Memory, we select ALFWorld (Shridhar et al. 2021), PDDL from AgentBoard (Ma et al. 2024), and FEVER (Thorne et al. 2018) to evaluate memory reuse on tasks spanning embodied decision-making, symbolic planning, and factual verification."
+          }
+        ],
+        "text": "G-Memory: ALFWorld, PDDL from AgentBoard, and FEVER, covering embodied decision-making, symbolic planning, and factual verification."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00081-c2a92e1eca",
+            "quote": "We report Task Score (TS) and Coordination Score (CS) on MARBLE/MultiAgentBench, and native task scores under AutoGen on G-Memory benchmarks. Avg. is the unweighted mean of the 11 reported metrics."
+          }
+        ],
+        "text": "Main metrics are Task Score, Coordination Score, native task scores, and unweighted average score."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00259-1683c0ef9f",
+            "quote": "runtime denotes the end-to-end wall-clock seconds recorded for a completed evaluation run."
+          },
+          {
+            "block_id": "b00259-1683c0ef9f",
+            "quote": "Token usage denotes total API tokens, computed as prompt tokens plus completion tokens accumulated by the LLM wrapper"
+          }
+        ],
+        "text": "Efficiency is measured by end-to-end runtime and total API tokens."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00095-a792f02925",
+            "quote": "RoMem trails DECENTMEM (68.66 vs. 76.12)"
+          },
+          {
+            "block_id": "b00095-a792f02925",
+            "quote": "RoMem’s cross-agent historical context may distract from current evidence during judgment aggregation."
+          }
+        ],
+        "text": "RoMem trails DECENTMEM on MacNet-FEVER, and the paper identifies possible cross-agent context distraction as an explanation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00104-52624a6078",
+            "quote": "CS therefore falls from 64.72 to 56.40, while planning improves and TS rises from 64.00 to 74.00."
+          }
+        ],
+        "text": "Full RoMem has lower Database Coordination Score than the SegmentGraph variant despite higher Database Task Score."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00108-06bd188dd8",
+            "quote": "Increasing top-k to 3 consistently reduces performance, suggesting that additional segments may introduce weakly relevant context."
+          },
+          {
+            "block_id": "b00109-dd9f3e8f75",
+            "quote": "Thus, deeper expansion does not consistently improve performance, supporting bounded retrieval of collaboration context."
+          }
+        ],
+        "text": "Increasing private-memory top-k from the reported best setting to 3 consistently reduces performance, and deeper graph expansion does not consistently improve performance."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00235-afb689f8a1",
+            "quote": "Database CS follows a different pattern: four variants score higher than full RoMem"
+          }
+        ],
+        "text": "Coordination benefits are not consistent across leave-one-component-out variants: four ablated variants score higher than full RoMem on Database Coordination Score."
+      }
+    ]
+  },
+  "executive_summary": "RoMem proposes organizing multi-agent memory around agent ownership and explicit collaboration relations rather than whole-task histories. Its design combines owner-specific raw records, typed SegmentGraphs, and private, pairwise, and subteam insights with scoped retrieval. Across MARBLE/MultiAgentBench and G-Memory, it reports an overall average of 67.94, 5.69 points above DECENTMEM, and leads in eight of nine cross-framework settings. The evidence is broad and includes ablations, access tests, additional backbones, and efficiency measurements. However, the main tables generally use one complete run per setting, the G-Memory experiments use task-specific workflows rather than the original benchmark architectures, and the supplied blocks do not establish open-source artifacts or independent replication.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00257-96fad419d5",
+          "quote": "Due to computational cost, the main comparison tables report results from a single complete evaluation run per setting."
+        }
+      ],
+      "limitation": "The principal tables generally report one complete evaluation run per setting, limiting direct estimation of stochastic variability for the full comparison."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00257-96fad419d5",
+          "quote": "These repeated runs use seed 42 and the same fixed task order, so the reported standard deviations characterize run-to-run variability under this fixed configuration rather than sensitivity to different seeds or task orders."
+        }
+      ],
+      "limitation": "The repeated-run evidence is limited to selected settings and uses one fixed seed and task order, so it does not measure sensitivity to alternative seeds or orderings."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00168-be8c457b4c",
+          "quote": "the reported G-Memory benchmark results should be interpreted as comparisons among memory methods under our unified task-specific MAS workflows, rather than as a direct numerical comparison with the original G-Memory paper."
+        }
+      ],
+      "limitation": "The G-Memory results are not direct numerical replications of the original G-Memory paper because the authors construct task-specific MAS workflows."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00235-afb689f8a1",
+          "quote": "Thus, the task-performance benefits are not accompanied by consistent improvements in the coordination metric."
+        }
+      ],
+      "limitation": "Coordination quality is not uniformly improved: full RoMem can reduce Database Coordination Score, and the paper’s own leave-one-component-out analysis finds higher coordination scores for several ablations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00219-9dc2727e47",
+          "quote": "For reconstruction, non-owners answer 20 detail questions about 10 raw records."
+        }
+      ],
+      "limitation": "The access and reconstruction tests are small and target tested raw-record details; the supplied blocks do not show broader adversarial privacy evaluation or generalization to unseen attack strategies."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00209-bf4c786a7e",
+          "quote": "These details are intended to make RoMem reproducible while allowing the implementation to adapt to different MAS logs."
+        }
+      ],
+      "limitation": "The supplied document blocks do not provide evidence of a public implementation, released evaluation harness, raw prediction outputs, or an independent replication."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The paper assumes that collaboration structure can be recovered sufficiently from execution logs and explicit workflow signals. It states that graph construction starts from explicit traces and treats semantic labels as interpretations of observed relations.",
+      "The evaluation assumes that matched workflows, prompts, roles, task order, backbone, and interaction budgets isolate the memory mechanism. The paper explicitly says that only memory storage, retrieval, update, and injection components are replaced.",
+      "The paper assumes that compact scoped insights can preserve reusable experience without exposing complete non-owner raw content. This is tested by controlled access and reconstruction experiments, but the supplied blocks do not establish performance across adversarial or unseen access strategies."
+    ],
+    "key_components": [
+      "Role-owned raw memory stores each structured execution record under the agent that produced it, preserving direct owner access and preventing unrestricted exposure of complete joint episodes. Evidence: “role-owned raw memory stores each structured execution record under the agent that produced it.”",
+      "SegmentGraph represents records as nodes and collaboration relations as typed directed edges. The relations include dependency, communication, handoff, feedback, and failure propagation, with edges primarily instantiated from explicit execution signals. Evidence: “These edges are instantiated primarily from explicit execution signals, such as message routing, task handoffs, artifact dependencies, and feedback links.”",
+      "Multi-scope insight evolution extracts reusable experience from evidence packs into private, pairwise, and subteam scopes, retaining evidence identifiers and support statistics. Evidence: “accepted insights are stored with evidence identifiers, keeping compact experience grounded in scoped historical evidence rather than flat trajectory summaries.”",
+      "Role-aware retrieval combines private raw memory, graph-derived views, and private, pairwise, and subteam insights. Complete non-owner raw content is not returned; graph-hop retrieval exposes controlled views and evidence pointers. Evidence: “non-owner raw content is not exposed as a full transcript.”",
+      "The update process uses two timescales: raw segments and graphs are updated after each task, while insight evolution is invoked every completed-task interval. Evidence: “raw segments and SegmentGraphs are updated after every completed task, whereas the insight miners, validators, and merge procedures are invoked once every five completed tasks.”"
+    ],
+    "overview": "RoMem decomposes each task execution into owner-attributed structured segments and collaboration relations. Segments enter owner-specific raw-memory pools; a task-level typed directed SegmentGraph records observed or lightly classified relations; recurring evidence is distilled into private, pairwise, and subteam insights. Retrieval combines owner-private raw memory, bounded graph views, and scope-matched insights while withholding complete non-owner raw records."
+  },
+  "open_questions": [
+    "Can RoMem retain its advantage when all methods use the original benchmark MAS architectures rather than task-specific workflow instantiations?",
+    "How do results change under multiple seeds, shuffled task orders, longer continual streams, and held-out task distributions?",
+    "Can retrieval scope and graph depth be selected adaptively without introducing additional tuning leakage?",
+    "What is the end-to-end cost of insight extraction and graph maintenance at substantially larger teams and longer histories?",
+    "Can the access-control tests be expanded to adversarial reconstruction, collusion among non-owners, and sensitive artifact recovery?",
+    "Which component explains the MacNet-FEVER failure: graph context, insight scope, retrieval ranking, or workflow-specific evidence aggregation?"
+  ],
+  "problem": {
+    "importance": "The stated concern is functional rather than merely organizational: complete episode retrieval can introduce irrelevant role context, while isolated local histories can omit whether a record was accepted, revised, or affected by feedback. The paper therefore treats ownership, connectivity, scoped access, and evidence grounding as requirements for reusable MAS experience.",
+    "scope": "The work studies continual-task, memory-augmented MAS. Evaluations cover MARBLE/MultiAgentBench tasks Coding, Research, Database, and Bargaining, plus G-Memory tasks ALFWorld, PDDL, and FEVER under AutoGen, DyLAN, and MacNet. The supplied blocks describe experiments with DeepSeek-V4-Flash and additional backbone comparisons.",
+    "statement": "The paper argues that existing MAS memory systems often store or expose experience as shared, role-view, or decentralized task- or episode-level histories. This makes record ownership and cross-agent dependencies implicit, although collaboration is generated by agent-owned records linked through communication, handoffs, feedback, and dependencies."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "The strongest reported shared, role-view, and local/decentralized memory baselines evaluated under the original benchmark workflow.",
+      "hypothesis": "The advantage of role-owned memory persists when every method is evaluated inside the original benchmark workflows, not only author-constructed task-specific workflows.",
+      "primary_metric": "Pre-registered mean task score and coordination score across repeated independent runs on each framework-task setting.",
+      "stop_condition": "Stop if RoMem does not exceed the strongest baseline on the aggregate task score or if its confidence interval overlaps the baseline while coordination score is lower across most settings."
+    },
+    {
+      "baseline": "Full RoMem with the fixed retrieval configuration used in the main experiments.",
+      "hypothesis": "Adaptive scope and graph-depth selection reduces the MacNet-FEVER failure without sacrificing gains on the other tasks.",
+      "primary_metric": "Task score on MacNet-FEVER, with secondary coordination score, runtime, and token usage across all framework-task settings.",
+      "stop_condition": "Stop if adaptive retrieval fails to improve MacNet-FEVER without reducing the aggregate score or increasing end-to-end cost."
+    },
+    {
+      "baseline": "No Memory, DECENTMEM, and full RoMem under identical workflows and budgets.",
+      "hypothesis": "The reported ranking is stable under stochasticity and continual-stream variation rather than being tied to one seed and task order.",
+      "primary_metric": "Mean and sample standard deviation of task and coordination scores over independently seeded runs and multiple task orders.",
+      "stop_condition": "Stop if RoMem’s aggregate advantage disappears under resampling or if its variance is materially larger than the strongest baseline."
+    }
+  ],
+  "provenance": {
+    "block_count": 259,
+    "document_sha256": "392c8c9ce34d208afa8ab70da32411238c554530a928777eda2767d1892c39e6",
+    "generated_at": "2026-12-14T09:22:21.737208+00:00",
+    "metadata_sha256": "2900566b2a44573f886e39b920c10bef25bef102a244385ae30544a1877ccc33",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied blocks include implementation descriptions for segment construction, graph construction, insight validation and merging, retrieval ranking, prompt templates, evaluation protocol, and hyperparameters.",
+      "The document specifies the main backbone, interaction budgets, task order protocol, retrieval restrictions, and runtime/token accounting."
+    ],
+    "assessment": "The paper provides unusually substantial procedural detail, including benchmark-specific segment parsers, graph edge rules, insight validation, retrieval budgets, access control, and evaluation timing. Reproducibility remains partial because the supplied material does not establish artifact availability or independent replication, and several implementation details are distributed across task-specific code paths.",
+    "missing": [
+      "No supplied block identifies a public code repository, released checkpoints, complete raw logs, or machine-readable result files.",
+      "The main tables mostly rely on single runs, and selected repeated runs use a fixed seed and fixed task order.",
+      "The G-Memory-style workflows are author-constructed task-specific instantiations, so reproducing the exact comparison requires those workflow implementations and parsers."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "The comparison spans the reported MARBLE/MultiAgentBench and G-Memory metrics summarized in Table 1.",
+      "evidence": [
+        {
+          "block_id": "b00090-576f916df1",
+          "quote": "RoMem achieves the highest average score of 67.94, outperforming the strongest baseline DECENTMEM by 5.69 points."
+        }
+      ],
+      "result": "RoMem reports the highest overall average score in the main comparison, with a score of 67.94 and an improvement of 5.69 points over DECENTMEM."
+    },
+    {
+      "context": "These are task-level comparisons in the main-results discussion.",
+      "evidence": [
+        {
+          "block_id": "b00090-576f916df1",
+          "quote": "On G-Memory, RoMem ranks first on all three tasks, improving over the strongest baseline by 14.92, 3.34, and 6.71 points on ALFWorld, PDDL, and FEVER, respectively."
+        }
+      ],
+      "result": "On G-Memory, RoMem ranks first on ALFWorld, PDDL, and FEVER, with reported improvements over the strongest baseline of 14.92, 3.34, and 6.71 points, respectively."
+    },
+    {
+      "context": "The result is reported as a cross-task summary rather than a single aggregate metric.",
+      "evidence": [
+        {
+          "block_id": "b00090-576f916df1",
+          "quote": "On MARBLE/MultiAgentBench, it achieves the best TS on all four tasks and the best CS on three of them, with notable gains of 6.55 points on Coding TS and 12.96 points on Research CS."
+        }
+      ],
+      "result": "On MARBLE/MultiAgentBench, RoMem achieves the best Task Score on all four tasks and the best Coordination Score on three tasks; the paper highlights gains of 6.55 points on Coding Task Score and 12.96 points on Research Coordination Score."
+    },
+    {
+      "context": "This is the cross-framework G-Memory evaluation.",
+      "evidence": [
+        {
+          "block_id": "b00095-a792f02925",
+          "quote": "RoMem achieves the highest average score under all three frameworks, exceeding the strongest baselines by 9.38, 7.81, and 3.54 points, respectively, and leading in eight of nine settings."
+        }
+      ],
+      "result": "Across AutoGen, DyLAN, and MacNet, RoMem has the highest average score under each framework and leads in eight of nine framework-task settings. The paper reports margins over the strongest baselines of 9.38, 7.81, and 3.54 points, respectively."
+    },
+    {
+      "context": "This is the principal explicitly discussed negative comparative result.",
+      "evidence": [
+        {
+          "block_id": "b00095-a792f02925",
+          "quote": "On MacNet–FEVER, RoMem trails DECENTMEM (68.66 vs. 76.12): compared with DECENTMEM’s separate agent-local memories, RoMem’s cross-agent historical context may distract from current evidence during judgment aggregation."
+        }
+      ],
+      "result": "The cross-framework exception is MacNet-FEVER, where RoMem scores 68.66 and DECENTMEM scores 76.12. The paper attributes this case to possible distraction from cross-agent historical context during judgment aggregation."
+    },
+    {
+      "context": "The paper presents this as an end-to-end runtime and token comparison.",
+      "evidence": [
+        {
+          "block_id": "b00098-13e22bb23f",
+          "quote": "On ALFWorld, RoMem scores 63.43 with 5.59×103 seconds and 3.88M tokens, versus 48.51, 23.20×103 seconds, and 6.64M tokens for No Memory."
+        }
+      ],
+      "result": "In the reported AutoGen efficiency example on ALFWorld, RoMem scores 63.43 with runtime 5.59 thousand seconds and 3.88M tokens, compared with No Memory at 48.51, 23.20 thousand seconds, and 6.64M tokens."
+    },
+    {
+      "context": "The paper reports both the task-performance progression and the coordination-metric trade-off.",
+      "evidence": [
+        {
+          "block_id": "b00101-9845a43166",
+          "quote": "No Memory 38.00 51.10 43.28 + Segment 62.00 62.15 50.00 + SegmentGraph 64.00 64.72 56.72 + Private 66.00 61.97 69.40 + Pairwise 68.00 62.81 70.15 Full RoMem 74.00 56.40 71.64"
+        },
+        {
+          "block_id": "b00104-52624a6078",
+          "quote": "CS therefore falls from 64.72 to 56.40, while planning improves and TS rises from 64.00 to 74.00."
+        }
+      ],
+      "result": "The cumulative ablation improves Database Task Score from 38.00 for No Memory to 74.00 for full RoMem, while MacNet-ALFWorld rises from 43.28 to 71.64. Database Coordination Score does not improve monotonically and is 56.40 for full RoMem versus 64.72 for the SegmentGraph variant."
+    },
+    {
+      "context": "These are controlled tests of access enforcement and recovery of raw-record details, not task-solving benchmark scores.",
+      "evidence": [
+        {
+          "block_id": "b00219-9dc2727e47",
+          "quote": "Removing the insight participant-scope restriction yields scope violations in 4 of 10 cases, compared with 0 of 10 when the restriction is retained."
+        },
+        {
+          "block_id": "b00219-9dc2727e47",
+          "quote": "Graph views alone yield 0 fully correct and 2 partially correct answers; adding permitted insights yields 1 fully correct and 1 partially correct answer. Providing the raw records yields 20 fully correct answers."
+        }
+      ],
+      "result": "The access-control test reports 0 of 10 scope violations with the participant-scope restriction retained, versus 4 of 10 when it is removed. In reconstruction questions about 10 raw records, graph views alone yield 0 fully correct and 2 partially correct answers; permitted insights yield 1 fully correct and 1 partially correct answer; raw records yield 20 fully correct answers."
+    }
+  ],
+  "title": "RoMem: Role-Owned Memory with Collaboration Traces for Multi-Agent Systems",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00165-4e4ee9cbf8",
+          "quote": "we instantiate task-specific collaborative workflows for ALFWorld, PDDL, and FEVER under each MAS framework."
+        },
+        {
+          "block_id": "b00168-be8c457b4c",
+          "quote": "only the memory storage, retrieval, update, and injection components are replaced."
+        }
+      ],
+      "uncertainty": "How much of the reported gain comes from the memory organization itself versus task-specific workflow design and parser engineering?",
+      "why_it_matters": "The G-Memory comparisons replace the original architectures with author-defined task-specific workflows, so memory and workflow effects may be entangled."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00257-96fad419d5",
+          "quote": "the main comparison tables report results from a single complete evaluation run per setting."
+        },
+        {
+          "block_id": "b00257-96fad419d5",
+          "quote": "rather than sensitivity to different seeds or task orders."
+        }
+      ],
+      "uncertainty": "How robust are the aggregate rankings to random seeds, task orders, and alternative prequential streams?",
+      "why_it_matters": "Most settings have one complete run, while the repeated-run analysis uses one fixed seed and task order."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00095-a792f02925",
+          "quote": "Memory effectiveness thus depends on both the task and collaboration workflow."
+        }
+      ],
+      "uncertainty": "When does controlled cross-agent context help rather than distract?",
+      "why_it_matters": "RoMem wins broadly but loses on MacNet-FEVER, where the authors suspect cross-agent historical context can interfere with current evidence."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00242-01c3bb0c2d",
+          "quote": "relation-type labeling achieves a recall of 70.59%."
+        },
+        {
+          "block_id": "b00243-a34a3f3766",
+          "quote": "Removing 20% of the connections retains 77.52% of the original retrieved neighbors; adding 20% retains 72.53%."
+        }
+      ],
+      "uncertainty": "How accurately do graph relations need to be typed or connected for downstream task performance?",
+      "why_it_matters": "The paper reports relation-label recall and perturbation effects, but the supplied blocks do not provide a direct end-to-end performance curve for graph corruption."
+    }
+  ]
+}

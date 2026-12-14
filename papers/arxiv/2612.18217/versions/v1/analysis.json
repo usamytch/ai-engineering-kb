@@ -1,0 +1,528 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper's central contribution is a clear interface-level separation between answer visibility and reusable-memory admission, combined with a bounded repair rule and typed memory projection. The supplied evidence supports this as a distinct systems framing, while the lexical verifier itself is intentionally simple.",
+    "rationale": "The controlled comparisons are carefully specified and several limitations are candidly documented. However, the key downstream-accuracy benefit is strongest in injected contamination settings, while shared-memory experiments do not establish an accuracy gain and the lexical criterion has known semantic failure modes.",
+    "recommended_action": "read",
+    "usefulness": "High for systems that need fail-closed memory reuse but fail-open user-facing answers. The strongest practical evidence is zero lexical contamination, improved source-blocked injection replay, and positive support-span results. Usefulness is lower when semantic, visual, or derived-value evidence is essential."
+  },
+  "claims": [
+    {
+      "claim": "ADMIT separates answer delivery from memory admission and preserves failed values as tentative outputs rather than automatically reusing them.",
+      "evidence": [
+        {
+          "block_id": "b00013-a9ac5000ee",
+          "quote": "If repair fails, it withholds the value while retaining the pre-repair answer for review: memory-fail-closed/output-fail-open (MFC/OFO)."
+        },
+        {
+          "block_id": "b00026-062ab44d1e",
+          "quote": "Answer delivery is a separate decision, so users can inspect tentative answers without automatically authorizing reuse."
+        }
+      ]
+    },
+    {
+      "claim": "Under the stated lexical contract, ADMIT guarantees zero lexical contamination for admitted values.",
+      "evidence": [
+        {
+          "block_id": "b00053-dbc131887f",
+          "quote": "Hence every admitted non-refusal value has S_ str =1 in B_t^ text , giving C( )=0 for every trajectory"
+        },
+        {
+          "block_id": "b00053-dbc131887f",
+          "quote": "This certifies normalized character-substring presence in the OCR/text delivered at each write, not semantic truth, arithmetic correctness, or visual grounding."
+        }
+      ]
+    },
+    {
+      "claim": "The default verifier checks normalized character-substring presence in exact reader-visible OCR/text and adds no model call.",
+      "evidence": [
+        {
+          "block_id": "b00163-4c1a38f666",
+          "quote": "It ignores q_t , checks normalized character-substring presence without word or number boundaries, and adds no model call."
+        }
+      ]
+    },
+    {
+      "claim": "ADMIT's lexical guarantee does not ensure semantic relation support and can admit planted distractors.",
+      "evidence": [
+        {
+          "block_id": "b00118-81f428221e",
+          "quote": "In a separate controlled audit, the gate accepted 111/114 saved answers that copied a planted distractor"
+        },
+        {
+          "block_id": "b00228-ab92587f86",
+          "quote": "presence in the delivered text does not establish the queried relation."
+        }
+      ]
+    },
+    {
+      "claim": "The method is designed to trade memory availability for control over reusable content.",
+      "evidence": [
+        {
+          "block_id": "b00086-6832492fe2",
+          "quote": "Admission trades content availability for control over what later steps reuse."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00056-7e9c4a75dc",
+            "quote": "We test support spans and refusal repair individually, not jointly."
+          },
+          {
+            "block_id": "b00329-5f170e62e3",
+            "quote": "Agent & Verifier & Substr. EM & NC & Model invocations/q"
+          }
+        ],
+        "text": "RepairRead, support spans, refusal repair, prefix-window context, and model-based lexical/relation/semantic verifiers were evaluated as separate components or diagnostics."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00065-6a15187a61",
+            "quote": "After failed repair, fail-open stores and returns the pre-repair value. Hard refusal withholds it and returns a refusal; ADMIT withholds it but returns the pre-repair answer as UNVERIFIED"
+          },
+          {
+            "block_id": "b00067-4347f6c2e2",
+            "quote": "random withholding removes as many writes as ADMIT"
+          }
+        ],
+        "text": "Fail-open stores failed values, hard refusal withholds them and returns a refusal, and random withholding removes as many writes as ADMIT in injection replay."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00148-3132088af8",
+            "quote": "Vanilla single-pass"
+          },
+          {
+            "block_id": "b00148-3132088af8",
+            "quote": "Every-q repair & 43.46 & 14.80 & 35.28 & 2.000 & 16.01"
+          }
+        ],
+        "text": "Additional controls included Vanilla/no-memory references, final-support repair, prefix windows, and every-query repair."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00058-8241bb6d9b",
+            "quote": "Complete candidate records are available for 2 , 324 of the 2 , 441 validation queries."
+          },
+          {
+            "block_id": "b00058-8241bb6d9b",
+            "quote": "split the retained queries into calibration and reporting sets of 1 , 162 query IDs (qids) each."
+          }
+        ],
+        "text": "Primary static setting: M3 DocVQA validation queries with 2,324 candidate-complete records, split into disjoint calibration and reporting sets of 1,162 query IDs each."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00064-5b2416daeb",
+            "quote": "run the same 300 questions sampled without replacement from the static reporting partition ( 900 matched trajectories per policy)."
+          },
+          {
+            "block_id": "b00069-cd8cd9afbf",
+            "quote": "Dataset transfer uses PlanRAG with typed memory on 300 scalar-answer questions per dataset: DUDE (ANLS), TAT-QA (F _1 ), and MMLongBench-Doc"
+          },
+          {
+            "block_id": "b00069-cd8cd9afbf",
+            "quote": "FRAMES frames2024 uses multi-hop search without storing final outputs"
+          }
+        ],
+        "text": "Dynamic evaluation used 300 questions sampled without replacement with ReAct, PlanRAG, and AutoGen; portability included eighteen pipelines and DUDE, TAT-QA, MMLongBench-Doc, and FRAMES settings."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-a2225c6ae8",
+            "quote": "Primary static and dynamic M 3 DocVQA evaluations use relaxed substring EM"
+          },
+          {
+            "block_id": "b00072-738866fb8b",
+            "quote": "The lexical contamination rate is the fraction of trajectories with C( )=1"
+          },
+          {
+            "block_id": "b00072-738866fb8b",
+            "quote": "We count initial, synthesis, and repair reader calls per question"
+          }
+        ],
+        "text": "Primary answer metric was relaxed substring EM; contamination, withheld-write rate, admission rate, and reader calls per query were also reported."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00197-56083959d3",
+            "quote": "Strict normalized EM requires equality after lowercasing and whitespace normalization. Token F _1 uses multiset overlap of Unicode word tokens"
+          },
+          {
+            "block_id": "b00069-cd8cd9afbf",
+            "quote": "DUDE (ANLS), TAT-QA (F _1 ), and MMLongBench-Doc"
+          },
+          {
+            "block_id": "b00250-01478dab66",
+            "quote": "Answer accuracy is substring EM among non-refused final answers."
+          }
+        ],
+        "text": "Alternative metrics included strict EM, word-boundary matching, token F1, ANLS, generalized accuracy, answer accuracy, answered-but-wrong rate, and relation-support labels."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00129-ad8a5a2f38",
+            "quote": "Outside controlled injection, we have not shown that withholding writes improves downstream accuracy over fail-open."
+          }
+        ],
+        "text": "Outside controlled injection, the paper does not establish that withholding improves downstream accuracy over fail-open."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00092-64a8c7f125",
+            "quote": "ADMIT scores below random withholding at the 20\\% and 40\\% rates."
+          }
+        ],
+        "text": "ADMIT scored below random withholding when source documents remained available at the 20% and 40% injection rates."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00284-993743cfba",
+            "quote": "These results do not establish an accuracy benefit from lexical admission in the shared-memory setting."
+          },
+          {
+            "block_id": "b00283-43ddbe9a5e",
+            "quote": "all confidence intervals include zero."
+          }
+        ],
+        "text": "Shared-memory experiments found no accuracy benefit from lexical admission; confidence intervals for ADMIT versus fail-open included zero."
+      }
+    ]
+  },
+  "executive_summary": "ADMIT separates answer delivery from reusable-memory admission. Its strict normalized substring gate, bounded RepairRead, typed status handling, and fail-closed memory/output-fail-open interface reduce dynamic lexical contamination from 13.67% to zero while scoring 5.56 pp above hard refusal. Controlled source-blocked injection replays show 3.50 pp and 3.33 pp gains over fail-open and matched random withholding. Support spans and refusal repair improve QA in separate controls, but the method certifies textual presence rather than semantic support, can reject image-derived or calculated answers, and has not shown downstream accuracy gains outside controlled injection. Reproducibility is comparatively strong through released code, prompts, compact records, and recomputation scripts, although full dynamic trajectories and derived OCR/text are not redistributed.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00127-52262fd189",
+          "quote": "ADMIT may withhold answers supported by images, expressed as paraphrases, or derived through calculation when no matching OCR/text string is present."
+        },
+        {
+          "block_id": "b00127-52262fd189",
+          "quote": "short values can pass by matching inside unrelated words"
+        }
+      ],
+      "limitation": "Lexical presence is weaker than semantic evidence: the gate can accept values in unrelated words or planted distractors and can reject answers supported by images, paraphrases, or calculations."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-ad8a5a2f38",
+          "quote": "Outside controlled injection, we have not shown that withholding writes improves downstream accuracy over fail-open."
+        }
+      ],
+      "limitation": "The controlled injection gains do not generalize to a demonstrated downstream-accuracy improvement in ordinary operation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00142-d60c6ac1f6",
+          "quote": "Thus ``final'' identifies the reporting contract, not a fresh confirmatory sample."
+        },
+        {
+          "block_id": "b00266-0c590e0993",
+          "quote": "The setup was developed on FRAMES"
+        }
+      ],
+      "limitation": "Some experiments reuse samples or development settings, limiting confirmatory interpretation."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00316-d1deb0418e",
+          "quote": "Population-level comprehension, trust, and reliance remain open questions."
+        }
+      ],
+      "limitation": "Human interface evidence is formative and not population-level evidence about trust or reliance."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00332-9f20fae1a0",
+          "quote": "These are not FLOP- or wall-clock-normalized costs."
+        }
+      ],
+      "limitation": "The reported compute metric is heterogeneous model-invocation count rather than FLOPs or wall-clock-normalized cost."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The constructive zero-contamination guarantee assumes structured writes, exact reader-visible evidence, no bypass around the admission boundary, typed ADMITTED/STATUS consumption, and g_v=g_lex.",
+      "The guarantee is lexical rather than semantic: character-substring presence does not establish truth, relation support, arithmetic correctness, or visual grounding.",
+      "Reader-call cost excludes planning and reasoning calls.",
+      "Static and dynamic settings use different reader inputs and text budgets, so their absolute scores are not directly comparable."
+    ],
+    "key_components": [
+      "Structured candidates contain an answer_value field; multi-claim writes require decomposition.",
+      "The default verifier performs normalized character-substring matching on reader-visible OCR/text, without word or number boundaries.",
+      "RepairRead uses at most one additional reader call per proposed write.",
+      "MFC/OFO withholds failed values from reusable memory while retaining the pre-repair answer for output and review.",
+      "Downstream consumers access only the ReuseEligible projection containing admitted values.",
+      "Optional support spans attach excerpts around matched values without changing the admission predicate."
+    ],
+    "overview": "ADMIT implements Evidence-Constrained Memory Admission (ECMA): each proposed answer value is checked against the exact post-truncation OCR/text supplied to the reader. Passing values enter typed reusable memory; failed values may receive at most one RepairRead and otherwise become NO_COMMIT while the original answer remains visible as UNVERIFIED."
+  },
+  "open_questions": [
+    "Can a relation-aware admission policy improve downstream accuracy on naturally occurring, non-injected shared-memory workloads?",
+    "What is the optimal combination of lexical, relational, citation-bound, and typed arithmetic checks?",
+    "How should systems handle source trust, conflicting evidence, updates over time, and multiple claims in one write?",
+    "How do tentative UNVERIFIED answers affect analyst trust, reliance, and error correction over longer workflows?"
+  ],
+  "problem": {
+    "importance": "Memory can preserve incorrect intermediate results and propagate them through later searches or synthesis. Separating visible answers from reusable values targets this failure mode while retaining tentative outputs for review.",
+    "scope": "The paper evaluates ADMIT with static and dynamic document QA, controlled memory-contamination replay, eighteen upstream pipelines, five dataset settings, multi-hop search, shared-memory streams, support spans, refusal repair, and alternative verifiers. Claims are limited to the specified structured-write, exact OCR/text, typed-memory contract.",
+    "statement": "Document QA agents may store intermediate answers that are not supported by the evidence visible to the reader, then reuse them in later retrieval or synthesis before final-answer verification."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Lexical ADMIT with the same reader, memory interface, and source-access constraints.",
+      "hypothesis": "On naturally occurring shared-memory document QA, relation-aware admission will reduce downstream errors relative to lexical ADMIT without unacceptable withholding.",
+      "primary_metric": "Later-question official task score, with secondary metrics for contamination, withheld-write rate, and model invocations per query.",
+      "stop_condition": "Stop if the relation-aware policy fails to exceed lexical ADMIT on the prespecified primary metric with a confidence interval excluding zero, or if its withholding or invocation cost exceeds a prespecified deployment budget."
+    },
+    {
+      "baseline": "Lexical ADMIT on arithmetic-heavy document QA questions.",
+      "hypothesis": "A typed arithmetic verifier will recover correct derived answers that lexical ADMIT withholds while preserving memory integrity.",
+      "primary_metric": "Typed task score on derived-value questions, stratified by whether the answer string appears verbatim in OCR/text.",
+      "stop_condition": "Stop if recovery does not improve the primary metric or if any admitted derived value violates an independently checked derivation contract."
+    },
+    {
+      "baseline": "Current normalized character-substring verifier.",
+      "hypothesis": "A boundary-aware lexical gate will reduce unrelated substring admissions without materially reducing answer quality.",
+      "primary_metric": "Rate of relation-supported admitted writes and downstream substring/strict EM, with explicit distractor and OCR-perturbation strata.",
+      "stop_condition": "Stop if boundary-aware admission lowers downstream primary score beyond a prespecified margin or fails to reduce unsupported admissions in the distractor audit."
+    }
+  ],
+  "provenance": {
+    "block_count": 374,
+    "document_sha256": "8957a3fb53d06c824d734ee42430c611005f5da5f064a17ae6bac14955108577",
+    "generated_at": "2026-12-14T09:22:49.067298+00:00",
+    "metadata_sha256": "f6600ba294b9a60ef1901b9913f4cfed7cdd18424407d61335eefd6841fc9153",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Public admission module, agent harnesses, runners, prompts, execution contracts, aggregate registry, compact per-query records, and recomputation scripts.",
+      "Supplementary archive with auxiliary analyses and expanded tables.",
+      "Pinned official scorer code and recorded prompt/output pairs for replay."
+    ],
+    "assessment": "The paper provides unusually detailed execution contracts and recomputation artifacts, but independent reproduction still depends on obtaining upstream datasets, reader weights, derived evidence packets, and omitted full trajectories. Therefore reproducibility is strong for validation of released aggregates and partial for end-to-end reruns.",
+    "missing": [
+      "Full typed M3 DocVQA dynamic trajectories are not redistributed.",
+      "Derived OCR/text evidence is not redistributed.",
+      "Exact environment and complete upstream retrieval/graph-construction model-call details are not fully represented in the supplied blocks.",
+      "Several headline dynamic samples reuse the original 300-qid sample and are not fresh confirmatory samples."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Three controlled harnesses—ReAct, PlanRAG, and AutoGen—used matched dynamic trajectories.",
+      "evidence": [
+        {
+          "block_id": "b00220-e588a7ba3f",
+          "quote": "ADMIT minus fail-open, the pooled differences are -13.67 pp in contamination (95\\% CI [-16.78,-10.78] ), -0.67 pp in substring EM ( [-1.33,-0.11] ), and +0.014 reader calls/q"
+        },
+        {
+          "block_id": "b00220-e588a7ba3f",
+          "quote": "ADMIT minus hard refusal is +5.56 pp in substring EM ( [+3.44,+7.89] )."
+        }
+      ],
+      "result": "In the primary dynamic comparison, ADMIT reduced contamination relative to fail-open while incurring a small substring-EM cost and a small reader-call increase; it exceeded hard refusal at the same zero contamination."
+    },
+    {
+      "context": "The comparison isolates admission from answer generation and reader cost.",
+      "evidence": [
+        {
+          "block_id": "b00077-ddc469f81d",
+          "quote": "ADMIT and final-support retry share answers by construction (Sec. ): 40.36 substring EM at 1.155 reader calls/q."
+        },
+        {
+          "block_id": "b00077-ddc469f81d",
+          "quote": "ADMIT records NO\\_COMMIT on 14.80\\% of queries, whereas final-support retry stores the pre-repair value after failed repair"
+        }
+      ],
+      "result": "The static control showed identical answers and reader cost for ADMIT and final-support retry while their memory states differed."
+    },
+    {
+      "context": "The replay held proposed writes, consumer rules, and selected cases fixed across policies.",
+      "evidence": [
+        {
+          "block_id": "b00088-61b3e5bf9f",
+          "quote": "ADMIT gains 3.50 pp over fail-open and 3.33 pp over Random, averaged equally across injection rates."
+        },
+        {
+          "block_id": "b00234-17aec26de6",
+          "quote": "This yields 3.50 pp over fail-open and 3.33 pp over random withholding."
+        }
+      ],
+      "result": "In source-blocked injected-memory replay, evidence-based selection improved downstream QA over fail-open and matched random withholding when averaged across injection rates."
+    },
+    {
+      "context": "Support spans changed the consumer evidence while leaving admission unchanged.",
+      "evidence": [
+        {
+          "block_id": "b00102-63da6ab783",
+          "quote": "spans raise EM by 5.86 pp over value-only ADMIT and 3.72 pp over prefix windows under the same nominal character budget"
+        },
+        {
+          "block_id": "b00102-63da6ab783",
+          "quote": "ADMIT retains zero contamination"
+        }
+      ],
+      "result": "Support spans improved QA over value-only ADMIT and prefix-window context under separate controlled comparisons."
+    },
+    {
+      "context": "Initial-refusal repair was evaluated separately from support spans.",
+      "evidence": [
+        {
+          "block_id": "b00104-4637deb612",
+          "quote": "Refusal repair raises pooled EM by 1.11 pp at 0.70 additional reader calls/q while retaining zero contamination."
+        },
+        {
+          "block_id": "b00104-4637deb612",
+          "quote": "On MMLongBench-Doc, however, the typed score falls by 1.67 pp, with all losses on Not answerable questions"
+        }
+      ],
+      "result": "Refusal repair improved pooled ADMIT EM but had a dataset-specific negative result on MMLongBench-Doc."
+    },
+    {
+      "context": "The paper reports controlled transfer rather than published benchmark scores.",
+      "evidence": [
+        {
+          "block_id": "b00107-6eb57f886d",
+          "quote": "Across eighteen frozen pipelines, ADMIT reduces contamination from fail-open's 3.33 -- 9.33\\% to zero"
+        },
+        {
+          "block_id": "b00114-d54067b8c7",
+          "quote": "Across the five settings, ADMIT reduces contamination from 15.53 -- 28.67\\% to zero, with score changes of -1.09 to +1.00 pp relative to fail-open."
+        }
+      ],
+      "result": "Portability evaluations maintained zero contamination across eighteen frozen upstream pipelines and five dataset settings, but score changes relative to fail-open were not uniformly positive."
+    }
+  ],
+  "title": "ADMIT: Support-Gated Memory-Write Admission for Document QA Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00129-ad8a5a2f38",
+          "quote": "Outside controlled injection, we have not shown that withholding writes improves downstream accuracy over fail-open."
+        }
+      ],
+      "uncertainty": "Whether lexical admission improves real downstream QA outside constructed contamination remains unresolved.",
+      "why_it_matters": "This determines whether ADMIT is primarily an integrity safeguard or also a generally accuracy-improving memory policy."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00335-53d06e3a21",
+          "quote": "OCR errors inside the answer span thus cause rejections without changing answer accuracy."
+        }
+      ],
+      "uncertainty": "How much performance depends on exact OCR quality, packet truncation, and reader-visible text composition.",
+      "why_it_matters": "The gate can reject correct answers after OCR perturbation or truncation even when answer accuracy is unchanged."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00330-ce2b7913b0",
+          "quote": "the relation verifier adds 3.24 -- 4.50 model invocations/q and raises NO\\_COMMIT by 28 -- 43 percentage points"
+        },
+        {
+          "block_id": "b00118-81f428221e",
+          "quote": "Majority-vote labels classified 86\\% of accepted initial writes"
+        }
+      ],
+      "uncertainty": "Whether semantic or relation-aware admission offers a favorable accuracy-cost trade-off in deployment.",
+      "why_it_matters": "Model-based verifiers reject more writes and require substantially more model invocations, but lexical admission can accept unsupported relations."
+    }
+  ]
+}

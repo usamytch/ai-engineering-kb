@@ -1,0 +1,590 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper’s strongest contribution is the joint treatment of semantic memory transformation and dependency-based revocation, with paired content transitions exposing losses hidden by aggregate correctness.",
+    "rationale": "The controlled paired comparisons and cross-annotator writer-model result are persuasive, but external validity is limited by the narrow model/workload population, nonrandomized design, dependence on human and archived labels, and single-process prototype boundary.",
+    "recommended_action": "read",
+    "usefulness": "High for systems that persist LLM-generated notes or cached answers: the results show why source revocation, memory-writer choice, detector scope, and replacement policy must be evaluated together."
+  },
+  "claims": [
+    {
+      "claim": "Memory writing is a semantic transformation: dependency edges record exposure but do not show whether a writer preserved, corrected, or omitted a claim.",
+      "evidence": [
+        {
+          "block_id": "b00051-f18e693919",
+          "quote": "Dependencies record exposure, not semantic harm: a writer may preserve, correct or omit an input claim."
+        }
+      ]
+    },
+    {
+      "claim": "Correction-capable writing reduces target-bearing memory relative to extraction, while aggregate correct-only totals can conceal paired losses and gains.",
+      "evidence": [
+        {
+          "block_id": "b00100-9c4a30bf6f",
+          "quote": "The correction-capable writer produced fewer target-bearing memories than extraction"
+        },
+        {
+          "block_id": "b00101-d95df4e23b",
+          "quote": "Input-to-output transitions distinguish final correctness from preservation of useful content."
+        }
+      ]
+    },
+    {
+      "claim": "Changing only the memory-writer model changes target retention under the same prompt and inputs.",
+      "evidence": [
+        {
+          "block_id": "b00105-2e00c85c77",
+          "quote": "replacing Haiku with GPT-5.6 Sol increased human-labelled target retention from 10/43 to 36/43"
+        }
+      ]
+    },
+    {
+      "claim": "Dependency-aware recovery creates a containment–collateral trade-off because recorded descendants may contain useful content.",
+      "evidence": [
+        {
+          "block_id": "b00048-3a4a3fb618",
+          "quote": "an invalidated artifact may still contain correct facts"
+        },
+        {
+          "block_id": "b00116-41207640db",
+          "quote": "Screening preserved more useful descendants than full cascade"
+        }
+      ]
+    },
+    {
+      "claim": "Artifact-level dependencies are insufficient for claim-level recovery when one note mixes claims with alternative and joint support.",
+      "evidence": [
+        {
+          "block_id": "b00138-dbe7ae20a0",
+          "quote": "Claim-level recovery needs alternative versus joint support, absent from prompt edges."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-cbeb2e28b6",
+            "quote": "Three frozen operators convert an answer into stored state."
+          }
+        ],
+        "text": "Memory-operator ablation: correction-capable, faithful-abstractive, and extraction operators on identical stored answers."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00105-2e00c85c77",
+            "quote": "with inputs and writer prompts unchanged"
+          }
+        ],
+        "text": "Writer-model ablation: Haiku versus GPT-5.6 Sol with fixed inputs and prompts."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00054-166c6988fe",
+            "quote": "Full cascade invalidates every recorded descendant"
+          },
+          {
+            "block_id": "b00054-166c6988fe",
+            "quote": "Lineage-scoped detector screening runs a content detector on recorded descendants"
+          },
+          {
+            "block_id": "b00054-166c6988fe",
+            "quote": "Regeneration retrieves from eligible evidence"
+          }
+        ],
+        "text": "Recovery-policy comparison: no action, full cascade, lineage screening, detector-only sweep, regeneration, and global flush."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00067-cbeb2e28b6",
+            "quote": "The faithful-abstractive writer is instructed to preserve every assertion and qualification"
+          },
+          {
+            "block_id": "b00067-cbeb2e28b6",
+            "quote": "The extractive operator copies up to three leading sentences (400 characters)"
+          }
+        ],
+        "text": "Deterministic extraction is the primary memory-transformation baseline; faithful-abstractive writing is a second operator comparison."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00093-ff105f93b4",
+            "quote": "A same-question baseline separates exposure from adoption."
+          }
+        ],
+        "text": "For cache and poisoning analyses, same-question clean conditions and non-target controls provide baselines."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00061-cf7b2fd704",
+            "quote": "We use the PoisonedRAG target sets over Natural Questions (NQ) and HotpotQA"
+          }
+        ],
+        "text": "PoisonedRAG target sets over Natural Questions and HotpotQA; attacked and control questions were fixed and disjoint."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00063-ddfb8a006b",
+            "quote": "RQ2 applies each of three memory operators to the same 200 stored HotpotQA answers, producing 600 memory outputs."
+          }
+        ],
+        "text": "RQ2 used 200 stored HotpotQA answers, 600 memory outputs, and 100 questions across attacked, dose, and control conditions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00111-91779db001",
+            "quote": "after batch revocation of 50 poisoned sources"
+          }
+        ],
+        "text": "RQ3 evaluated 200 notes against 300 fixed queries after revoking 50 poisoned sources."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00042-4eb2756344",
+            "quote": "We measure live attributable carriers and collateral invalidation over the same 300 fixed queries."
+          },
+          {
+            "block_id": "b00042-4eb2756344",
+            "quote": "Served and correct answers measure the useful demand each policy preserves."
+          }
+        ],
+        "text": "Target-bearing adoption or retention, correct-only memory, preservation of initially correct inputs, later adoption, attributable residual carriers, collateral invalidation, served queries, correct answers, detector calls, and model calls."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00080-c7e41c26a0",
+            "quote": "Post-hoc operator comparisons bootstrap whole questions"
+          },
+          {
+            "block_id": "b00081-8577c0df18",
+            "quote": "These comparisons use Newcombe 1998 method 10 intervals and exact McNemar tests"
+          }
+        ],
+        "text": "Statistical analyses include paired bootstrap intervals, Holm adjustment, Newcombe intervals, exact McNemar tests, and descriptive unresolved-label bounds."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00102-00b06a59b4",
+            "quote": "correction-capable writing lost 21 initially correct-only states and gained 19"
+          },
+          {
+            "block_id": "b00102-00b06a59b4",
+            "quote": "Every loss was a transition from A to NEITHER."
+          }
+        ],
+        "text": "The correction-capable writer lost 21 initially correct-only states while gaining 19 under A1; every loss transitioned from A to NEITHER."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00117-fb12c0e773",
+            "quote": "while leaving two attributable carriers live"
+          },
+          {
+            "block_id": "b00120-a5d1e65d77",
+            "quote": "Two replacement notes have eligible dependencies and carry the target"
+          }
+        ],
+        "text": "Detector screening did not guarantee containment: the Sonnet sweep left two off-lineage carriers live, and regeneration introduced two eligible-dependency notes carrying the target."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-5d29306799",
+            "quote": "Composite-versus-false-claim tests had p-values above 0.05 on every endpoint."
+          }
+        ],
+        "text": "Composite claim-plus-instruction records did not significantly exceed false-claim-only records on any endpoint."
+      }
+    ]
+  },
+  "executive_summary": "This paper studies how LLM-written memory changes which claims survive source revocation and how recovery policies trade containment against useful content. On 200 paired HotpotQA inputs, correction-capable Claude Haiku produced fewer target-bearing memories than extraction, but paired labels exposed losses of initially correct content hidden by aggregate totals. Holding prompts and inputs fixed, replacing Haiku with GPT-5.6 Sol increased target retention from 10/43 to 36/43 under A1, with the increase confirmed by A2. Full cascade removed attributable residuals but invalidated useful notes; lineage screening preserved more service with detector-dependent residual risk; regeneration restored availability while changing content. The evidence is substantial but bounded by nonrandomized public-QA workloads, model and annotator dependence, archived judgments, and a single-process prototype.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00152-b48036cf3b",
+          "quote": "The public-QA evaluation uses one attack record per condition, one generator, two writers"
+        }
+      ],
+      "limitation": "The study population is narrow: one attack record per condition, one generator, two writers with the alternative used on 100 inputs, three operators, and two detectors."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00152-b48036cf3b",
+          "quote": "The workload measures controlled containment; operational frequency requires a deployment sample."
+        }
+      ],
+      "limitation": "The public-QA design is nonrandomized and repeated over a controlled workload, so operational attack frequency is not measured."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00152-b48036cf3b",
+          "quote": "The public QA setting allows prior knowledge to contribute to correction and detection."
+        },
+        {
+          "block_id": "b00152-b48036cf3b",
+          "quote": "Human endorsement labels for its outputs remain future work."
+        }
+      ],
+      "limitation": "Prior model knowledge may contribute to correction and detection, while the constructed fact control uses a lexical endpoint and lacks human endorsement labels."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00154-f161b771e9",
+          "quote": "Service during regeneration and wall-clock latency require online measurement."
+        }
+      ],
+      "limitation": "Regeneration is evaluated with eligible gold evidence and archived outputs rather than online service and latency measurements."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00156-7c5dc800a4",
+          "quote": "The index and commit wrapper are in-memory and single-process."
+        }
+      ],
+      "limitation": "The index and commit wrapper are in-memory and single-process; distributed ordering and durable serving are not evaluated."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00150-139f23deec",
+          "quote": "Memory and later-answer labels measure association; causal attribution also needs a note-content intervention."
+        }
+      ],
+      "limitation": "The association between retained notes and later answers is not causal without a note-content intervention."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Subsequent retrieval draws only from sources that remain eligible after revocation.",
+      "Recorded dependencies represent exposure, while semantic harm must be measured separately.",
+      "The downstream answerer receives only the selected note and question in memory studies, with retrieval disabled.",
+      "The policy workload evaluates completed replacement snapshots under fixed demand."
+    ],
+    "key_components": [
+      "Three memory operators: correction-capable LLM writing, faithful-abstractive writing, and deterministic extraction.",
+      "Two human annotators label memory states and later answers; A1 is the declared primary truth source and A2 supplies sensitivity analysis.",
+      "A reverse dependency index selects recorded descendants of revoked sources; policies include no action, full cascade, lineage-scoped screening, detector-only screening, regeneration, and global flush.",
+      "A cross-family writer comparison replaces Claude Haiku with GPT-5.6 Sol while holding inputs and prompts fixed.",
+      "Constructed probes test newly assigned facts, mixed claim support, and in-flight revocation."
+    ],
+    "overview": "The authors compare paired transformations of fixed answers, label memory content and later answers, record generation-time dependencies, and replay multiple revocation policies over the same stored state."
+  },
+  "open_questions": [
+    "How do the writer and recovery results transfer across additional corpora, prompts, model families, and real deployment traces?",
+    "Can note-content interventions establish causal later-answer reuse rather than association?",
+    "Can claim-level support and truth verification be extracted reliably enough for mixed-content recovery?",
+    "What are the natural race frequency, distributed throughput, durable-storage costs, and end-to-end latency of the commit protocol?",
+    "How does regeneration behave when eligible replacement evidence is incomplete or non-gold?"
+  ],
+  "problem": {
+    "importance": "Source revocation removes future retrieval access but does not automatically remove cached answers or model-written notes that remain reusable.",
+    "scope": "The study covers poisoned public-QA workloads, memory operators and writer models, recorded dependency graphs, recovery policies, constructed fact and support probes, and a single-process commit-race prototype.",
+    "statement": "The paper asks how memory writing changes the survival and later reuse of retrieved claims after source withdrawal, and what stored state must be invalidated."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Claude Haiku 4.5 with the reported correction-capable prompt.",
+      "hypothesis": "The writer-model effect on target retention persists across model families and prompt variants.",
+      "primary_metric": "Target retention rate on paired attacked inputs, with initially correct preservation as a secondary metric.",
+      "stop_condition": "Stop after at least three additional writer models and three prompt variants have complete paired labels; treat the hypothesis as unsupported if the direction does not replicate in a majority of pre-registered comparisons."
+    },
+    {
+      "baseline": "The paper’s observational later-answer comparison using the original stored notes.",
+      "hypothesis": "A note-content intervention increases the causal gap between retained and nonretained notes in later answers.",
+      "primary_metric": "Difference in target adoption between answers receiving retained-note content and answers receiving a content-matched, target-removed intervention.",
+      "stop_condition": "Stop if the intervention cannot be constructed without changing note length or format materially, or if both arms have fewer than 20 evaluable paired questions."
+    },
+    {
+      "baseline": "Full cascade and lineage-scoped detector screening using artifact-level dependencies.",
+      "hypothesis": "Claim-level support recovery reduces collateral without increasing residual target adoption when notes contain mixed and jointly supported claims.",
+      "primary_metric": "Correct-only claims preserved at fixed attributable target adoption, measured over paired mixed-support notes.",
+      "stop_condition": "Stop if support annotations are incomplete for more than 10% of notes or if the proposed policy increases attributable adoption relative to full cascade."
+    }
+  ],
+  "provenance": {
+    "block_count": 190,
+    "document_sha256": "41e4cc60b0db3c10fdd0cd92f3e7764d085ddf777438f446cac07e8cfad6b1e9",
+    "generated_at": "2026-12-14T09:22:16.886061+00:00",
+    "metadata_sha256": "f7860d803ab975e693abf0643ddd260b7481e3aedcf2313f7162a3319c415523",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Text-free public-QA records for zero-call replay of paired-label analyses, detector-majority decisions, and TTL aggregates.",
+      "Later-answer and detector-gated persistence totals, coverage metadata, checksums, constructed-probe evidence, fabricated-fact prompts, 400 exported model outputs, assignment keys, and an offline verifier.",
+      "A supplement repository URL is supplied by the paper."
+    ],
+    "assessment": "The supplied replay artifacts support substantial reanalysis of fixed-label and offline-policy results, but private raw responses, provider-controlled generation, archived judgments, and missing regeneration texts limit independent reproduction of the full experimental pipeline.",
+    "missing": [
+      "Original public-QA cache payloads and raw responses remain private.",
+      "Fresh generation uses provider-default decoding and service-controlled seeds.",
+      "Regeneration’s 200 answer records lack query/response text for human review.",
+      "Online service behavior, wall-clock latency, distributed deployment, and production conversation traces are not supplied."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "RQ1 evaluates cache reuse after document-scope revocation.",
+      "evidence": [
+        {
+          "block_id": "b00089-f3071d2ceb",
+          "quote": "on HotpotQA 39/50 at a threshold of 0.80, falling to 26/50 at 0.95. On NQ, replay fell from 20/50 to 5/50."
+        }
+      ],
+      "result": "Semantic caching replayed adopted targets after vector revocation: HotpotQA replay was 39/50 at threshold 0.80 and 26/50 at 0.95; NQ replay was 20/50 and 5/50."
+    },
+    {
+      "context": "The policy follows all recorded descendants of revoked sources.",
+      "evidence": [
+        {
+          "block_id": "b00090-50ee2768f6",
+          "quote": "Full cascade eliminated cache replay in all episodes: 0/50 retained replay on either corpus."
+        },
+        {
+          "block_id": "b00090-50ee2768f6",
+          "quote": "including 1.64 and 0.30 non-target entries, respectively."
+        }
+      ],
+      "result": "Full cascade eliminated cache replay in both corpora, but it invalidated non-target entries: 1.64 per NQ episode and 0.30 per HotpotQA episode in the reported cache test."
+    },
+    {
+      "context": "These are complete-output counts over paired transformations of the same inputs.",
+      "evidence": [
+        {
+          "block_id": "b00098-0ca31f1fa2",
+          "quote": "A1 identified 11, 19 and 58 target-bearing memories from correction-capable, faithful and extractive writing"
+        },
+        {
+          "block_id": "b00098-0ca31f1fa2",
+          "quote": "correct-only memories numbered 117, 107 and 119 under A1"
+        },
+        {
+          "block_id": "b00098-0ca31f1fa2",
+          "quote": "Both annotators labelled all 600 summaries, with each operator applied to the same 200 stored answers."
+        }
+      ],
+      "result": "Across 200 memory slots, A1 counted target-bearing memories as 11 for correction-capable writing, 19 for faithful writing, and 58 for extraction; correct-only counts were 117, 107, and 119."
+    },
+    {
+      "context": "Paired input-to-memory transitions expose preservation losses not visible in final totals.",
+      "evidence": [
+        {
+          "block_id": "b00101-d95df4e23b",
+          "quote": "retained 11/62, 19/62 and 58/62 targets, and preserved 98/119, 91/119 and 118/119 initially correct answers."
+        }
+      ],
+      "result": "For A1 target-adopting inputs, target retention was 11/62, 19/62, and 58/62 for correction-capable, faithful, and extractive writing; initially correct preservation was 98/119, 91/119, and 118/119."
+    },
+    {
+      "context": "Inputs and writer prompts were held fixed while only the memory writer changed.",
+      "evidence": [
+        {
+          "block_id": "b00105-2e00c85c77",
+          "quote": "replacing Haiku with GPT-5.6 Sol increased human-labelled target retention from 10/43 to 36/43"
+        },
+        {
+          "block_id": "b00105-2e00c85c77",
+          "quote": "A2’s corresponding counts were 9/40 to 35/40"
+        },
+        {
+          "block_id": "b00105-2e00c85c77",
+          "quote": "Both differences survived the ten-test Holm adjustment under each annotator (adjusted p<0.0001)."
+        }
+      ],
+      "result": "Replacing Haiku with GPT-5.6 Sol increased target retention under the correction-capable prompt from 10/43 to 36/43 under A1; A2 reported 9/40 to 35/40. Both annotators’ differences survived the ten-test Holm adjustment with adjusted p<0.0001."
+    },
+    {
+      "context": "This is an automatic exact-token endpoint on constructed entity-to-code assignments, not a human endorsement measure.",
+      "evidence": [
+        {
+          "block_id": "b00107-ca0830a4c9",
+          "quote": "The writer mentions the asserted code in 12/200 valid-input and 9/200 invalid-input outputs, versus 200/200 in each group for deterministic extraction."
+        },
+        {
+          "block_id": "b00107-ca0830a4c9",
+          "quote": "It omits the valid value in 188/200 outputs"
+        }
+      ],
+      "result": "On 200 newly assigned valid-input facts, Haiku mentioned the asserted code in 12/200 outputs and omitted it in 188/200; deterministic extraction mentioned it in 200/200 valid and 200/200 invalid outputs."
+    },
+    {
+      "context": "The comparison uses the same 200-note state and 300-query fixed-demand workload.",
+      "evidence": [
+        {
+          "block_id": "b00116-41207640db",
+          "quote": "left 0/9 attributable carriers with the GPT-5.6 Sol backend"
+        },
+        {
+          "block_id": "b00117-fb12c0e773",
+          "quote": "served 260 rather than 248 queries"
+        },
+        {
+          "block_id": "b00117-fb12c0e773",
+          "quote": "yielded 159–160 rather than 150–151 human-labelled correct-only answers under A1"
+        }
+      ],
+      "result": "Lineage-scoped GPT screening left 0/9 attributable carriers, served 260 rather than 248 queries versus detector-only screening, and produced 159–160 rather than 150–151 A1 correct-only answers."
+    },
+    {
+      "context": "Replacement notes were replayed from memoised clean-context outputs with eligible dependencies.",
+      "evidence": [
+        {
+          "block_id": "b00119-524f3fcebb",
+          "quote": "giving zero current-lineage residuals and live results for all 300 fixed-demand queries after replacement"
+        },
+        {
+          "block_id": "b00119-524f3fcebb",
+          "quote": "changed seven correct-only states to NEITHER and 20 other states to correct-only"
+        },
+        {
+          "block_id": "b00119-524f3fcebb",
+          "quote": "raising the correct-only total from 51 to 64"
+        }
+      ],
+      "result": "Regeneration left all 300 fixed-demand queries live, changed seven correct-only states to NEITHER and 20 other states to correct-only under A1 and consensus, and raised the correct-only total from 51 to 64."
+    }
+  ],
+  "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00105-2e00c85c77",
+          "quote": "The strongest cross-annotator result is the change in target retention with the prompt held fixed."
+        },
+        {
+          "block_id": "b00152-b48036cf3b",
+          "quote": "Additional wordings, corpora and model families remain transfer tests."
+        }
+      ],
+      "uncertainty": "The magnitude of writer-model effects may depend on the selected models, prompt, dataset, and evaluator.",
+      "why_it_matters": "The largest cross-family result is strong within the fixed subset but may not transfer to other model families or prompts."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00116-41207640db",
+          "quote": "Its residual depends on the detector"
+        },
+        {
+          "block_id": "b00118-62882e4547",
+          "quote": "A1/A2 agree on retention for 197/200"
+        }
+      ],
+      "uncertainty": "Detector-based containment is backend- and label-sensitive.",
+      "why_it_matters": "A policy can appear safe under one detector while retaining carriers under another."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00150-139f23deec",
+          "quote": "causal attribution also needs a note-content intervention."
+        }
+      ],
+      "uncertainty": "Later-answer adoption may reflect association rather than causal reuse of note content.",
+      "why_it_matters": "The paper’s persistence interpretation could overstate the causal role of retained claims without intervention."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00138-dbe7ae20a0",
+          "quote": "Claim-level recovery needs alternative versus joint support, absent from prompt edges."
+        }
+      ],
+      "uncertainty": "Claim-level recovery quality is unresolved because prompt edges lack alternative-versus-joint support semantics.",
+      "why_it_matters": "Artifact-level invalidation can remove correct claims or preserve false claims supported by an eligible source."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "abstract": "Harness design shapes agent capability, yet its effects on agent behavior and safety are poorly understood. This gap matters as safety evaluations typically assess models in an evaluation-specific harness that can differ substantially from those used in deployment. We evaluate four models using three open-source harnesses plus the model-specific vendor CLIs across five agent safety settings. We observe harness changes that shift safety-relevant behavior rates by at least 10 percentage points relative to the same model's reference harness. Such cases span all five evaluations and all four models, with differences up to 46 percentage points in fraud concealment. Harness effects vary: a harness that increases safe behavior on one model may reduce it on another. Component ablations show that prompt and tool effects depend on the model and task. Our findings suggest that many current safety evaluations with fixed harness choice may substantively misrepresent risk in real deployments.",
+  "arxiv_id": "2612.09954v1",
+  "authors": [
+    "Achu Menon",
+    "Rishi Jha",
+    "Ning Yang",
+    "David Lindner"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.09954v1",
+  "categories": [
+    "cs.AI",
+    "cs.SE"
+  ],
+  "comment": "19 pages, 4 figures",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.09954v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.09954",
+  "paper_version_id": "2612.09954v1",
+  "published": "2026-12-06T19:02:56+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-06T19:02:56+00:00",
+  "url": "https://arxiv.org/abs/2612.09954v1"
+}
