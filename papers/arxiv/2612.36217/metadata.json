@@ -1,0 +1,38 @@
+{
+  "abstract": "AI coworkers in a team's chat channels need one shared memory for many people over many months. The hard problem for that memory is conflict, not recall. A new fact on one topic can silently invalidate an older judgment on another, and two people can disagree. We present BeliefGraph, a memory layer that detects such cross-topic conflicts when a fact is written, independent of any query, and settles them under a contract, a rule file that each team writes. For one person the newest statement wins. Across people, both statements stay until a person decides, or a named owner of the topic wins. A language-model agent compares each new fact with facts on linked wiki pages, and deterministic code retires the losing fact and records the decision. On a corporate-finance benchmark with planted cross-topic conflicts, we score detection, resolution, serving, and answering separately, so a correct answer cannot hide an unrepaired memory. In the single-person setting, BeliefGraph detects 30 of 30 planted conflicts on the development set, durably repairs 27 of 30, and serves the corrected value without the outdated one in 26 of 30. On the comparison set it answers 28 of 30 contested questions correctly (93.3%) and recalls 89 of 90 ordinary facts (98.9%). The four compared memory systems either leave both values active or lose ordinary recall. BeliefGraph scores 164 of 199 (82%) on a public long-conversation benchmark. On a second benchmark of 20 two-person conflicts, it answers 20 of 20 questions correctly when a person decides and 19 of 20 when the topic owner decides, and it retires no fact without a recorded decision.",
+  "arxiv_id": "2612.36217v1",
+  "authors": [
+    "Jianhong Xin",
+    "Jake Schulte",
+    "Vinod Durairaj",
+    "Gary Chen",
+    "Rajeev Ranjan",
+    "Terry Ding",
+    "Juan Pablo De la Cruz Weinstein"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.36217v1",
+  "categories": [
+    "cs.CL",
+    "cs.AI"
+  ],
+  "comment": "17 pages, 4 figures, 6 tables",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.36217v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.36217",
+  "paper_version_id": "2612.36217v1",
+  "published": "2026-12-22T03:38:35+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-22T03:38:35+00:00",
+  "url": "https://arxiv.org/abs/2612.36217v1"
+}

@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping",
+      "title": "Embedding-free topic discovery in Google Shopping"
+    },
+    {
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "title": "Bringing real-time security oversight to AI agents"
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3"
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research"
+    },
+    {
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "title": "How we built Intelligent UI in ChatGPT"
+    },
+    {
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens"
+    },
+    {
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch"
+    },
+    {
+      "url": "https://huggingface.co/blog/smolswarm",
+      "title": "SmolSwarm: learning to collaborate through self-distillation"
+    },
+    {
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
+    },
+    {
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere."
+    },
+    {
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "title": "Gemini Decision 2: A frontier decision model"
+    },
+    {
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "title": "How Meesho lets AI clear low-risk pull requests"
+    },
+    {
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "title": "Preserving human understanding in the age of superintelligence"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/a-better-harness-can-unlock-smaller-models",
+      "title": "A Better Harness Can Unlock Smaller Models"
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents"
+    },
+    {
+      "url": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har",
+      "title": "Introducing Oppi: A Pi plugin optimized for the harness leaderboard"
+    },
+    {
+      "url": "https://huggingface.co/blog/adaptionlabs/automated-data-quality-control-agentic-checklist",
+      "title": "Automated Data Quality Control With Agentic Checklists"
+    }
+  ]
+}

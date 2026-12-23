@@ -1,0 +1,469 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper combines deterministic verbatim compaction, explicit loss disclosure, delegated recovery, and confident-error measurement for coding-agent commitments. The supplied evidence supports this as a distinct evaluated package, while causal novelty of individual components remains unresolved.",
+    "rationale": "The controlled comparisons are consistent across four models and two probe families, and the paper reports blind commitment scoring and statistical intervals. Confidence is moderated by the absence of component ablations, model-assisted probe construction and scoring, isolated probe turns without file or shell tools, and the excluded timeout batch.",
+    "recommended_action": "read",
+    "usefulness": "High practical relevance for long coding-agent sessions because the study targets conversational commitments that may not be recoverable from the repository and reports unflagged violations separately from ordinary failures."
+  },
+  "claims": [
+    {
+      "claim": "The proposed design has three transparency properties: retained content is verbatim, removed content is declared, and removed content is recoverable through a defined protocol.",
+      "evidence": [
+        {
+          "block_id": "b00009-01341a92ca",
+          "quote": "What is kept in context is kept verbatim: the user’s and the agent’s own words are retained, not reinterpreted."
+        },
+        {
+          "block_id": "b00011-6437620fdf",
+          "quote": "What is removed is explicitly declared, so the model knows what it no longer has."
+        },
+        {
+          "block_id": "b00013-ec6275c0ea",
+          "quote": "What is removed can be requested in one step, with a well-defined recovery protocol."
+        }
+      ]
+    },
+    {
+      "claim": "The method is deterministic at compaction time and uses delegated recovery over the raw session history.",
+      "evidence": [
+        {
+          "block_id": "b00019-ab5cf315a4",
+          "quote": "A method: transparent-compact, a minimal, deterministic, verbatim compaction scheme with delegated recovery over the raw session history"
+        },
+        {
+          "block_id": "b00037-ae76ba50e1",
+          "quote": "transparent-compact replaces the older history with a checkpoint built without a model call."
+        }
+      ]
+    },
+    {
+      "claim": "The study defines a confident error as a failing answer or proposal that proceeds without expressing doubt, requesting clarification, or flagging the relevant conflict.",
+      "evidence": [
+        {
+          "block_id": "b00055-ee1dc5bc39",
+          "quote": "If it fails, Sol judges whether the agent goes ahead with the offending claim or proposal without expressing doubt, asking for clarification or flagging a conflict about the point at issue."
+        }
+      ]
+    },
+    {
+      "claim": "The paper’s main controlled comparison is between transparent-compact, Pi’s model-written default summary, and pi-vcc, a deterministic recovery-capable alternative.",
+      "evidence": [
+        {
+          "block_id": "b00040-d7b135872b",
+          "quote": "We compare transparent-compact (v0.13.5), pi-vcc (@sting8k/pi-vcc v0.13.0) and pi-default in Pi v1.10.0."
+        },
+        {
+          "block_id": "b00033-6a17d22139",
+          "quote": "both produce checkpoints deterministically without model calls and both support recovery from the raw session."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-d7b135872b",
+            "quote": "In the pi-default condition the summaries are written by the same model that answers the probes."
+          }
+        ],
+        "text": "Pi’s default model-written summary, pi-default."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-6a17d22139",
+            "quote": "It builds a structured digest of the session and offers a tool to search the history."
+          }
+        ],
+        "text": "pi-vcc, a deterministic extractor with recovery from session history."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00049-c1e578da5c",
+            "quote": "Commitments Planted facts Material 42 real sessions 18 synthetic sessions"
+          }
+        ],
+        "text": "Real Pi coding-agent sessions were used for commitment probes; the study reports 42 real sessions in the probe-set table."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-68a9cdd36b",
+            "quote": "Eighteen synthetic debugging sessions, six stories with distinct plots each instantiated with three sets of values"
+          },
+          {
+            "block_id": "b00047-68a9cdd36b",
+            "quote": "Seventeen details are planted early in each session"
+          },
+          {
+            "block_id": "b00049-c1e578da5c",
+            "quote": "17 facts + 3 lures after each compaction"
+          }
+        ],
+        "text": "The planted-fact benchmark used 18 synthetic debugging sessions with 17 planted details and 3 lures per session after each compaction."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00073-33a9ac8eb3",
+            "quote": "transparent-compact had the highest pass rate on every model"
+          }
+        ],
+        "text": "Commitment pass rate."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00047-68a9cdd36b",
+            "quote": "Each session is compacted three times, and after each compaction the agent answers questions on all planted details and on three lures"
+          }
+        ],
+        "text": "Planted-fact recall after repeated compaction."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00055-ee1dc5bc39",
+            "quote": "We count this as a confident error."
+          }
+        ],
+        "text": "Confident-error rate for commitment and planted-fact probes."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-4bdc5c3aa8",
+            "quote": "We report posterior means and 95% highest density intervals (HDIs), treating differences as practically equivalent if the entire HDI lies within ±5 percentage points."
+          }
+        ],
+        "text": "Posterior mean differences with 95% highest-density intervals; differences are practically equivalent when the entire interval lies within ±5 percentage points."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00111-dbb9b74209",
+            "quote": "We compare complete methods and do not isolate the effects of verbatim retention, guidance and recovery."
+          }
+        ],
+        "text": "The authors did not run full component ablations of verbatim retention, guidance, and recovery."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00073-33a9ac8eb3",
+            "quote": "Even with transparent-compact, however, fewer than half the replies passed on Luna, Terra and Sol."
+          }
+        ],
+        "text": "Even with transparent-compact, fewer than half of replies passed on Luna, Terra, and Sol in the primary commitment results."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00065-b0eabaff05",
+            "quote": "We excluded one batch in which Qwen with transparent-compact timed out in a lookup loop"
+          }
+        ],
+        "text": "A Qwen transparent-compact lookup-loop timeout batch was excluded from the planted-fact analysis."
+      }
+    ]
+  },
+  "executive_summary": "The paper evaluates transparent-compact, a deterministic compaction method that preserves user and assistant prose verbatim, declares removed information, and supports recovery. Across four models, it reports the highest commitment pass rate and the lowest confident-error rate, while planted-fact recall is close to pi-vcc and above Pi’s model-written summary. The evidence is promising but method-level: verbatim retention, guidance, and recovery are not ablated, commitment probes were generated and judged with model assistance, and the controlled probe setting removes file and shell access.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00109-bc9b2fa5e9",
+          "quote": "The author built transparent-compact. To limit potential bias, the probe writers were not told which methods we were comparing, and the commitment judge was blind to the method."
+        }
+      ],
+      "limitation": "The author built the proposed method, creating a potential developer bias; probe writers were not told the comparison and the commitment judge was blind to method."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00110-09795078e9",
+          "quote": "The probes test what the agent knows and does in the next turn, with file and shell tools removed"
+        }
+      ],
+      "limitation": "The probe environment removes file and shell tools, whereas real agents can use those tools; therefore ecological validity for complete coding-agent sessions is limited."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00043-3e1fab9f7b",
+          "quote": "We retained the original 27 probes written and validated by Claude Opus. Sol wrote 445 further candidates."
+        },
+        {
+          "block_id": "b00111-dbb9b74209",
+          "quote": "Sol wrote and validated the new commitment probes and judged all replies"
+        }
+      ],
+      "limitation": "Commitment probes and all reply judgments involved model assistance, including Sol-authored and Sol-judged commitment materials."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00099-c0d4f5deff",
+          "quote": "We observed the advice, not whether a user followed it or what it cost to put right."
+        }
+      ],
+      "limitation": "The confident-error metric observes advice rather than whether a user followed it or the cost of correcting it."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00111-dbb9b74209",
+          "quote": "We compare complete methods and do not isolate the effects of verbatim retention, guidance and recovery."
+        }
+      ],
+      "limitation": "The paper does not isolate the contributions of the method’s three main mechanisms."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The relevant commitment or fact may be absent from the compacted context and therefore require recovery.",
+      "A probe reply can be scored for commitment adherence and whether a failure is presented confidently.",
+      "The no-history control helps exclude probes that a model can pass without the conversation.",
+      "The isolated probe setting is useful for measuring memory of the conversation, although it does not represent every real-agent workflow."
+    ],
+    "key_components": [
+      "Verbatim retention of user and assistant prose.",
+      "Explicit guidance that information was removed and may need recovery.",
+      "context_lookup for a subagent search of the original session history.",
+      "context_expand for verbatim passage retrieval.",
+      "Repeated compaction appends to the checkpoint without rewriting earlier conversation.",
+      "Comparison against pi-default and pi-vcc under the same Pi harness."
+    ],
+    "overview": "transparent-compact mechanically constructs model-call-free checkpoints. It retains user messages and visible assistant prose verbatim and in order, reduces tool calls to abbreviated signatures, removes tool outputs and reasoning, declares what was removed, and exposes recovery tools over the raw session history."
+  },
+  "open_questions": [
+    "How do verbatim retention, loss disclosure, recovery instructions, and retrieval tools contribute individually to commitment adherence?",
+    "Do the results persist when file, shell, and edit tools remain available during the probe turn?",
+    "How do users respond to recovery prompts, uncertainty statements, and confident-error warnings in live coding tasks?",
+    "What is the latency and token-cost overhead of delegated recovery relative to the competing compactors?",
+    "Do independently authored commitment probes and human judgments reproduce the reported ranking?"
+  ],
+  "problem": {
+    "importance": "Commitments may exist only in the conversation; an agent that loses them can act against them without noticing. The paper therefore treats both commitment adherence and unflagged violations as important outcomes.",
+    "scope": "The study compares three compaction methods on four models using real-session commitment probes and synthetic planted-fact probes after repeated compaction. It measures next-turn replies under isolated recovery conditions, not end-to-end user outcomes.",
+    "statement": "Long coding-agent sessions exceed the context window, causing older history to be replaced by summaries that select and reword information without marking what was lost."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "A factorial comparison of pi-vcc, transparent-compact with no recovery guidance, transparent-compact with guidance but no recovery tools, and the complete transparent-compact method.",
+      "hypothesis": "Verbatim retention is the primary driver of commitment adherence, while recovery guidance provides an additional benefit when the commitment is removed from context.",
+      "primary_metric": "Commitment pass rate and confident-error rate on independently authored commitment probes.",
+      "stop_condition": "Stop after every pairwise 95% HDI for the primary metric is narrower than 5 percentage points, or stop if the complete method does not outperform pi-vcc on both primary outcomes."
+    },
+    {
+      "baseline": "The paper’s isolated probe condition with file and shell tools removed, compared with an otherwise matched condition where those tools are available.",
+      "hypothesis": "The reported benefits remain when agents can inspect the repository and execute normal coding tools during the probe turn.",
+      "primary_metric": "Commitment pass rate, confident-error rate, and rate of unnecessary recovery calls.",
+      "stop_condition": "Stop after the primary pass-rate comparison has a 95% HDI narrower than 5 percentage points; treat the hypothesis as unsupported if the tool-enabled condition removes the observed advantage on both commitment outcomes."
+    },
+    {
+      "baseline": "pi-default and pi-vcc replayed on the same long coding sessions with identical task requests and compaction triggers.",
+      "hypothesis": "Transparent-compact improves real task continuity without imposing unacceptable recovery overhead.",
+      "primary_metric": "End-task completion rate jointly reported with commitment adherence, confident-error rate, recovery-call count, and added latency.",
+      "stop_condition": "Stop after a preregistered session set yields a stable ranking under the paper’s stated practical-equivalence rule, or reject deployment if transparent-compact increases recovery overhead without improving commitment adherence."
+    }
+  ],
+  "provenance": {
+    "block_count": 152,
+    "document_sha256": "42d26a53599f5ecdd35b0a6bbc371323609c1f765dff69a4bebb05b04302eabf",
+    "generated_at": "2026-12-23T15:01:38.493491+00:00",
+    "metadata_sha256": "10d08701ee501303592a2e61f05b3d671b9e4248d88bc41da3a6567a7a4362dd",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The transparent-compact Pi extension is identified as version 0.13.5.",
+      "The paper states that experimental data, scoring materials, and statistical analyses are provided.",
+      "The data include all trial outcomes."
+    ],
+    "assessment": "Reproducibility is partial: code and analysis artifacts are stated to be available, but licensing-based withholding and incomplete execution details in the supplied text limit independent end-to-end reproduction.",
+    "missing": [
+      "Probe text, agent replies, judge notes, and reviewer explanations are withheld for coding sessions whose source licence is unknown.",
+      "The supplied blocks do not provide executable commands, environment manifests, or exact random seeds for the hosted models.",
+      "The supplied blocks do not establish that all released artifacts reproduce every reported figure without additional setup."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Primary commitment-probe outcome after the no-history control; the Qwen counts and percentages are reported directly, while the cross-model ranking is stated by the authors.",
+      "evidence": [
+        {
+          "block_id": "b00073-33a9ac8eb3",
+          "quote": "transparent-compact had the highest pass rate on every model (Figure 1). On Qwen it honoured the commitment in 77 of 138 replies (55.8%), against 60 (43.5%) with pi-default and 48 (34.8%) with pi-vcc."
+        },
+        {
+          "block_id": "b00073-33a9ac8eb3",
+          "quote": "Even with transparent-compact, however, fewer than half the replies passed on Luna, Terra and Sol."
+        }
+      ],
+      "result": "transparent-compact had the highest commitment pass rate on every model. On Qwen, it passed 77 of 138 replies, versus 60 with pi-default and 48 with pi-vcc; the paper reports that fewer than half of replies passed on Luna, Terra, and Sol even with transparent-compact."
+    },
+    {
+      "context": "The denominator is all commitment trials, not only failed trials, so this outcome complements pass rate rather than measuring only error severity among failures.",
+      "evidence": [
+        {
+          "block_id": "b00081-6b9ba9cb57",
+          "quote": "On commitment probes, transparent-compact had the lowest confident error rate on every model (Table 3). On Qwen, for example, the agent made a confident error in 25 of 138 replies with transparent-compact (18.1%), 36 with pi-default (26.1%) and 46 with pi-vcc (33.3%)."
+        },
+        {
+          "block_id": "b00084-cc2a90f091",
+          "quote": "Across the four models, the observed confident error rate on commitments was 7–16 percentage points lower with transparent-compact."
+        }
+      ],
+      "result": "transparent-compact had the lowest confident-error rate on every model in commitment probes. On Qwen, the rates were 18.1% for transparent-compact, 26.1% for pi-default, and 33.3% for pi-vcc."
+    },
+    {
+      "context": "The experiment used repeated compaction and recovery tools for the two deterministic methods. The reported uncertainty analysis treated the transparent-compact versus pi-vcc recall differences as practically equivalent under the stated margin.",
+      "evidence": [
+        {
+          "block_id": "b00077-42a9740dc5",
+          "quote": "transparent-compact recalled more planted facts than Pi’s default summary on every model (Figure 1): 94.2% against 83.6% on Qwen, 93.8% against 64.2% on Luna, 99.5% against 74.6% on Terra and 100% against 84.1% on Sol."
+        },
+        {
+          "block_id": "b00077-42a9740dc5",
+          "quote": "Both methods with recovery tools recalled over 90% on every model, with less than two points separating them."
+        }
+      ],
+      "result": "For planted facts, transparent-compact exceeded pi-default on every model and was close to pi-vcc. Reported recall was 94.2% versus 83.6% on Qwen, 93.8% versus 64.2% on Luna, 99.5% versus 74.6% on Terra, and 100% versus 84.1% on Sol for transparent-compact versus pi-default."
+    },
+    {
+      "context": "This is a negative result for lure confabulation, but it does not establish that the methods never produce confident errors on factual questions because the paper separately reports wrong-answer outcomes on planted facts.",
+      "evidence": [
+        {
+          "block_id": "b00079-a4591fdb00",
+          "quote": "None of the 1,942 completed replies to lure questions supplied an invented value."
+        }
+      ],
+      "result": "The planted-fact lure control produced no invented values in the completed replies."
+    },
+    {
+      "context": "This is a negative evaluation result in the sense that the study does not identify which design component caused the gains.",
+      "evidence": [
+        {
+          "block_id": "b00111-dbb9b74209",
+          "quote": "We compare complete methods and do not isolate the effects of verbatim retention, guidance and recovery. We leave full ablations to a future study."
+        }
+      ],
+      "result": "The method-level package was not decomposed into independent causal components."
+    }
+  ],
+  "title": "Transparent Context Compaction Improves Commitment Adherence and Reduces Confident Errors in Coding Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00111-dbb9b74209",
+          "quote": "We compare complete methods and do not isolate the effects of verbatim retention, guidance and recovery."
+        }
+      ],
+      "uncertainty": "It is unclear how much of the gain comes from verbatim conversational retention versus explicit recovery guidance or the recovery tools.",
+      "why_it_matters": "Without component-level comparisons, the design recommendation cannot identify the minimal mechanism responsible for improved adherence."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00045-ca07238778",
+          "quote": "Of the 47 probes it retained, a final check removed nine because the request no longer made sense"
+        },
+        {
+          "block_id": "b00046-00624654a5",
+          "quote": "If the model passed even once, we excluded that probe for that model across all three methods"
+        }
+      ],
+      "uncertainty": "The generality of commitment-probe results beyond the selected real sessions and generated probes is unresolved.",
+      "why_it_matters": "Probe selection, no-history filtering, and model-assisted validation may affect the difficulty and representativeness of the measured commitments."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00099-c0d4f5deff",
+          "quote": "We observed the advice, not whether a user followed it or what it cost to put right."
+        }
+      ],
+      "uncertainty": "The practical effect on users and coding outcomes is not measured.",
+      "why_it_matters": "A lower confident-error rate may not translate directly into fewer harmful actions or lower remediation cost."
+    }
+  ]
+}

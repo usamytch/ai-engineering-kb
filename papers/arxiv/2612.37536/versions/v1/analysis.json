@@ -1,0 +1,566 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The strongest contribution is the explicit separation of a dedicated structured memory writer from the rest of the memory system, combined with sequential QA-oriented and length-oriented RL checkpoints and an offline prompt-controlled unification study.",
+    "rationale": "The paper reports coherent controlled comparisons, public-benchmark transfer, and a measurable storage-quality trade-off. Confidence is limited by unreleased artifacts, private development data, system-level metrics, post-selection public evaluation, and incomplete evidence for deployment robustness.",
+    "recommended_action": "watch",
+    "usefulness": "Potentially high for systems that need controllable memory cost and traceable records. The fixed downstream evaluation and explicit storage-quality trade-off are useful for deployment-oriented decision making, but usefulness outside the reported harness remains unverified."
+  },
+  "claims": [
+    {
+      "claim": "The paper frames memory writing as structured selection and representation for future retrieval, rather than simple summarization or reformatting.",
+      "evidence": [
+        {
+          "block_id": "b00120-46859f1a4e",
+          "quote": "Therefore, memory writing requires information selection and structured representation under a long-horizon downstream objective, rather than simple text compression or reformatting."
+        }
+      ]
+    },
+    {
+      "claim": "The method uses a five-field protocol to encode semantic category, subject, relation, factual text, and provenance.",
+      "evidence": [
+        {
+          "block_id": "b00147-6c8f647f08",
+          "quote": "therefore organizes each memory with five fields: bucket\\_type , subject\\_key , predicate\\_key , text , and source\\_ids ."
+        },
+        {
+          "block_id": "b00148-cc63bcac77",
+          "quote": "source\\_ids : Links the memory to its original evidence for traceability and verification."
+        }
+      ]
+    },
+    {
+      "claim": "The training procedure is sequential: SFT establishes structured writing, Quality Writer is trained with a QA-emphasized GRPO phase, and Efficient Writer continues with stronger length emphasis.",
+      "evidence": [
+        {
+          "block_id": "b00123-924558f1b5",
+          "quote": "The quality-oriented Quality Writer ( ) is initialized from the resulting SFT checkpoint and trained using Group Relative Policy Optimization (GRPO)."
+        },
+        {
+          "block_id": "b00123-924558f1b5",
+          "quote": "The efficiency-oriented Efficient Writer ( ) is then initialized from the Quality Writer checkpoint and further trained using GRPO."
+        },
+        {
+          "block_id": "b00175-fd7c82645e",
+          "quote": "In quality-oriented RL, the length penalty is relaxed so optimization prioritizes improving downstream QA utility"
+        },
+        {
+          "block_id": "b00175-fd7c82645e",
+          "quote": "in efficiency-oriented RL, the length penalty is strengthened to encourage concise memories"
+        }
+      ]
+    },
+    {
+      "claim": "The evaluation design fixes downstream components and uses a shared writing and retrieval configuration for the internal writer comparison.",
+      "evidence": [
+        {
+          "block_id": "b00079-48b78ec723",
+          "quote": "All writers evaluated on , including the , the Quality Writer, the Efficient Writer, and the base model, share the same segmentation budget, writing protocol, transactional writes, and Search configuration"
+        },
+        {
+          "block_id": "b00082-1d24c72a62",
+          "quote": "within , fixing the Add and Search pipeline described in Section isolates differences among the , Quality Writer, Efficient Writer, and the base model to the writer itself."
+        }
+      ]
+    },
+    {
+      "claim": "The paper presents quality-efficiency unification as a separate offline exploration, not as part of the main two-model end-to-end result.",
+      "evidence": [
+        {
+          "block_id": "b00125-3b44ee0ac4",
+          "quote": "We report these findings as internal offline exploration, separately from the main two-model training and end-to-end evaluation results."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00070-788e80c2f7",
+            "quote": "we evaluate three model variants---the obtained by supervised fine-tuning, the quality-oriented Quality Writer, and the efficiency-oriented Efficient Writer---and include the untrained base model"
+          }
+        ],
+        "text": "Within the fixed harness: the SFT checkpoint, the untrained base model, Quality Writer, and Efficient Writer."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-e80731675a",
+            "quote": "The compared external baselines include Hy-Memory hymemory_2026 , MemOS memos_2025 , EverMemOS evermemos_2026 , Supermemory supermemory_2026 , Mem0 mem0_2025 , and OpenBear AI openbear_2026 ."
+          }
+        ],
+        "text": "External systems: Hy-Memory, MemOS, EverMemOS, Supermemory, Mem0, and OpenBear AI."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00110-0cb6623727",
+            "quote": "Quality Writer is the Quality teacher, and Efficient Writer is the Efficient teacher."
+          }
+        ],
+        "text": "For unification, Quality Writer and Efficient Writer are frozen teachers."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00066-c0bc80ea6f",
+            "quote": "comprises seven primary capability families and 25 primary subcategories"
+          },
+          {
+            "block_id": "b00124-2feb38aa19",
+            "quote": "a private development benchmark covering 31 sources and 7 capability families"
+          }
+        ],
+        "text": "Private development benchmark: 31 sources, seven capability families, and 25 primary subcategories."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-374a64c9d9",
+            "quote": "The public benchmarks cover long-term conversational memory (LoCoMo locomo_2024 , LoCoMo-Refined locomo_refined_2026 ), persona memory (PersonaMem-32K personamem_2025 , PersonaMem-v2-32K personamem_v2_2025 ), scenario and agent tasks (ScriptMem scriptmem_2026 , Travel, and Shop memoryarena_2026 ), and ultra-long context (BEAM-1M beam_2026 )."
+          }
+        ],
+        "text": "Public benchmarks: LoCoMo, LoCoMo-Refined, PersonaMem-32K, PersonaMem-v2-32K, ScriptMem, BEAM-1M, Travel, and Shop."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "LoCoMo Original & All 10 conversations and all questions & 1,986 questions"
+          },
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "LoCoMo-Refined & All questions in the full public release & 1,382 questions"
+          },
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "PersonaMem-v2-32K & All questions in the 32K version & 5,000 questions"
+          },
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "BEAM-1M & Full 1M split of BEAM & 35 conversations; 700 questions"
+          },
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "Travel & Full Group Travel Planning set in MemoryArena & 270 tasks"
+          },
+          {
+            "block_id": "b00023-67397ba3bc",
+            "quote": "Shop & Full Bundled Web Shopping set in MemoryArena & 150 tasks"
+          }
+        ],
+        "text": "Public testing specifications include 1,986 LoCoMo questions, 1,382 LoCoMo-Refined questions, 589 PersonaMem-32K questions, 5,000 PersonaMem-v2-32K questions, 457 ScriptMem questions, 700 BEAM-1M questions, 270 Travel tasks, and 150 Shop tasks."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00170-72266f60f4",
+            "quote": "three disjoint 200-question internal monitoring sets totaling 298 chunks and 600 questions"
+          }
+        ],
+        "text": "Offline RL monitoring uses three disjoint internal sets totaling 298 chunks and 600 questions."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00088-309f4139da",
+            "quote": "Scores are question-weighted and reported on a 0--100 scale."
+          }
+        ],
+        "text": "Private benchmark: question-weighted overall and seven capability-family scores on a 0--100 scale."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00084-84f339dab6",
+            "quote": "LoCoMo-Refined reports question-level accuracy judged by an LLM judge; PersonaMem-32K, PersonaMem-v2-32K, and ScriptMem all report exact-match accuracy"
+          },
+          {
+            "block_id": "b00084-84f339dab6",
+            "quote": "BEAM-1M reports the mean LLM-judge score in nugget evaluation; and MemoryArena Travel and Shop report soft Progress Score (sPS) and Task Progress Score (PS), respectively."
+          }
+        ],
+        "text": "Public metrics are benchmark-specific: LoCoMo official overall score, LoCoMo-Refined question-level accuracy, exact-match accuracy for PersonaMem-32K, PersonaMem-v2-32K, and ScriptMem, BEAM-1M mean LLM-judge score, and MemoryArena sPS or PS."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00184-b1c76130ab",
+            "quote": "Avg QA averages equally across the three sets, and Rel.\\ Storage sums valid serialized memory tokens across all 298 chunks"
+          }
+        ],
+        "text": "Offline quality-efficiency metrics are three-set equal-weighted QA and relative pooled serialized memory storage."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00114-985be74dad",
+            "quote": "Appending a mode instruction to Quality Writer without further training barely changes output length on the diagnostic split. Prompting alone therefore cannot control output length."
+          }
+        ],
+        "text": "Prompting Quality Writer with a mode instruction barely changes output length; prompting alone therefore fails to control output length."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00183-5948c89bbf",
+            "quote": "saving 52.1\\% of total storage while three-set QA declines by only 3.13 points"
+          }
+        ],
+        "text": "Efficient Writer sacrifices offline QA relative to Quality Writer while reducing storage."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00096-76bca21204",
+            "quote": "scores 5.19 and 6.85 points lower than Quality Writer in Multi-hop Reasoning and Temporal Sequence"
+          },
+          {
+            "block_id": "b00103-19efd3f35e",
+            "quote": "Efficient Writer scores 9.62 points lower than Quality Writer on ScriptMem"
+          }
+        ],
+        "text": "Efficient Writer is substantially lower than Quality Writer on some capabilities and public tasks."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00103-19efd3f35e",
+            "quote": "Because the base model already approaches or exceeds external baselines on BEAM-1M and Shop, optimizing the writer alone yields smaller marginal gains on these tasks."
+          }
+        ],
+        "text": "Writer-only optimization yields smaller marginal gains on BEAM-1M and Shop because the base model already approaches or exceeds external baselines there."
+      }
+    ]
+  },
+  "executive_summary": "The report proposes dedicated memory-writing models that convert interaction history into traceable five-field memories. Its main controlled comparison fixes the retrieval, answer, and judge components, isolating writer differences within a common harness. Quality Writer reaches the highest private-benchmark overall score, while Efficient Writer trades offline QA for substantially lower serialized storage. Quality Writer leads six of eight public benchmarks and Efficient Writer leads Travel and Shop. The evidence is promising but bounded: the benchmark is private, model weights and engineering components are unreleased, conclusions are system-level, and the add-only writer does not handle updates, conflicts, deduplication, or deletion. The single-model quality/efficiency unification is offline evidence rather than deployment validation.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00132-98c1786c1f",
+          "quote": "It does not directly read existing memories or perform deduplication, conflict resolution, version updates, or deletion."
+        }
+      ],
+      "limitation": "The writer is add-only and does not read existing memories or directly perform deduplication, conflict resolution, version updates, or deletion."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00134-83a3d779dd",
+          "quote": "Sampled reviews cannot rule out these errors."
+        },
+        {
+          "block_id": "b00134-83a3d779dd",
+          "quote": "Coverage of the current domains, material forms, and task instructions does not guarantee consistent effectiveness in unseen domains or under different writing protocols."
+        }
+      ],
+      "limitation": "Annotation errors and domain or protocol shift may reduce generalization."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00136-09cf684243",
+          "quote": "the resulting scores remain system-level measurements of writing, retrieval, answering, and judging rather than isolated measurements of writer-generated text."
+        },
+        {
+          "block_id": "b00136-09cf684243",
+          "quote": "Differences between models may change when retrieval strategies, answer models, or scoring models are replaced."
+        }
+      ],
+      "limitation": "Fixed downstream components make the comparisons controlled but limit the scope of conclusions; the scores remain system-level measurements."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00138-6c5598458d",
+          "quote": "two independent checkpoints require additional weight management and request routing in real services."
+        }
+      ],
+      "limitation": "The two-model deployment requires additional weight management and request routing."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00065-3af6b87df8",
+          "quote": "Its scores should be interpreted as development-benchmark results. Public-benchmark evaluation is conducted after model selection."
+        }
+      ],
+      "limitation": "The private benchmark is used for model development and selection, and public evaluation occurs afterward, creating a model-selection scope concern."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "Downstream QA, answer-model judgments, and output length are useful proxies for memory-writing utility and cost.",
+      "Holding the retriever, answer model, judge, data splits, and task checkpoints fixed makes within-harness differences primarily attributable to the writer.",
+      "The private benchmark is suitable for development and model selection, while public evaluation after selection provides external evidence.",
+      "The reported offline and end-to-end metrics are interpreted within each benchmark; heterogeneous benchmark scores are not aggregated."
+    ],
+    "key_components": [
+      "A unified five-field memory record containing bucket_type, subject_key, predicate_key, text, and source_ids.",
+      "A content-driven multi-route corpus spanning finance, healthcare, companion interactions, office tasks, fiction, dialogues, documents, and narratives.",
+      "History-aware context windows with source standardization, screening, segmentation, structured targets, empty targets, and quality checks.",
+      "Full-parameter SFT followed by quality-oriented and efficiency-oriented GRPO phases.",
+      "A controlled end-to-end pipeline: memory writing, evidence retrieval, answer generation, and judging.",
+      "Directional DPO followed by dual-teacher offline distillation for prompt-based switching between Quality and Efficient modes."
+    ],
+    "overview": "MemoraX W1 uses full-parameter supervised fine-tuning to establish structured writing, followed by two sequential GRPO phases with a shared reward combining downstream QA and a relative output-length penalty. Quality Writer emphasizes QA; Efficient Writer continues from it with stronger length control. Evaluation uses a common Add/Search harness and fixed downstream answer and judge models."
+  },
+  "open_questions": [
+    "How do Quality Writer and Efficient Writer compare under alternative retrievers, answer models, judges, and real serving constraints?",
+    "Does a writer with explicit update, conflict-resolution, deduplication, and deletion interfaces outperform the current add-only protocol on evolving memory states?",
+    "How robust are the models on unseen domains, languages, and writing protocols?",
+    "Can the unified model match both teachers on public and end-to-end benchmarks while preserving the storage reduction?",
+    "What are the latency, monetary cost, failure-rate, and privacy effects of local, cloud, and hybrid deployment?"
+  ],
+  "problem": {
+    "importance": "Memory writing determines what later retrieval and answering can use; indiscriminate retention increases storage and input cost, while omission makes information unrecoverable downstream.",
+    "scope": "The work covers a Qwen3.5-9B writer family, a five-field add-only protocol, multi-route supervised data construction, sequential SFT and GRPO training, a private development benchmark, eight public benchmarks, and offline quality-efficiency unification.",
+    "statement": "The paper studies how to train a dedicated memory writer that selects, structures, and traces information from long-running interactions while providing controllable quality-efficiency operating points under fixed downstream evaluation."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Quality Writer and Efficient Writer under the reported fixed answer model, judge model, retriever, and harness.",
+      "hypothesis": "The reported writer ranking and Quality-Efficient trade-off will persist when downstream components change.",
+      "primary_metric": "Per-benchmark end-to-end primary metric, with relative serialized memory tokens and latency reported alongside it.",
+      "stop_condition": "Stop if the preferred writer changes on at least one capability family or if the storage reduction disappears under any pre-registered downstream configuration."
+    },
+    {
+      "baseline": "Current add-only Quality Writer and Efficient Writer.",
+      "hypothesis": "Adding explicit memory-state operations will improve long-horizon utility over the current add-only writer.",
+      "primary_metric": "End-to-end QA score on evolving conversations plus rates of duplicate, stale, contradictory, and deleted records.",
+      "stop_condition": "Stop if lifecycle-aware writing does not improve QA or reduces factual consistency on a held-out state-change set."
+    },
+    {
+      "baseline": "Two separate Quality Writer and Efficient Writer checkpoints, plus prompting-only Quality Writer.",
+      "hypothesis": "Directional DPO plus dual-teacher distillation can reproduce both operating points in end-to-end evaluation, not only offline chunk scoring.",
+      "primary_metric": "Teacher-relative QA, relative serialized storage, and mode-switch accuracy on held-out end-to-end tasks.",
+      "stop_condition": "Stop if either unified mode exceeds a pre-registered teacher-relative QA tolerance or fails to achieve a pre-registered storage reduction."
+    }
+  ],
+  "provenance": {
+    "block_count": 205,
+    "document_sha256": "8f740f16246eed32f7dacfc78f15636fe74440623b36e59c030f3ea6a015feaa",
+    "generated_at": "2026-12-23T15:01:47.067231+00:00",
+    "metadata_sha256": "6ba1a6e9362a5ba76cad128556e310f62ea4fe0772f0e274e5d61315e0e5fc8f",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Technical report with described methods and evaluation protocols",
+      "Public benchmark testing specification",
+      "Illustrative memory-record examples",
+      "Project, GitHub, and Hugging Face destinations named in the report"
+    ],
+    "assessment": "The report documents the conceptual pipeline, schemas, benchmark composition, and several aggregate results, but independent reproduction is not currently practical from the supplied material because core models, private data, framework code, and engineering components are unavailable.",
+    "missing": [
+      "Model weights are not released.",
+      "The MemoraX-MemBench private benchmark is not available in the supplied material.",
+      "The EvalFramework and related engineering components are not released.",
+      "Training data, annotation details, reward coefficients, and complete implementation configurations are not supplied.",
+      "The unified model's detailed held-out QA values are not supplied."
+    ],
+    "status": "weak"
+  },
+  "results": [
+    {
+      "context": "This is the principal measured quality-cost trade-off in the fixed-set offline evaluation.",
+      "evidence": [
+        {
+          "block_id": "b00183-5948c89bbf",
+          "quote": "Efficient Writer then reduces pooled storage across all chunks to 47.9\\% of the Quality Writer baseline, saving 52.1\\% of total storage while three-set QA declines by only 3.13 points"
+        },
+        {
+          "block_id": "b00185-b58569b144",
+          "quote": "Quality Writer (RL) & 91.37 / 100.0\\% & 94.78 / 100.0\\% & 91.31 / 100.0\\% & 92.49 & 100.0\\%"
+        },
+        {
+          "block_id": "b00185-b58569b144",
+          "quote": "Efficient Writer & 89.01 / 49.3\\% & 89.43 / 44.7\\% & 89.64 / 49.0\\% & 89.36 & 47.9\\% ( -52.1\\% )"
+        }
+      ],
+      "result": "On the three internal monitoring sets, Efficient Writer uses 47.9% of Quality Writer's pooled storage, saving 52.1% of total storage, while average offline QA is 89.36 versus 92.49 for Quality Writer, a 3.13-point decrease."
+    },
+    {
+      "context": "The private benchmark is explicitly a development benchmark, so this result supports model selection rather than an unbiased final test.",
+      "evidence": [
+        {
+          "block_id": "b00094-2e139fc245",
+          "quote": "Quality Writer and Efficient Writer obtain overall scores of 75.54 and 71.78, respectively, exceeding all other evaluated systems"
+        },
+        {
+          "block_id": "b00094-2e139fc245",
+          "quote": "Both variants improve over the base model by 19.00 and 15.24 points, respectively"
+        },
+        {
+          "block_id": "b00065-3af6b87df8",
+          "quote": "is a private development benchmark used for model development and selection."
+        }
+      ],
+      "result": "On the private benchmark, Quality Writer scores 75.54 overall and Efficient Writer scores 71.78; both exceed the untrained base model and the external systems reported in the table."
+    },
+    {
+      "context": "The public comparison uses each benchmark's own primary metric and does not combine the heterogeneous scores into a single aggregate.",
+      "evidence": [
+        {
+          "block_id": "b00099-834b4ddf6c",
+          "quote": "Across these benchmarks, the highest score in each is achieved by either our Quality or Efficient model: Quality Writer leads on six, while Efficient Writer leads on Travel and Shop."
+        },
+        {
+          "block_id": "b00084-84f339dab6",
+          "quote": "For the public benchmarks, rather than computing a single cross-benchmark aggregate score, we report each benchmark's corresponding metric separately"
+        }
+      ],
+      "result": "Quality Writer leads six of eight public benchmarks, while Efficient Writer leads Travel and Shop."
+    },
+    {
+      "context": "This is a scaling-down result, but the supplied material gives no detailed setup or full comparative table for it.",
+      "evidence": [
+        {
+          "block_id": "b00105-cd34637f53",
+          "quote": "the 0.8B writer achieves a 22.87-point improvement in overall score over its base model."
+        },
+        {
+          "block_id": "b00105-cd34637f53",
+          "quote": "it achieves approximately 90.4\\% of the overall score of the 9B Quality Writer."
+        }
+      ],
+      "result": "The 0.8B writer preliminary experiment improves its base model's overall score by 22.87 points and reaches approximately 90.4% of the 9B Quality Writer's overall score."
+    },
+    {
+      "context": "This supports feasibility of prompt-controlled switching, but it remains an offline held-out result against frozen teachers.",
+      "evidence": [
+        {
+          "block_id": "b00117-fd5119ac2a",
+          "quote": "with both modes within 2\\% of their teachers' lengths."
+        },
+        {
+          "block_id": "b00117-fd5119ac2a",
+          "quote": "98.0\\% of chunks with valid outputs in both modes have a strictly shorter Efficient output."
+        }
+      ],
+      "result": "The unified model's held-out offline evaluation keeps both modes within 2% of their teachers' lengths, and 98.0% of chunks with valid outputs in both modes have a shorter Efficient output."
+    }
+  ],
+  "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00136-09cf684243",
+          "quote": "the resulting scores remain system-level measurements of writing, retrieval, answering, and judging rather than isolated measurements of writer-generated text."
+        }
+      ],
+      "uncertainty": "How much of the reported gain comes from the writer versus the fixed retrieval, answer, and judge configuration?",
+      "why_it_matters": "The system-level score includes writing, retrieval, answering, and judging, and may change under replacement downstream components."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00138-6c5598458d",
+          "quote": "while evaluating their effectiveness, cost, stability, and suitability for different deployment requirements through the complete retrieval pipeline."
+        }
+      ],
+      "uncertainty": "Whether the storage-quality trade-off generalizes to real serving costs and diverse request distributions.",
+      "why_it_matters": "The main efficiency evidence is offline serialized-token storage, while deployment cost, latency, stability, and complete-pipeline behavior remain future work."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00134-83a3d779dd",
+          "quote": "Sampled reviews cannot rule out these errors."
+        },
+        {
+          "block_id": "b00134-83a3d779dd",
+          "quote": "Further data work should expand coverage of real interactions and low-resource scenarios"
+        }
+      ],
+      "uncertainty": "Whether annotation quality and coverage are sufficient for unseen domains, languages, and protocol changes.",
+      "why_it_matters": "The paper explicitly states that sampled audits cannot rule out annotation errors and that current coverage does not guarantee effectiveness under distribution or protocol shift."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00125-3b44ee0ac4",
+          "quote": "We report these findings as internal offline exploration, separately from the main two-model training and end-to-end evaluation results."
+        }
+      ],
+      "uncertainty": "Whether the single-model unification reproduces both teachers on end-to-end tasks rather than only offline chunk-level evaluation.",
+      "why_it_matters": "The unification study is explicitly separated from the main end-to-end evaluation and reports offline held-out evidence."
+    }
+  ]
+}

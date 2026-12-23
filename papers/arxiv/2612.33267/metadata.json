@@ -1,0 +1,39 @@
+{
+  "abstract": "Agent memory is essential for personalized e-commerce agents to reuse user preferences and constraints across interactions. However, existing benchmarks primarily evaluate downstream responses or task outcomes, making it difficult to isolate the quality of the memory itself. We introduce QMemBench, a benchmark for directly evaluating query-conditioned agent memory in personalized e-commerce. Built from de-identified real-world order histories and queries from a large-scale instant-retail platform, the benchmark evaluates whether a memory system serves information that is both historically supported and relevant to the current query. Each instance is paired with a query-specific target memory, enabling multi-level evaluation at the parameter, semantic, slot, and preference-dimension levels. Experiments across five agent memory systems and reference baselines reveal substantial differences across systems, evaluation levels, and preference dimensions. We further validate the benchmark in a real-world production setting using an independently developed production-side memory evaluation protocol. Together, these results establish QMemBench as a direct and practically grounded evaluation framework for agent memory in personalized e-commerce.",
+  "arxiv_id": "2612.33267v1",
+  "authors": [
+    "Jiaxuan Shen",
+    "Yupei Yang",
+    "Xuefeng Li",
+    "Huanhuan Li",
+    "Wenxia Li",
+    "Lin Yang",
+    "Wanxi Deng",
+    "Chong Ma",
+    "Shikui Tu"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.33267v1",
+  "categories": [
+    "cs.CL"
+  ],
+  "comment": "19 pages",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.33267v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.33267",
+  "paper_version_id": "2612.33267v1",
+  "published": "2026-12-20T13:53:34+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-20T13:53:34+00:00",
+  "url": "https://arxiv.org/abs/2612.33267v1"
+}

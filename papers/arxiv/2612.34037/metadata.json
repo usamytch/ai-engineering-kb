@@ -1,0 +1,40 @@
+{
+  "abstract": "Long-term LLM agents must reconstruct a user's current state from interaction histories containing information that evolves over time. Although recent memory systems improve memory organization and temporal maintenance, their retrieval mechanisms often continue to prioritize semantic relevance. Consequently, retrieved records may be topically relevant yet have been superseded by later updates. To address these limitations, we propose T-MEM, a version-aware framework that preserves both factual evidence and its evolution. T-MEM formulates long-term memory retrieval as constructing a reliable evidence context for inferring the user's current state. During memory construction, it canonicalizes extracted facts, organizes them into semantic slots and fact families, and maintains version chains that indicate whether a newly observed fact confirms an earlier one, remains valid alongside it, or supersedes it. During retrieval, T-MEM grounds each query into structured constraints and adaptively combines structural retrieval with complementary semantic retrieval. It then packages the selected facts with their source events and provides a confidence signal to identify cases where the available evidence is insufficient or inconsistent. Experiments on LoCoMo and LongMemEval-S with two LLM backbones show that T-MEM achieves the strongest overall performance, with maximum relative gains of 6.3% and 18.9% over the strongest baselines, respectively. It also consistently provides more trustworthy retrieval results while maintaining compact contexts and moderate retrieval latency. Ablation studies show that version-aware organization and structural retrieval improve evidence quality.",
+  "arxiv_id": "2612.34037v1",
+  "authors": [
+    "Jinying Xiao",
+    "Bin Ji",
+    "Jianling Li",
+    "Xiaopeng Li",
+    "Shasha Li",
+    "Xiaodong Liu",
+    "Jun Ma",
+    "Luxiang Guo",
+    "Jie Yu"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2612.34037v1",
+  "categories": [
+    "cs.IR",
+    "cs.AI"
+  ],
+  "comment": "Accepted to AAAI 2027",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2612.34037v1",
+  "latest_seen_version": 1,
+  "paper_id": "2612.34037",
+  "paper_version_id": "2612.34037v1",
+  "published": "2026-12-21T05:08:48+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-21T05:08:48+00:00",
+  "url": "https://arxiv.org/abs/2612.34037v1"
+}

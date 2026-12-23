@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "article.html": {
+      "available": true,
+      "bytes": 363179,
+      "cached": true,
+      "error": null,
+      "fetched_at": "2026-12-23T14:43:15.789307+00:00",
+      "mime_type": "text/html",
+      "name": "article.html",
+      "path": ".aidb/artifacts/arxiv/2612.28144/v1/article.html",
+      "sha256": "5c1cdeec3b88b622c65c45c7cd1827c16f1186f05970771ce99c1749767fd9d4",
+      "status": "cached",
+      "url": "https://arxiv.org/html/2612.28144v1"
+    },
+    "paper.pdf": {
+      "available": true,
+      "bytes": 638116,
+      "cached": true,
+      "error": null,
+      "fetched_at": "2026-12-23T14:43:16.476700+00:00",
+      "mime_type": "application/pdf",
+      "name": "paper.pdf",
+      "path": ".aidb/artifacts/arxiv/2612.28144/v1/paper.pdf",
+      "sha256": "52aac2828e80ddbb9e1049aacc2cf0675f759b205b9f09c2bed1d04681b791ce",
+      "status": "cached",
+      "url": "https://arxiv.org/pdf/2612.28144v1"
+    }
+  },
+  "base_id": "2612.28144",
+  "extraction": {
+    "block_count": 197,
+    "document_jsonl_sha256": "cb9ea7c47994a5e57f8a4e86b336282c4d35088374a8af3c011113a1f351e3f4",
+    "document_markdown_sha256": "798fd69b398fa60171eb11e7d9eeb1ae1131a49849e443a0577006a8ef058a20",
+    "extracted_at": "2026-12-23T15:01:42.222763+00:00",
+    "extractor_version": 1,
+    "source_format": "html"
+  },
+  "html_usable": true,
+  "path_key": "2612.28144",
+  "pipeline_version": 1,
+  "policy": "normal",
+  "schema_version": 1,
+  "source": "arxiv",
+  "summary": {
+    "analysis_sha256": "3404971f1996c613cc28233c21942dd9b9ba520ef1afc172b216ac6706105cb4",
+    "document_jsonl_sha256": "cb9ea7c47994a5e57f8a4e86b336282c4d35088374a8af3c011113a1f351e3f4",
+    "generated_at": "2026-12-23T15:01:42.229232+00:00",
+    "metadata_sha256": "4199de30ef3a0cf609ba14d69582ea73045c2c59e777bfac923ecc0446d3f622",
+    "pipeline_version": 1,
+    "profile": "deep",
+    "prompt_sha256": "753fcae4b2a63db5542a73036bb295579dfa0096727f5dbedfc8c87462265258",
+    "provider": "reviewed-candidate",
+    "schema_sha256": "8c703ea226fda477d6522236d796e523af9dc6dc2110cbf27fa7b645a7487ecd",
+    "status": "ai-draft",
+    "summary_sha256": "748e5fcb577fb61382b68139b1daff9132a41be0605841bae1d1509965ee8477"
+  },
+  "updated_at": "2026-12-23T15:01:42.233887+00:00",
+  "version_id": "2612.28144v1",
+  "version_tag": "v1"
+}

@@ -1,0 +1,522 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The central design contribution is a clear shift from query-time scope discovery to write-time materialized key-to-session access paths, combined with Boolean scope compilation and partial-match ranking. The supplied evidence supports this as a distinct systems design, but does not establish novelty against literature beyond the comparisons included in the paper.",
+    "rationale": "The empirical pattern is broad and includes baselines, ablations, efficiency, storage, downstream evaluation, and qualitative cases. Confidence is tempered by dependence on LLM-generated indexing/query programs, fixed-budget fusion that can remove native gold evidence, incomplete uncertainty reporting, and a scope language that excludes richer predicates.",
+    "recommended_action": "read",
+    "usefulness": "High for agent-memory workloads requiring complete retrieval across distributed sessions. The paper reports improvements in conventional retrieval, full coverage, downstream judged answers, and query-time efficiency, while also exposing a concrete fusion failure mode."
+  },
+  "claims": [
+    {
+      "claim": "RepeatMem is designed to avoid query-time full-history scanning by materializing reusable access paths over incoming sessions.",
+      "evidence": [
+        {
+          "block_id": "b00033-863f0a1f68",
+          "quote": "RepeatMem shifts scope resolution from query time to write time: it analyzes each session once as it arrives and materializes access paths"
+        }
+      ]
+    },
+    {
+      "claim": "The method is intended to recover evidence that cascading retrieval can irreversibly omit.",
+      "evidence": [
+        {
+          "block_id": "b00010-69d33abbbc",
+          "quote": "any session omitted from the initial candidate set becomes inaccessible to subsequent stages"
+        },
+        {
+          "block_id": "b00042-dff02809bb",
+          "quote": "every indexed session within the scope is reachable, including sessions that a cascading method might miss"
+        }
+      ]
+    },
+    {
+      "claim": "RepeatMem's retrieval signal is scope-aware rather than purely similarity-based.",
+      "evidence": [
+        {
+          "block_id": "b00035-23ae7f4d9d",
+          "quote": "a session is reachable by any query referencing one of its keys, regardless of its similarity rank"
+        },
+        {
+          "block_id": "b00061-7624ad4643",
+          "quote": "semantically similar sessions may rank highly without contributing to scope coverage"
+        }
+      ]
+    },
+    {
+      "claim": "The parser is designed to prevent generated expressions from executing arbitrary Python code.",
+      "evidence": [
+        {
+          "block_id": "b00159-d7caca27fe",
+          "quote": "The generated expression is never evaluated using Python eval or exec."
+        },
+        {
+          "block_id": "b00170-cd9397695c",
+          "quote": "arbitrary attribute access, arithmetic expressions, comprehensions, imports, and arbitrary function calls have no corresponding parser rule"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00100-6134c0124e",
+            "quote": "This baseline uses the same index as RepeatMem but selects the same number of keys using an embedding model and ranks sessions by IDF."
+          }
+        ],
+        "text": "Index-only separates the contribution of the materialized index from LLM-based key selection."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00104-86b2307149",
+            "quote": "Strict execution retrieves only sessions satisfying a truth cube, while Hamming-based execution also considers partial matches."
+          },
+          {
+            "block_id": "b00105-0d559761a5",
+            "quote": "Strict w/o IDF 50.0 51.1 28.1 Strict w/ IDF 51.4 53.9 28.2 Hamming w/o IDF 58.2 58.6 35.4 Hamming w/ IDF (ours) 59.4 61.4 35.4"
+          }
+        ],
+        "text": "The compiled-query execution ablation compares strict and Hamming-based execution, with and without IDF."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00155-6bf3b38bb6",
+            "quote": "We test the robustness of our denoising method to the fusion choice by comparing the default RRF with representative alternatives"
+          }
+        ],
+        "text": "Fusion robustness compares RRF, CombSUM, and RBC against no fusion."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00064-a5e798725d",
+            "quote": "For each memory, we compare its native retrieval against the same AML augmented with RepeatMem."
+          }
+        ],
+        "text": "Native retrieval from Mem0, A-Mem, and LightMem, each compared with the same AML augmented by RepeatMem."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00077-17ce59051a",
+            "quote": "full-scan retrieval as a reference that removes candidate omission by examining the entire sessions"
+          }
+        ],
+        "text": "Full-scan retrieval is used as a reference that examines all sessions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00100-6134c0124e",
+            "quote": "we evaluate an additional baseline, Index-only"
+          },
+          {
+            "block_id": "b00104-86b2307149",
+            "quote": "Strict execution retrieves only sessions satisfying a truth cube, while Hamming-based execution also considers partial matches."
+          },
+          {
+            "block_id": "b00108-b5fd8abf84",
+            "quote": "We compare RepeatMem with BM25"
+          }
+        ],
+        "text": "Index-only, strict versus Hamming execution, and BM25-based retrieval/fusion are additional component or alternative comparisons."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-fd33eaccd3",
+            "quote": "we use all 500 questions from the cleaned LongMemEval-S split, treating each original session as a retrieval document; each query has one to six oracle documents."
+          }
+        ],
+        "text": "LongMemEval: all 500 questions from the cleaned LongMemEval-S split; each original session is a retrieval document and each query has one to six oracle documents."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-fd33eaccd3",
+            "quote": "the 100K-scale benchmark containing 20 conversations and 400 questions"
+          },
+          {
+            "block_id": "b00068-fd33eaccd3",
+            "quote": "45 queries without predefined oracle sessions are excluded from retrieval evaluation."
+          }
+        ],
+        "text": "BEAM: a 100K-scale benchmark with 20 conversations and 400 questions; 45 queries without predefined oracle sessions were excluded from retrieval evaluation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00068-fd33eaccd3",
+            "quote": "the aggregative slice of the FirstAgent view in MemBench Tan et al. (2025), covering the roles and events branches (yielding 1,000 questions)."
+          }
+        ],
+        "text": "MemBench: the aggregative slice of the FirstAgent view covering roles and events, yielding 1,000 questions."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00072-7b490ecf3e",
+            "quote": "We evaluate retrieval using Recall@10 and nDCG@10. We additionally report full coverage"
+          },
+          {
+            "block_id": "b00072-7b490ecf3e",
+            "quote": "FC@k(q)=𝟙[Sq⊆Topk(S^q)]."
+          }
+        ],
+        "text": "Retrieval metrics are Recall@10, nDCG@10, and full coverage FC@k, where full coverage tests whether all oracle documents are in the top-k set."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00073-c97cb40fc7",
+            "quote": "Bq=min⁡(10,|S^qnative|)"
+          }
+        ],
+        "text": "The final retrieval budget is capped at ten or the native result size, whichever is smaller."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00074-6667b334e6",
+            "quote": "we employ LLM-as-a-Judge using OpenAI’s gpt-5-mini model"
+          },
+          {
+            "block_id": "b00074-6667b334e6",
+            "quote": "we run the baseline and the RepeatMem-attached baseline twice by swapping their positions"
+          }
+        ],
+        "text": "Downstream generation is evaluated with LLM-as-a-Judge using gpt-5-mini, with position swapping to reduce positional bias."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00080-45e5489d3d",
+            "quote": "RepeatMem improves FC@10 in eight of the nine benchmark–baseline combinations."
+          }
+        ],
+        "text": "FC@10 did not improve in all nine settings; the reported improvement occurred in eight of nine benchmark–baseline combinations."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00189-4a202ae6f4",
+            "quote": "A-Mem retrieves both gold documents natively but retains only one after fixed-budget RRF fusion"
+          }
+        ],
+        "text": "The paper reports a fusion failure mode: fixed-budget RRF can displace native gold evidence, and in one BEAM example A-Mem retained only one of two gold documents after fusion."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00109-7d09e5cc3d",
+            "quote": "BM25 84.3 47.1 31.2 RepeatMem 86.2 39.5 58.5"
+          }
+        ],
+        "text": "RepeatMem was not uniformly superior to BM25 on every benchmark in the reported average nDCG@10 comparison: BM25 was higher on BEAM, while RepeatMem was higher on MemBench."
+      }
+    ]
+  },
+  "executive_summary": "RepeatMem adds a materialized key-to-session index to existing agent-memory systems and resolves query-defined scopes through Boolean programs, posting-list expansion, logical-distance ranking, and rank fusion. Across three benchmarks and three memory systems, the paper reports consistent gains in Recall@10 and nDCG@10, with full-coverage gains in eight of nine settings. It also reports lower query-time cost than full-scan and improved downstream answer win rates. The strongest evidence is comparative, but the evaluation depends on LLM-generated keys and query programs, fixed output budgets, and an LLM-as-a-Judge outcome. The paper explicitly reports that fusion can displace native gold evidence and that the Boolean scope language cannot express ordering, numerical comparison, or relational constraints.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00119-fa0410797e",
+          "quote": "does not directly express richer predicates such as ordering, numerical comparison, or relational constraints."
+        }
+      ],
+      "limitation": "The Boolean scope language cannot directly express ordering, numerical comparison, or relational constraints, limiting the class of scopes represented by the method."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00189-4a202ae6f4",
+          "quote": "The current denoising stage also does not guarantee monotonic preservation of native evidence."
+        }
+      ],
+      "limitation": "Fusion is not guaranteed to preserve all native evidence under a fixed output budget."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00121-01673199df",
+          "quote": "it may make sensitive information easier to identify or infer by linking otherwise fragmented memory contents."
+        }
+      ],
+      "limitation": "The method creates privacy risks by materializing key-to-session associations that can link fragmented sensitive information."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00079-852a8665ec",
+          "quote": "Table 2: Retrieval performance (%) on three agent memory datasets."
+        }
+      ],
+      "limitation": "The supplied blocks do not report statistical uncertainty, confidence intervals, significance tests, or repeated-seed variability for the main retrieval tables."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The indexed keys adequately represent query-relevant scope anchors. The paper states that the key generator extracts phrases that \"may serve as retrieval anchors,\" so this is a design dependency rather than a guaranteed property.",
+      "The LLM can compile natural-language queries into valid restricted expressions; invalid expressions are repaired once, but the supplied blocks do not report compilation-error rates or repair frequency.",
+      "Session-level source mappings are an adequate evaluation unit even when AMLs consolidate information. The paper explicitly maps retrieved memory entries back to source sessions for evaluation."
+    ],
+    "key_components": [
+      "Memory update extracts short retrieval-anchor phrases from each incoming session and adds the session to the corresponding posting lists. Evidence: \"RepeatMem then updates the corresponding session lists with st to produce ℐt.\"",
+      "Query compilation uses a Python-like surface expression, parses it into a restricted AST, and maps permitted patterns to Boolean conjunction, disjunction, negation, or the empty set. Evidence: \"RepeatMem then parses the expression into an AST and maps only predefined AST patterns to the corresponding constructs in Equation 1.\"",
+      "Posting inference solves the Boolean program into truth cubes and expands candidates through the corresponding posting lists. Evidence: \"posting inference consists of two stages. First, Solving πq identifies the conditions under which πq is satisfied and retrieves candidate sessions through the corresponding posting lists.\"",
+      "Logic Ranking orders candidates by minimum Hamming distance to a satisfying assignment, with IDF over matched required keys as a tie-breaker. Evidence: \"The distance d⁡(s,q) measures the minimum number of required or forbidden key conditions violated by a session.\"",
+      "Denoising fuses the scope-aware ranking with the native ranking using rank fusion, allowing sessions absent from the native result to enter the final result. Evidence: \"it promotes in-scope sessions and introduces sessions absent from the native result\""
+    ],
+    "overview": "RepeatMem is an attachable retrieval module that shifts scope resolution to write time. It builds a key-to-session index as sessions arrive, compiles each query into a restricted Boolean selection program over indexed keys, retrieves and ranks candidates from posting lists, and fuses the scope-aware ranking with the native memory ranking."
+  },
+  "open_questions": [
+    "What is the end-to-end effect of key-generation precision and recall on full coverage?",
+    "Can fusion preserve high-confidence native evidence while still adding missing scope evidence under the same budget?",
+    "How does performance change when queries contain ordering, numerical comparison, or relational constraints?",
+    "What are the latency and storage curves as corpus size and index-key vocabulary grow?",
+    "How sensitive are the reported gains to model choice, prompt wording, and random seeds?"
+  ],
+  "problem": {
+    "importance": "The problem matters for aggregation and knowledge-update queries over long interaction histories, where evidence can be distributed across sessions and incomplete retrieval can produce an incorrect answer.",
+    "scope": "The work targets session-level retrieval for scope-complete queries in long-horizon agent memory. It excludes queries with no sufficient evidence and evaluates three benchmarks, three native agent-memory systems, and a full-scan reference.",
+    "statement": "The paper studies scope-complete queries: queries for which omitting any relevant session within the query-defined scope can change the valid answer. It identifies two retrieval challenges: relevant evidence may be omitted, and retrieved content may not reveal that omission."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Current fixed-budget RRF fusion between native retrieval and RepeatMem candidates.",
+      "hypothesis": "A monotonic fusion policy that reserves high-confidence native evidence will reduce regressions without materially lowering full coverage.",
+      "primary_metric": "Per-query FC@10 and native-gold retention rate, reported with paired win/loss counts.",
+      "stop_condition": "Stop if the proposed policy does not improve native-gold retention while preserving or improving mean FC@10 across all three benchmarks."
+    },
+    {
+      "baseline": "The paper's default gpt-5-mini key generator and current key-selection configuration.",
+      "hypothesis": "Key-generation recall is a principal bottleneck, and adding controlled key-generation supervision or a larger candidate-key budget will improve scope completeness.",
+      "primary_metric": "FC@10, plus oracle-key recall measured against gold-session scope anchors.",
+      "stop_condition": "Stop if FC@10 does not improve over the baseline or if index storage and update latency exceed predefined deployment budgets."
+    },
+    {
+      "baseline": "Current Boolean-only RepeatMem on a curated evaluation set containing ordering, numerical-comparison, and relational queries.",
+      "hypothesis": "Extending the selection language with ordering and numerical predicates will improve retrieval for queries whose scope cannot currently be represented as Boolean key combinations.",
+      "primary_metric": "Full coverage and answer accuracy on the extended-query subset.",
+      "stop_condition": "Stop if the extended language fails to improve full coverage or introduces unacceptable compilation-error or unsafe-expression rates."
+    }
+  ],
+  "provenance": {
+    "block_count": 193,
+    "document_sha256": "8c5d3bb3083ffb3e557d9651de4bc8b1e2e4389cd04308c9bf2a9e6412336e33",
+    "generated_at": "2026-12-23T15:01:45.872335+00:00",
+    "metadata_sha256": "e9f08038bfd19bb37b536a3a214b0828b2deda53e1ed98ad351ccc74cf466b1c",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The paper states that code is available at github.com/asmath472/RepeatMem.",
+      "The paper provides prompts for key generation, query compilation, full-scan, generation, and judging in the appendix.",
+      "The paper specifies principal models, embedding models, fusion method, datasets, and evaluation metrics."
+    ],
+    "assessment": "Reproducibility is partial: the paper identifies a code artifact and describes the experimental setup at a useful level, but the supplied material lacks versioned execution details and uncertainty reporting needed for an independently auditable reproduction.",
+    "missing": [
+      "The supplied blocks do not provide the repository contents, commit or release identifier, environment specification, dependency versions, or exact command lines.",
+      "The supplied blocks do not report key-generation failure rates, query-compilation repair rates, or the number of rejected expressions.",
+      "The supplied blocks do not provide per-query results, variance estimates, or statistical tests.",
+      "The supplied blocks do not fully expose the prompt text; they only state that prompts are provided in appendix sections A.6 and A.7."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper's main retrieval-quality claim across the three benchmarks and three native AML baselines.",
+      "evidence": [
+        {
+          "block_id": "b00081-99babdf079",
+          "quote": "Recall@10 and nDCG@10 increase in all nine benchmark–baseline combinations, with average gains of 16.0 and 14.2 percentage points, respectively."
+        },
+        {
+          "block_id": "b00078-523741f28c",
+          "quote": "Method LongMemEval BEAM MemBench R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10"
+        }
+      ],
+      "result": "Across all nine benchmark–baseline combinations, RepeatMem improved Recall@10 and nDCG@10, according to the paper's aggregate analysis."
+    },
+    {
+      "context": "FC@10 measures whether all oracle documents are retrieved and is the most direct metric for scope completeness.",
+      "evidence": [
+        {
+          "block_id": "b00080-45e5489d3d",
+          "quote": "RepeatMem improves FC@10 in eight of the nine benchmark–baseline combinations. Specifically, it improves FC@10 across LongMemEval, BEAM, and MemBench by an average of 13.4 percentage points."
+        },
+        {
+          "block_id": "b00078-523741f28c",
+          "quote": "Method LongMemEval BEAM MemBench R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10"
+        }
+      ],
+      "result": "RepeatMem improved FC@10 in eight of nine benchmark–baseline combinations, with an average gain of 13.4 percentage points across the three benchmarks."
+    },
+    {
+      "context": "These values come from the MemBench columns of Table 2 for LightMem and LightMem plus RepeatMem.",
+      "evidence": [
+        {
+          "block_id": "b00078-523741f28c",
+          "quote": "LightMem Fang et al. (2026) 96.4 91.0 93.4 62.7 50.9 50.1 62.0 65.0 21.7 + RepeatMem (ours) 98.4 95.6 96.8 63.7 51.5 52.1 66.9 70.9 27.1"
+        },
+        {
+          "block_id": "b00078-523741f28c",
+          "quote": "Method LongMemEval BEAM MemBench R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10"
+        }
+      ],
+      "result": "The strongest table-level example is LightMem augmented with RepeatMem on MemBench: Recall@10 increased from 62.0 to 66.9, nDCG@10 from 65.0 to 70.9, and FC@10 from 21.7 to 27.1."
+    },
+    {
+      "context": "The efficiency comparison uses a separate computation-time setup described in the paper.",
+      "evidence": [
+        {
+          "block_id": "b00086-fd71e4c8c9",
+          "quote": "Full-Scan 0.0 sec 13.1 sec"
+        },
+        {
+          "block_id": "b00086-fd71e4c8c9",
+          "quote": "RepeatMem (ours) 8.0 sec 1.2 sec"
+        },
+        {
+          "block_id": "b00088-45fce1a6ad",
+          "quote": "RepeatMem reduces this cost to 1.2 seconds per query, providing a 10.9× speedup over full-scan."
+        }
+      ],
+      "result": "RepeatMem inference took 1.2 seconds per query versus 13.1 seconds for full-scan, and the paper reports a 10.9× speedup; RepeatMem construction took 8.0 seconds per corpus."
+    },
+    {
+      "context": "The outcome uses LLM-as-a-Judge with positional swapping of the baseline and RepeatMem-attached answer.",
+      "evidence": [
+        {
+          "block_id": "b00095-f2515127e2",
+          "quote": "achieving win rate greater than 50% with an average of 54.8%"
+        },
+        {
+          "block_id": "b00096-56e6d4f79a",
+          "quote": "Mem0 65.7% 56.5% 51.2% A-Mem 57.0% 56.9% 50.5% LightMem 53.7% 51.3% 50.4%"
+        }
+      ],
+      "result": "RepeatMem-attached systems achieved downstream win rates from 50.4% to 65.7%, and the paper reports an average win rate of 54.8%."
+    }
+  ],
+  "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00036-3f3e6c1fc5",
+          "quote": "a key generator G⁡(st) extracts short phrases that may serve as retrieval anchors"
+        }
+      ],
+      "uncertainty": "How often does LLM key generation fail to expose an anchor needed for a scope-complete query?",
+      "why_it_matters": "The method's candidate reachability depends on indexed keys, but the supplied blocks do not quantify key recall or key-generation errors."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00046-b998db7d15",
+          "quote": "the LLM is prompted once to repair invalid expressions"
+        }
+      ],
+      "uncertainty": "How reliable is query compilation across unseen query formulations and larger indexes?",
+      "why_it_matters": "Compilation examines indexed keys and invalid expressions receive one repair attempt, but compilation success and repair statistics are not reported."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00189-4a202ae6f4",
+          "quote": "fusion can occasionally displace already retrieved evidence when the output budget is fixed."
+        }
+      ],
+      "uncertainty": "Does the fixed output budget systematically trade newly recovered scope evidence against already retrieved native evidence?",
+      "why_it_matters": "The paper documents a concrete non-monotonic fusion failure, so aggregate gains may conceal per-query regressions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00119-fa0410797e",
+          "quote": "does not directly express richer predicates such as ordering, numerical comparison, or relational constraints."
+        }
+      ],
+      "uncertainty": "How well does the approach generalize to scopes requiring ordering, arithmetic, or relations?",
+      "why_it_matters": "These are explicitly outside the current representation and may be common in temporal or analytical queries."
+    }
+  ]
+}

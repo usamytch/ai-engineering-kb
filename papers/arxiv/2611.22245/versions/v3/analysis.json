@@ -1,0 +1,447 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper offers a focused decomposition of delegated-agent failure into retrieval coverage, handoff preservation, provenance distribution, and semantic conflict detection. The evidence-flow profiler and Same/Split analysis provide a useful lens for diagnosing where apparent retrieval gains disappear.",
+    "rationale": "The central pattern is supported by multiple stage-wise and matched comparisons, including a strong contrast between source retrieval and final detection. Confidence is moderated by the limited task domain, small repetition count, combined interventions in Required, model-dependent delegation behavior, judge-label errors, and incomplete reproducibility artifacts.",
+    "recommended_action": "read",
+    "usefulness": "High for researchers and system designers evaluating multi-agent document analysis, especially where cross-document consistency matters. The paper suggests concrete intervention points at worker reporting and lead synthesis, but the narrow benchmark limits direct claims about broader agent workloads."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s primary conceptual claim is that multi-agent memory inconsistency is a coordination problem in which evidence may be retrieved locally but fail to remain available for a joint conclusion.",
+      "evidence": [
+        {
+          "block_id": "b00007-8caa61dfed",
+          "quote": "under delegation, task information is distributed across agents’ contexts, messages, and shared artifacts, creating a coordination challenge"
+        },
+        {
+          "block_id": "b00007-8caa61dfed",
+          "quote": "a worker can accurately summarize its assigned documents yet omit a claim needed to detect a conflict with another worker’s findings."
+        }
+      ]
+    },
+    {
+      "claim": "The benchmark explicitly separates evidence coverage from semantic conflict detection across the delegation policies.",
+      "evidence": [
+        {
+          "block_id": "b00011-60c0d99012",
+          "quote": "Pair Recall measures evidence coverage separately from semantic conflict detection under the three delegation policies."
+        }
+      ]
+    },
+    {
+      "claim": "The authors identify the worker-to-lead handoff as the main measured evidence-preservation failure point under mandatory delegation.",
+      "evidence": [
+        {
+          "block_id": "b00009-500a05bc3d",
+          "quote": "Tracing the conflicting claims leads to the largest drop in evidence preservation at the worker-to-lead handoff."
+        },
+        {
+          "block_id": "b00013-78d1fb9164",
+          "quote": "The largest measured loss occurs at the worker-to-lead handoff, where workers omit claims."
+        }
+      ]
+    },
+    {
+      "claim": "The paper claims that evidence distribution changes the relative outcome of mandatory delegation: it helps when one worker supplies both claims and hurts when claims are split across workers.",
+      "evidence": [
+        {
+          "block_id": "b00015-927348d760",
+          "quote": "Required detects more conflicts than None on identical cases when one worker reads both claims (34.2% versus 22.5%), but fewer when the claims are split across workers (10.0% versus 18.9%)."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-7990f5ebdb",
+            "quote": "Under None, one agent inspects documents and writes the report."
+          }
+        ],
+        "text": "None: one agent inspects documents and writes the report."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-7990f5ebdb",
+            "quote": "Under Optional, the lead may inspect sources itself, create workers, and assign overlapping reviews."
+          }
+        ],
+        "text": "Optional: the lead may inspect sources, create workers, and assign overlapping reviews."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00040-7990f5ebdb",
+            "quote": "Under Required, workers inspect assigned document partitions while the lead coordinates and synthesizes their findings without reading source documents."
+          }
+        ],
+        "text": "Required: workers inspect assigned partitions while the lead coordinates without reading source documents."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00036-614e354a6a",
+            "quote": "We build on 11 Harvey LAB due-diligence tasks"
+          },
+          {
+            "block_id": "b00037-6389d724d9",
+            "quote": "Five to seven conflicts appear per task, totaling 73"
+          }
+        ],
+        "text": "Harvey LAB due-diligence document-review tasks with controlled numerical conflict injections."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00051-c66144d6d4",
+            "quote": "A conflict earns pair credit when both endpoints are present"
+          },
+          {
+            "block_id": "b00044-b4a7ca9ba8",
+            "quote": "We follow four measurement stages. Source Reads captures endpoints visible in source-tool outputs; Worker Reports captures outgoing worker messages and completion reports"
+          },
+          {
+            "block_id": "b00044-b4a7ca9ba8",
+            "quote": "Lead Evidence combines incoming evidence with the lead’s permitted source reads. Final Report contains endpoints in the selected, graded deliverable."
+          }
+        ],
+        "text": "Pair Recall, measured at Source Reads, Worker Reports, Lead Evidence, and Final Report, requires both endpoints of a planted conflict."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00053-cc50ff8d4d",
+            "quote": "Judge Pass requires both criteria, including an explicit flag for the specified conflict; its rate measures conflict detection."
+          }
+        ],
+        "text": "Judge Pass is a report-level semantic measure requiring discrepancy identification and accurate quantitative treatment."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00065-579afe43bb",
+            "quote": "Collecting more evidence at the source stage therefore does not guarantee higher conflict detection in the final report."
+          }
+        ],
+        "text": "More source-stage retrieval under Required did not translate into better final conflict detection than None."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00071-aa4b518ce1",
+            "quote": "In the Split group, it detects 19/190 (10.0%), compared with 36/190 (18.9%)."
+          }
+        ],
+        "text": "Split evidence was a negative condition for Required relative to None in matched comparisons."
+      }
+    ]
+  },
+  "executive_summary": "The paper introduces a benchmark and evidence-flow profiler for measuring how factual conflict evidence moves through delegated document-review workflows [b00003-61f440cd16: \"We introduce a benchmark and evidence-flow profiler for studying multi-agent memory inconsistency through controlled factual conflicts in Harvey LAB document-review tasks.\"]. Its central finding is that mandatory delegation improves collective retrieval but can reduce final conflict detection because evidence is lost or fragmented during worker-to-lead handoffs. The strongest practical implication is that reporting protocols, overlapping access, and provenance-aware synthesis deserve direct evaluation.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "Our evidence comes from 11 Harvey LAB tasks with planted numerical conflicts and two runs per model."
+        },
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "Broader document domains, non-numerical conflicts, and more repetitions would test how widely the observed patterns hold"
+        }
+      ],
+      "limitation": "External validity is limited by the narrow task and conflict design: the evidence uses Harvey LAB tasks, planted numerical conflicts, and only two runs per model. The paper explicitly calls for broader domains, non-numerical conflicts, and more repetitions."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "The profiler measures cumulative evidence presence; tracing when both claims become jointly available would extend this analysis."
+        }
+      ],
+      "limitation": "The profiler records cumulative evidence presence but does not trace the point at which both claims first become jointly available."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "Manual inspection identified three saved Judge Pass labels that credited neighboring comparisons rather than the planted conflict"
+        }
+      ],
+      "limitation": "The semantic grading and endpoint matching may contain labeling errors: manual inspection found saved Judge Pass labels that credited neighboring comparisons."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-1795531387",
+          "quote": "Required combines mandatory delegation, partitioned source assignments, and restricted lead access"
+        },
+        {
+          "block_id": "b00078-1795531387",
+          "quote": "The matched groups also reflect agents’ observed retrieval and reporting choices."
+        }
+      ],
+      "limitation": "The Required condition combines several interventions, and the matched groups reflect observed retrieval and reporting choices, limiting causal separation of evidence distribution from retrieval difficulty."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-1795531387",
+          "quote": "Budgets were calibrated from observed spending, and GPT-5.6 Required checkpoints were selected retrospectively"
+        }
+      ],
+      "limitation": "Budget calibration and at least one checkpoint-selection procedure were not fully prospective."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "A planted numerical discrepancy is an adequate operationalization of factual conflict detection for this benchmark.",
+      "The endpoint matcher and equivalence rules identify the relevant claims reliably enough for stage-wise evidence accounting.",
+      "The model-based judge’s two required criteria provide a usable measure of semantic conflict detection.",
+      "Comparisons under common generation allowances are informative despite policy-specific workflow differences and the stated budget/checkpoint limitations."
+    ],
+    "key_components": [
+      "Controlled conflict injection replaces selected appearances of a recurring numerical value while retaining the original value elsewhere.",
+      "The policies are None, Optional, and Required; Required partitions source inspection among workers and restricts the lead from reading source documents.",
+      "The profiler tracks Source Reads, Worker Reports, Lead Evidence, and Final Report using captured model traffic, SDK events, tool outputs, traces, and report artifacts.",
+      "Pair Recall measures whether both endpoints of a planted conflict are present at a stage; Judge Pass measures whether the report identifies and correctly treats the discrepancy.",
+      "Same and Split provenance distinguish cases where one individual supplies both endpoints from cases where the endpoints are supplied only through a contributors’ union."
+    ],
+    "overview": "The authors edit document collections to plant paired numerical conflicts, run three delegation policies, capture execution traces and artifacts, and measure whether both conflict endpoints survive successive evidence stages and whether a judge marks the conflict as detected."
+  },
+  "open_questions": [
+    "Does preserving paired claims in worker handoffs improve Judge Pass without materially increasing generation spending?",
+    "Which reporting format best preserves both endpoints and their provenance: structured claims, verbatim excerpts, full traces, or targeted conflict packets?",
+    "Do the same retrieval-to-detection tradeoffs appear for non-numerical contradictions and domains outside Harvey LAB?",
+    "How do overlap, lead source access, and worker count independently affect evidence preservation and conflict detection?",
+    "Can online monitoring of Pair Recall predict downstream conflict-detection failures before final report generation?"
+  ],
+  "problem": {
+    "importance": "Delegation can increase exploration while distributing task-relevant facts across contexts, messages, and artifacts. A system may therefore retrieve both conflicting claims without presenting them jointly to the lead or final report.",
+    "scope": "The study is limited to controlled numerical conflicts injected into Harvey LAB due-diligence document-review tasks, comparing single-agent execution with discretionary and mandatory delegation across the evaluated model and run settings.",
+    "statement": "The paper studies whether evidence needed to detect a factual conflict remains available when a lead agent delegates document inspection to workers with separate contexts. It distinguishes evidence coverage from semantic conflict detection rather than treating retrieval as sufficient evidence of success."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Required with the paper’s existing worker reports and lead synthesis.",
+      "hypothesis": "A structured handoff containing both conflict endpoints, source identifiers, and provenance will increase conflict detection in split-evidence cases without requiring the lead to reread all source documents.",
+      "primary_metric": "Judge Pass on matched Split cases, with Worker Reports and Lead Evidence Pair Recall as secondary metrics.",
+      "stop_condition": "Stop if the structured handoff does not improve Split Judge Pass over the baseline after a preregistered number of task-level repetitions, or if generation spending exceeds the baseline by a predefined tolerance."
+    },
+    {
+      "baseline": "Single-agent execution and Required under the same supplied evidence, model, task, and conflict instances.",
+      "hypothesis": "Holding retrieved evidence constant while varying whether both claims are delivered to one worker or split across workers will isolate a causal provenance effect on conflict detection.",
+      "primary_metric": "Judge Pass conditioned on identical evidence, comparing Same and Split assignments.",
+      "stop_condition": "Stop if assignment cannot be randomized while preserving identical evidence, or if the resulting groups are too small for a predeclared task-clustered uncertainty estimate."
+    },
+    {
+      "baseline": "None, Optional, and strictly partitioned Required.",
+      "hypothesis": "Allowing controlled overlap between worker source partitions and limited lead source inspection will recover the detection advantage of Optional while retaining measurable delegation benefits.",
+      "primary_metric": "Judge Pass at fixed generation spending, jointly reported with Source Reads and Lead Evidence Pair Recall.",
+      "stop_condition": "Stop if overlap or lead inspection increases spending beyond the fixed budget tolerance without improving Judge Pass relative to Required, or if retrieval coverage rises while detection remains unchanged across preregistered repetitions."
+    }
+  ],
+  "provenance": {
+    "block_count": 147,
+    "document_sha256": "ed701977f4297d2c4f953851e86d70768807eb67e30178c1c57987935e9b66d8",
+    "generated_at": "2026-12-23T15:01:38.824047+00:00",
+    "metadata_sha256": "64bbe6a42a0c7fada5a0d80a076413e7e48305b539bd556e58b1b4fcbd4a119d",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "The supplied blocks describe a benchmark construction procedure, delegation policies, an evidence-flow profiler, endpoint matching, and grading criteria."
+    ],
+    "assessment": "The methodology is specified at a useful conceptual and measurement level, and the paper reports task, model, policy, and observation counts. Reproduction remains partial because implementation artifacts, raw data, exact prompts/configurations, and complete prospective checkpoint rules are not stated in the supplied material.",
+    "missing": [
+      "No source code, injected-document package, task-level data, raw traces, judge prompts, or executable evaluation scripts are stated in the supplied blocks.",
+      "The supplied blocks do not state a public artifact URL or a complete configuration sufficient to reproduce every run and checkpoint choice.",
+      "The supplied material does not provide uncertainty estimates accounting for repeated conflicts clustered within tasks."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper’s main controlled comparison under comparable generation spending.",
+      "evidence": [
+        {
+          "block_id": "b00065-579afe43bb",
+          "quote": "Required increases Source Reads Pair Recall to 68.7%, compared with 50.2% under None, but Judge Pass falls from 16.2% to 13.2%"
+        },
+        {
+          "block_id": "b00065-579afe43bb",
+          "quote": "Optional reaches 62.8% Source Pair Recall and 24.2% detection."
+        }
+      ],
+      "result": "Pooled mandatory delegation increased source-stage retrieval of complete conflict pairs relative to single-agent execution, while final conflict detection decreased; discretionary delegation had the highest pooled detection rate."
+    },
+    {
+      "context": "The stage-wise result directly supports the proposed bottleneck rather than attributing the entire loss to final report writing.",
+      "evidence": [
+        {
+          "block_id": "b00009-500a05bc3d",
+          "quote": "Under Required, Pair Recall falls from 68.7% at Source Reads to 24.4% at Lead Evidence."
+        },
+        {
+          "block_id": "b00068-47a59bf689",
+          "quote": "Source Reads contain both claims in 301 cases (68.7%), compared with 107 (24.4%) at Worker Reports and Lead Evidence."
+        },
+        {
+          "block_id": "b00068-47a59bf689",
+          "quote": "Of the 301 pairs present at Source Reads, 106 also appear in Worker Reports (35.2%)."
+        }
+      ],
+      "result": "The largest cumulative evidence loss under mandatory delegation occurred before or at the worker-to-lead handoff: source-stage pair recall was much higher than worker-report and lead-evidence pair recall."
+    },
+    {
+      "context": "The comparison uses identical model, run, task, and conflict instances grouped by the evidence distribution observed under Required.",
+      "evidence": [
+        {
+          "block_id": "b00071-aa4b518ce1",
+          "quote": "Required achieves Judge Pass on 38/111 observations (34.2%) in the Source Reads Same group, compared with 25/111 (22.5%) under None."
+        },
+        {
+          "block_id": "b00071-aa4b518ce1",
+          "quote": "In the Split group, it detects 19/190 (10.0%), compared with 36/190 (18.9%)."
+        }
+      ],
+      "result": "In matched Source Reads cohorts, mandatory delegation outperformed single-agent execution when one worker supplied both claims, but underperformed when the claims were split across workers."
+    },
+    {
+      "context": "This supports provenance as a relevant factor even after both claims are represented in lead evidence according to the paper’s grouping.",
+      "evidence": [
+        {
+          "block_id": "b00071-aa4b518ce1",
+          "quote": "Conditioning on Lead Evidence gives the same direction: 72.2% versus 33.3% for Same, and 17.1% versus 28.6% for Split."
+        }
+      ],
+      "result": "The direction was unchanged when cohorts were conditioned on Lead Evidence: cases with a single contributor had higher detection than split-contributor cases under mandatory delegation, while the split comparison favored single-agent execution."
+    },
+    {
+      "context": "These observations motivate the use of mandatory delegation for comparing delegated execution independently of delegation choice.",
+      "evidence": [
+        {
+          "block_id": "b00062-0fc0126d83",
+          "quote": "Under Optional, Haiku creates workers in all 22 executions, whereas GPT-5.6 does so in 9/22 and GPT-6 in 10/22"
+        },
+        {
+          "block_id": "b00062-0fc0126d83",
+          "quote": "both GPT models’ Worker Reports achieve Pair Recall of only 0.7% (1/146) under Optional"
+        },
+        {
+          "block_id": "b00062-0fc0126d83",
+          "quote": "Haiku’s workers achieve 37.0% under Optional and 30.8% under Required."
+        }
+      ],
+      "result": "The paper reports model-dependent discretionary delegation and worker contribution. Haiku delegated in every execution, while the two GPT models delegated in fewer executions; under Optional, the GPT models’ worker reports had very low pair recall."
+    }
+  ],
+  "title": "Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00078-1795531387",
+          "quote": "Supplying identical evidence while varying which agents receive it would help separate the effect of distribution from retrieval difficulty."
+        }
+      ],
+      "uncertainty": "It is unresolved how much of the Required-versus-None difference is caused by evidence distribution itself versus partitioned retrieval difficulty, restricted lead access, or mandatory delegation.",
+      "why_it_matters": "Without isolating these factors, the observed handoff and provenance effects cannot be cleanly interpreted as causal effects of distribution."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "tracing when both claims become jointly available would extend this analysis."
+        }
+      ],
+      "uncertainty": "The timing of joint availability is not identified by the cumulative stage measures.",
+      "why_it_matters": "A pair may become jointly available temporarily, late, or only through reconstruction; these pathways could imply different fixes."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00077-7a43091556",
+          "quote": "Broader document domains, non-numerical conflicts, and more repetitions would test how widely the observed patterns hold"
+        }
+      ],
+      "uncertainty": "The generality of the pattern beyond planted numerical conflicts and Harvey LAB tasks is unknown.",
+      "why_it_matters": "Real document-review conflicts may be qualitative, implicit, or distributed across more heterogeneous sources."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "abstract": "Agents that inherit memory can often check only a few of the source records behind it, so a memory system may leave a directive saying which record to check. The directive can name the record by its id, describe it with a criterion, or do both. We hold the intended record fixed and vary only this form. Doing both can undo what the criterion achieves alone: Claude Opus 5 checked the intended record in 40 of 40 episodes under the criterion, in none once the record's exact id was appended, and in one with no directive. Appending the id lowered these checks on three Claude models (Opus 5, Fable 5 and Fable 5.1), in a hand-written world and across 72 generated ones. It cost the other models compared there nothing, and some gained a great deal. Most of the reasons the three models gave for checking another record mention the directive, so it was not simply overlooked. On Opus 5, a suffix of as many characters without an id changed nothing, and checks fell even when no other record could fit the criterion. When the same words stood in the system prompt, the criterion worked with and without the id on all six models tested. We measure which record is checked, not whether decisions improve, and the cause remains open. Writers of memory that other agents read should not assume that adding the exact id helps: they should use the system prompt where they control it, and otherwise test the exact wording on the model that reads it.",
+  "arxiv_id": "2609.03450v3",
+  "authors": [
+    "Kazuki Nakayashiki"
+  ],
+  "canonical_url": "https://arxiv.org/abs/2609.03450v3",
+  "categories": [
+    "cs.IR",
+    "cs.AI",
+    "cs.CL"
+  ],
+  "comment": "Accepted to Findings of AAMAS 2027. 51 pages, 3 figures, 37 tables; the supplement is Sections S1-S9. v3 is the accepted version: shorter, reorganised and retitled; it adds two experiments and reports damaged text in the generated worlds (S6.3). Supplement and data: doi:10.5281/zenodo.25508928, doi:10.5281/zenodo.22883713",
+  "feeds": [
+    "arXiv: agents and RAG"
+  ],
+  "id": "arxiv:2609.03450v3",
+  "latest_seen_version": 3,
+  "paper_id": "2609.03450",
+  "paper_version_id": "2609.03450v3",
+  "published": "2026-09-03T07:05:38+00:00",
+  "schema_version": 1,
+  "source": "arxiv",
+  "source_type": "paper",
+  "title": "Pointer, Criterion, or Both? How Directive Form Changes What LLM Agents Verify in Inherited Memory",
+  "topics": [
+    "agents",
+    "rag",
+    "research"
+  ],
+  "updated": "2026-12-22T01:52:34+00:00",
+  "url": "https://arxiv.org/abs/2609.03450v3"
+}

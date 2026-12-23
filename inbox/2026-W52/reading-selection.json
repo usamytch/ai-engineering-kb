@@ -1,0 +1,125 @@
+{
+  "selection_basis": "Editorial selection for long-term memory, retrieval, user control, speech and agent evaluation. Includes follow-up versions. AI drafts for reading, no human approval.",
+  "papers": [
+    {
+      "id": "2612.25673v1",
+      "reason": "Test when two speakers sharing a kinship term get assigned one identity."
+    },
+    {
+      "id": "2612.28144v1",
+      "reason": "Check which source dependencies survive consolidation and withdrawal."
+    },
+    {
+      "id": "2612.33038v1",
+      "reason": "Compare forgetting a target with preservation of its valid siblings."
+    },
+    {
+      "id": "2612.21999v2",
+      "reason": "Distinguish read-time repairs from persistent edits and context displacement."
+    },
+    {
+      "id": "2612.30095v1",
+      "reason": "Recheck sparse retrieval against dense retrieval at matched granularity."
+    },
+    {
+      "id": "2612.34253v1",
+      "reason": "Test retrieval completeness when the answer requires a set of events."
+    },
+    {
+      "id": "2612.34037v1",
+      "reason": "Separate current and historical facts in version-aware retrieval."
+    },
+    {
+      "id": "2612.24625v1",
+      "reason": "Inspect abstention under deletion and partial orders on the evidence."
+    },
+    {
+      "id": "2609.32590v2",
+      "reason": "Revisit the delivery adapter and the regressions on knowledge updates."
+    },
+    {
+      "id": "2611.22245v3",
+      "reason": "Revisit conflict loss in the handoff from workers to the lead."
+    },
+    {
+      "id": "2612.04967v2",
+      "reason": "Check what changed in coverage measurement on real order histories."
+    },
+    {
+      "id": "2612.23471v1",
+      "reason": "Inspect whether speaker history actually helps named entities in speech."
+    },
+    {
+      "id": "2612.37536v1",
+      "reason": "Compare the cost and benefit of a specialized memory writer."
+    },
+    {
+      "id": "2612.36217v1",
+      "reason": "Audit when a contradiction may retire a stored fact."
+    },
+    {
+      "id": "2609.03450v3",
+      "reason": "Separate verification of inherited records from task success."
+    },
+    {
+      "id": "2612.33267v1",
+      "reason": "Inspect the link between offline relevance and production personalization."
+    },
+    {
+      "id": "2612.32428v1",
+      "reason": "Separate permission checks from ability to recall permitted evidence."
+    },
+    {
+      "id": "2612.31810v1",
+      "reason": "Compare user expectations with visible control of long-lived memory."
+    },
+    {
+      "id": "2612.31089v1",
+      "reason": "Examine the boundary between remembered intent and authority to act."
+    },
+    {
+      "id": "2612.25039v1",
+      "reason": "Distinguish loss at ingestion from failure at retrieval."
+    },
+    {
+      "id": "2612.29983v2",
+      "reason": "Inspect tradeoffs when several people share an assistant."
+    },
+    {
+      "id": "2612.36176v1",
+      "reason": "Check how users changing their mind affect tool execution."
+    },
+    {
+      "id": "2609.00949v3",
+      "reason": "Break down tool errors by action class and model."
+    },
+    {
+      "id": "2610.04433v3",
+      "reason": "Measure harness effects against variance across repeated runs."
+    },
+    {
+      "id": "2610.20116v2",
+      "reason": "Test whether preserving commitments reduces confident errors after compaction."
+    },
+    {
+      "id": "2612.22551v1",
+      "reason": "Compare lexical retention to answer quality under context compression."
+    },
+    {
+      "id": "2612.25352v2",
+      "reason": "Price stable prefixes and resets on replayed traces."
+    },
+    {
+      "id": "2605.10870v2",
+      "reason": "Check decision utility under a fixed memory budget."
+    },
+    {
+      "id": "2612.30628v1",
+      "reason": "Audit a field experiment where containment, repeat calls, latency and total cost move in different directions."
+    },
+    {
+      "id": "2612.27994v1",
+      "reason": "Evaluate how the timing of tool calls affects cache restoration and end-to-end agent latency."
+    }
+  ]
+}

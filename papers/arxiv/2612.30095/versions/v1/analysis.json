@@ -1,0 +1,607 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High. The paper combines a clear imprint-following framing, rarity- and session-specificity-weighted exact matching, and a shared Token Profile Table for retrieval and consolidation.",
+    "rationale": "The evidence supports a substantial and controlled retrieval improvement over listed memory systems, including matched-pipeline comparisons and ablations. Confidence is moderated by the simplified theoretical model, dependence on a fixed English tokenizer, limited significance reporting outside LoCoMo, and the lack of independently inspectable artifacts in the supplied material.",
+    "recommended_action": "read",
+    "usefulness": "High for conversational memory workloads dominated by repeated rare identifiers, especially where CPU-only query-time retrieval and incremental indexing matter. Usefulness is lower for lexical mismatch, temporal reasoning, and open-domain evidence synthesis."
+  },
+  "claims": [
+    {
+      "claim": "The paper's central thesis is that the retrieval primitive, not the memory structure, is the main bottleneck for personal recall because dense embeddings average away rare identifiers.",
+      "evidence": [
+        {
+          "block_id": "b00007-3fea1e62a9",
+          "quote": "The unresolved issue is therefore not the structure of memory but its retrieval primitive: however elaborately memory is organized, the final ranking step dilutes the rare token signals on which recall depends."
+        }
+      ]
+    },
+    {
+      "claim": "IMPRINT reframes recall as following rare-token imprints to their source sessions and implements this with an IDF-weighted exact-token score.",
+      "evidence": [
+        {
+          "block_id": "b00008-e49ddb3218",
+          "quote": "treat each rare token as an imprint, a distinctive trace that points to the original session"
+        },
+        {
+          "block_id": "b00008-e49ddb3218",
+          "quote": "scores sessions by IDF-weighted exact-token overlap with the query"
+        }
+      ]
+    },
+    {
+      "claim": "The Token Profile Table is incrementally updated and past sessions are not reprocessed.",
+      "evidence": [
+        {
+          "block_id": "b00030-d2af283e08",
+          "quote": "Construction is strictly incremental: past sessions are never reprocessed."
+        }
+      ]
+    },
+    {
+      "claim": "The theorem states that imprint scoring retains a positive separation margin independent of retrieval-unit length, while the dense margin decreases with length under the stated model.",
+      "evidence": [
+        {
+          "block_id": "b00077-92b9171d88",
+          "quote": "sImp​(q,u+)−sImp​(q,u−)≥w⁡(t⋆)​log⁡2> 0for every ​L"
+        },
+        {
+          "block_id": "b00079-1696d1e538",
+          "quote": "𝔼[sdense(q,u+)−sdense(q,u−)]=1L(1+O(d−1/2))"
+        },
+        {
+          "block_id": "b00080-baf06dedfc",
+          "quote": "the margin-to-noise ratio of the dense rule is Θ⁡(d/L) and decreases with the unit length"
+        }
+      ]
+    },
+    {
+      "claim": "The authors state that consolidation affects generation context rather than retrieval ranking.",
+      "evidence": [
+        {
+          "block_id": "b00056-81d6976daf",
+          "quote": "consolidation never changes the ranking: κ enters only the retention weight"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00098-4fde69ac2b",
+            "quote": "We isolate three design choices: the weight formula, the dense–sparse mixing α, and per-category retrieval patterns."
+          },
+          {
+            "block_id": "b00099-d9874891d8",
+            "quote": "Removing all weighting (uniform) collapses R@1"
+          }
+        ],
+        "text": "Weight-formula ablations remove all weighting, remove session specificity, or use the four-factor relational weight at retrieval."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00100-fadec9c73b",
+            "quote": "Pure imprint-following (α=0) already achieves R@3 =72.2 on LoCoMo"
+          },
+          {
+            "block_id": "b00100-fadec9c73b",
+            "quote": "dense-dominant mixing (α=0.7) drops 6.5 points"
+          }
+        ],
+        "text": "Mixing ablations compare pure imprint scoring, the fixed α=0.3 configuration, and dense-dominant α=0.7."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00304-476b06f0dc",
+            "quote": "with the retrieval ranking, the raw session context, the prompts, and the generator held fixed"
+          }
+        ],
+        "text": "Context-assembly ablations hold retrieval, raw session context, prompts, and generator fixed while varying the Memory Units block."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00089-00fe5bfe1c",
+            "quote": "session-level Contriever"
+          },
+          {
+            "block_id": "b00089-00fe5bfe1c",
+            "quote": "HippoRAG 2"
+          },
+          {
+            "block_id": "b00089-00fe5bfe1c",
+            "quote": "session-level BM25"
+          }
+        ],
+        "text": "The unified memory-system comparison includes Contriever, RecurSum, MPC, SeCom, MemGAS, HippoRAG 2, RAPTOR, and A-Mem; session-level BM25 and turn-level retrievers are also evaluated."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00320-f0616756f8",
+            "quote": "turn-level Contriever 52.48 / 16.53 and 64.89 / 18.53; turn-level BM25 72.21 / 20.00 and 58.51 / 18.00; the BM25 + Contriever hybrid"
+          }
+        ],
+        "text": "Turn-level Contriever, turn-level BM25, and a BM25 + Contriever hybrid are compared under the same tokenizer, units, top-3 protocol, and generation pipeline."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00320-f0616756f8",
+            "quote": "We do not treat them as baselines, since they are trained specifically for retrieval"
+          }
+        ],
+        "text": "SPLADE v2 and ColBERTv2 are reported as reference points rather than baselines because they are trained specifically for retrieval."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00088-e5f2c661ae",
+            "quote": "LoCoMo (Maharana et al., 2024) (27 sessions per conversation)"
+          },
+          {
+            "block_id": "b00332-5d66ca75ff",
+            "quote": "LoCoMo 10 27.2 11.1 ∼806 0.22M 1,986"
+          }
+        ],
+        "text": "LoCoMo: 27 sessions per conversation in the main description; the appendix reports 10 conversations, 27.2 sessions per conversation, and 1,986 QA pairs."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00088-e5f2c661ae",
+            "quote": "LongMemEval (Wu et al., 2025a) (about 500 sessions per question)"
+          },
+          {
+            "block_id": "b00088-e5f2c661ae",
+            "quote": "its 30 abstention questions are excluded from retrieval metrics"
+          },
+          {
+            "block_id": "b00332-5d66ca75ff",
+            "quote": "LongMemEval 500 502 5.2 ∼2,214 114M (1.1M per question) 500"
+          }
+        ],
+        "text": "LongMemEval: about 500 sessions per question, with 500 conversations/questions in the corpus summary; 30 abstention questions are excluded from retrieval metrics."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00090-bcd592f929",
+            "quote": "Retrieval: Recall@k and NDCG@k for k∈{3,5,10}. Generation: QA-F1 (F1), BLEU-4 (B-4), ROUGE-1 (R-1), ROUGE-L (R-L), BERTScore (BS)."
+          }
+        ],
+        "text": "Retrieval metrics are Recall@k and NDCG@k for k in {3,5,10}; generation metrics are QA-F1, BLEU-4, ROUGE-1, ROUGE-L, and BERTScore."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00262-beea6dd9d4",
+            "quote": "We report Recall@k (all) as the primary retrieval metric"
+          },
+          {
+            "block_id": "b00264-f658a749b4",
+            "quote": "All generation scores are computed by generation.py from the same answer strings"
+          }
+        ],
+        "text": "The evaluation protocol reports Recall@k (all) as the primary retrieval metric and derives generation scores from the same answer strings using documented implementations."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00296-6b936f35c9",
+            "quote": "Original 74.47"
+          },
+          {
+            "block_id": "b00296-6b936f35c9",
+            "quote": "Alias / abbreviation 52.11 (-22.36)"
+          },
+          {
+            "block_id": "b00296-6b936f35c9",
+            "quote": "Paraphrase 58.61 (-15.86)"
+          }
+        ],
+        "text": "IMPRINT is less effective under lexical mismatch: its Recall@3 falls from 74.47 to 52.11 with aliases/abbreviations and to 58.61 with paraphrases."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00101-36a17d34e9",
+            "quote": "Temporal questions reach 16.1 F1, while open-domain questions remain challenging because they require reasoning over retrieved evidence beyond entity matching."
+          }
+        ],
+        "text": "Temporal and open-domain questions remain difficult; the paper states that open-domain questions require reasoning beyond entity matching."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00104-509f9c7eae",
+            "quote": "Every retriever we run loses 18–21 Recall@3 from 50 to 500 sessions"
+          }
+        ],
+        "text": "Every retriever loses 18–21 Recall@3 from 50 to 500 sessions, so scaling remains difficult even though IMPRINT retains the reported ordering advantage."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00306-272cd656eb",
+            "quote": "None (sessions only) 20.77 18.63"
+          },
+          {
+            "block_id": "b00306-272cd656eb",
+            "quote": "Consolidated only (de≥1), depth order, cap 60 (ours) 21.57 18.41"
+          }
+        ],
+        "text": "Consolidated context hurts LongMemEval in one context-assembly comparison, where the chosen consolidated-only rule reports 18.41 QA-F1 versus 18.63 for sessions only."
+      }
+    ]
+  },
+  "executive_summary": "IMPRINT argues that dense cosine retrieval, rather than memory organization, limits long-term conversational recall because mean pooling dilutes rare user-specific identifiers. It replaces this bottleneck with IDF- and session-specificity-weighted exact token matching backed by an incremental Token Profile Table, plus optional online consolidation. The paper proves a length-independent sparse margin under its theoretical model and reports strong controlled results on LoCoMo and LongMemEval. IMPRINT leads the listed memory baselines on retrieval and nearly all generation metrics, but lexical mismatch, temporal/open-domain reasoning, fixed English tokenization, and reliance on a simplified dense model remain important validity threats.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00086-6099317bb2",
+          "quote": "The model deliberately omits semantic structure and encoder anisotropy"
+        },
+        {
+          "block_id": "b00201-280c71fabb",
+          "quote": "the model’s constants are not predictive"
+        }
+      ],
+      "limitation": "The theoretical dense analysis uses a bag-of-random-vectors model without semantic structure or encoder anisotropy, and the paper says its constants are not predictive."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00199-26617d4a2f",
+          "quote": "We make no robustness claim across tokenizers."
+        },
+        {
+          "block_id": "b00199-26617d4a2f",
+          "quote": "All results use the Contriever WordPiece tokenizer"
+        }
+      ],
+      "limitation": "The reported method depends on exact subword overlap and makes no robustness claim across tokenizers; all results use the Contriever WordPiece tokenizer."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00114-474d06264f",
+          "quote": "retrievers trained for retrieval (SPLADE, ColBERTv2) may keep a recall edge"
+        },
+        {
+          "block_id": "b00320-f0616756f8",
+          "quote": "they retain a 1.5–4 point Recall@3 edge"
+        }
+      ],
+      "limitation": "Training-based retrievers may retain a recall advantage, and the paper reports a 1.5–4 point Recall@3 edge for SPLADE v2 and ColBERTv2 reference runs."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00120-63c3654481",
+          "quote": "a deployed Token Profile Table is personally identifying data"
+        },
+        {
+          "block_id": "b00351-efe6967ee9",
+          "quote": "an adversary who exfiltrates the table can recover identifying details with high fidelity"
+        }
+      ],
+      "limitation": "The Token Profile Table preserves rare identifiers verbatim, creating personally identifying-data and surveillance risks in deployment."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00310-ab1567b21e",
+          "quote": "We report this analysis on LoCoMo (n=1,974 distinct questions"
+        },
+        {
+          "block_id": "b00093-fad3e6d439",
+          "quote": "every LoCoMo gain over MemGAS re-run under our pipeline is significant at p<10−4"
+        }
+      ],
+      "limitation": "The paper's strongest significance analysis is reported on LoCoMo, while the supplied blocks do not provide an equivalent paired significance analysis for LongMemEval."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The theoretical model uses blocks of independent background tokens and a planted rare identifier; it deliberately omits semantic structure and encoder anisotropy.",
+      "Exact subword overlap is available because all reported results use the Contriever WordPiece tokenizer.",
+      "The theoretical dense result concerns mean pooling; max or attention pooling is discussed as outside the main comparison.",
+      "The evaluation uses fixed hyperparameters across datasets and reports no dataset-specific tuning."
+    ],
+    "key_components": [
+      "Token Profile Table: a single structure serves as the retrieval inverted index and the statistical driver of memory consolidation.",
+      "Imprint-following score: query tokens contribute through rarity-weighted exact overlap with session term frequencies; common tokens receive zero IDF weight when present in every session.",
+      "Optional dense complement: turn-level Contriever embeddings are max-pooled to sessions and blended with normalized imprint scores using a fixed coefficient.",
+      "Online consolidation pool: near-duplicate entries are merged using IDF-weighted token states; pruning uses retrieval weight, consolidation count, and co-occurrence richness.",
+      "Filter–generate pipeline: consolidated memory units are placed before raw retrieved sessions, while the generation prompt is shared with baselines apart from the exposed pool block."
+    ],
+    "overview": "IMPRINT represents each token in an incremental Token Profile Table containing document frequency, session incidence, consolidation count, and co-occurrence neighborhood. It scores sessions by IDF- and session-specificity-weighted exact token overlap, optionally blends this score with turn-level dense retrieval, and uses the same table to drive online consolidation of repeated context for generation."
+  },
+  "open_questions": [
+    "Can adaptive, multilingual, or normalization-aware tokenization preserve rare identifiers without sacrificing exact-match precision?",
+    "How does IMPRINT compare with SPLADE, ColBERTv2, or other trained retrievers when all systems use the same memory units, prompts, generator, and evaluation harness?",
+    "Can query expansion or entity linking recover aliases and paraphrases without substantially increasing false positives?",
+    "What privacy guarantees, deletion semantics, and access controls are required when the Token Profile Table stores identifiers verbatim?",
+    "How should retrieval combine rare-entity matching with temporal and open-domain reasoning?"
+  ],
+  "problem": {
+    "importance": "The authors argue that personal memory quality increasingly determines user experience as interaction histories grow, and that dense retrieval dilutes the rare token signals needed for recall.",
+    "scope": "The method and experiments concern session retrieval and downstream answer generation on LoCoMo and LongMemEval, with nested LongMemEval subsets for scaling. The theoretical comparison is specifically between imprint scoring and mean-pooled dense scoring; the paper explicitly treats the BM25 granularity effect as empirical.",
+    "statement": "The paper studies retrieval for long-term conversational-agent memory, where a query must identify relevant sessions before answer generation. It frames the central problem as loss of rare, user-specific identifiers in mean-pooled dense embeddings."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Turn-level SPLADE v2 and ColBERTv2 under the same pipeline as IMPRINT and turn-level Contriever.",
+      "hypothesis": "IMPRINT's advantage over trained retrievers will shrink but remain positive when all methods use the identical turn-level units, top-3 protocol, generator, and prompts.",
+      "primary_metric": "Recall@3 and QA-F1 on LoCoMo and LongMemEval, with paired per-question confidence intervals.",
+      "stop_condition": "Stop if IMPRINT's Recall@3 lead is below 1 point on both benchmarks or if the comparison cannot reproduce identical pipeline conditions."
+    },
+    {
+      "baseline": "Contriever WordPiece IMPRINT with α=0.3.",
+      "hypothesis": "A multilingual or adaptive tokenizer can improve lexical-mismatch robustness without reducing original-query retrieval.",
+      "primary_metric": "Recall@3 on original, alias, abbreviation, paraphrase, typo, and multilingual query sets, plus QA-F1.",
+      "stop_condition": "Stop if the candidate tokenizer improves perturbed-query Recall@3 by less than 5 points while reducing original-query Recall@3 by more than 1 point."
+    },
+    {
+      "baseline": "Current IMPRINT α=0.3 and pure turn-level Contriever.",
+      "hypothesis": "A query-time hybrid that adds controlled alias/paraphrase expansion will recover lexical-mismatch losses while preserving rare-token precision.",
+      "primary_metric": "Recall@3, precision of retrieved gold sessions, and QA-F1 under the perturbations reported in the paper.",
+      "stop_condition": "Stop if perturbed-query Recall@3 does not improve by at least 5 points or if gold-session precision decreases by more than 3 points."
+    }
+  ],
+  "provenance": {
+    "block_count": 355,
+    "document_sha256": "dff3a1439792186226bfcc28c10ff6fbf65c66829a270a542e258288ed40a8c3",
+    "generated_at": "2026-12-23T15:01:43.098132+00:00",
+    "metadata_sha256": "aba8935c2d2e7e7e785cbc3aa2c630c4a53725c8055787ec3c7b751fc3940cf6",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Supplementary code including retrieval.py and generation.py.",
+      "Baseline runner for sparse and late-interaction comparisons.",
+      "Algorithms 1 and 2, complete hyperparameter table, prompts, evaluation protocol, and dataset-processing documentation.",
+      "Reported software versions and compute-budget details."
+    ],
+    "assessment": "The paper provides unusually complete procedural documentation: deterministic retrieval, fixed hyperparameters, algorithms, prompts, evaluation definitions, dataset processing, software versions, and named scripts are stated. Reproducibility is therefore strong at the documentation level, but artifact availability cannot be independently verified from the supplied blocks.",
+    "missing": [
+      "The supplied blocks do not include the repository contents, dataset files, model checkpoints, or run logs.",
+      "The supplied blocks do not expose the exact scripts or commit/version identifiers needed to independently verify the implementation artifact."
+    ],
+    "status": "strong"
+  },
+  "results": [
+    {
+      "context": "Main Table 1 comparison under the unified evaluation pipeline.",
+      "evidence": [
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "IMPRINT 74.42 76.97 80.77 79.98 87.76 82.22 21.60"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Δ +13.90 +14.64 +10.08 +12.99 +5.74 +11.33 +3.92"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Retrieval Generation Method R@3 N@3 R@5 N@5 R@10 N@10 F1"
+        }
+      ],
+      "result": "On LoCoMo, IMPRINT reports 74.42 Recall@3 and 21.60 QA-F1, exceeding the strongest listed memory baseline by +13.90 Recall@3 and +3.92 QA-F1."
+    },
+    {
+      "context": "Main Table 1 comparison on the longer-haystack benchmark.",
+      "evidence": [
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "IMPRINT 66.81 74.66 77.02 77.96 84.04 80.08 18.68"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Δ +15.75 +13.30 +13.40 +11.89 +7.02 +10.62 +1.83"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Retrieval Generation Method R@3 N@3 R@5 N@5 R@10 N@10 F1"
+        }
+      ],
+      "result": "On LongMemEval, IMPRINT reports 66.81 Recall@3 and 18.68 QA-F1, with a +15.75 Recall@3 and +1.83 QA-F1 gain over the strongest listed memory baseline."
+    },
+    {
+      "context": "Controlled comparison with the strongest training-free dense alternative listed by the paper.",
+      "evidence": [
+        {
+          "block_id": "b00316-7c36ba2d16",
+          "quote": "IMPRINT 74.42 21.60 66.81 18.68 Δ +21.94 +5.07 +1.92 +0.15"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Retrieval Generation Method R@3 N@3 R@5 N@5 R@10 N@10 F1"
+        }
+      ],
+      "result": "Against turn-level Contriever under the identical pipeline, IMPRINT gains +21.94 Recall@3 and +5.07 QA-F1 on LoCoMo, but only +1.92 Recall@3 and +0.15 QA-F1 on LongMemEval."
+    },
+    {
+      "context": "Same-tokenizer comparison crossing scoring rule with session-versus-turn segmentation.",
+      "evidence": [
+        {
+          "block_id": "b00095-adffc745ae",
+          "quote": "Imprint weighting alone reaches 72.4 / 60.2 R@3 from a session-level index"
+        },
+        {
+          "block_id": "b00095-adffc745ae",
+          "quote": "moves by only +1.1 / −3.2 when the unit shrinks to a turn"
+        },
+        {
+          "block_id": "b00095-adffc745ae",
+          "quote": "turn-level units gain dense scoring +4.0 / +29.6"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Retrieval Generation Method R@3 N@3 R@5 N@5 R@10 N@10 F1"
+        }
+      ],
+      "result": "The granularity study supports the paper's proposed mechanism: imprint scoring changes by +1.1 on LoCoMo and −3.2 on LongMemEval when moving from session to turn units, while dense scoring gains +4.0 and +29.6 Recall@3."
+    },
+    {
+      "context": "Ablations of weighting and sparse–dense mixing.",
+      "evidence": [
+        {
+          "block_id": "b00099-d9874891d8",
+          "quote": "Removing all weighting (uniform) collapses R@1 by 25.1 (57.05→31.92); removing only session specificity costs 1.0"
+        },
+        {
+          "block_id": "b00100-fadec9c73b",
+          "quote": "Pure imprint-following (α=0) already achieves R@3 =72.2 on LoCoMo"
+        },
+        {
+          "block_id": "b00100-fadec9c73b",
+          "quote": "dense-dominant mixing (α=0.7) drops 6.5 points"
+        },
+        {
+          "block_id": "b00084-5a8fc6cd40",
+          "quote": "Retrieval Generation Method R@3 N@3 R@5 N@5 R@10 N@10 F1"
+        }
+      ],
+      "result": "Removing all weighting reduces LoCoMo R@1 from 57.05 to 31.92, while removing only session specificity costs 1.0; pure imprint scoring reaches 72.2 Recall@3 on LoCoMo and dense-dominant mixing at α=0.7 drops 6.5 points."
+    }
+  ],
+  "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00199-26617d4a2f",
+          "quote": "Changing the tokenizer changes which strings are imprints."
+        },
+        {
+          "block_id": "b00199-26617d4a2f",
+          "quote": "We make no robustness claim across tokenizers."
+        }
+      ],
+      "uncertainty": "How well does imprint-following transfer to multilingual or adaptive-tokenizer settings?",
+      "why_it_matters": "The method's signal depends on exact subword overlap, and the paper explicitly makes no cross-tokenizer robustness claim."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00320-f0616756f8",
+          "quote": "We do not treat them as baselines, since they are trained specifically for retrieval"
+        },
+        {
+          "block_id": "b00320-f0616756f8",
+          "quote": "they retain a 1.5–4 point Recall@3 edge"
+        }
+      ],
+      "uncertainty": "How much of the observed advantage persists against retrieval-trained systems under the same memory-specific protocol?",
+      "why_it_matters": "The paper reports trained retrievers only as reference points and says they retain a Recall@3 edge."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00304-476b06f0dc",
+          "quote": "but hurts on LongMemEval, where merging is rarer"
+        },
+        {
+          "block_id": "b00304-476b06f0dc",
+          "quote": "where consolidation is essentially inactive"
+        }
+      ],
+      "uncertainty": "Whether the consolidation pool is broadly beneficial on realistic long-horizon assistant data remains unresolved.",
+      "why_it_matters": "The pool improves LoCoMo but has limited or negative effect in LongMemEval, where merges are rarer and duplication is more common."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00201-280c71fabb",
+          "quote": "The bag-of-random-vectors model isolates one mechanism, dilution by mean pooling"
+        },
+        {
+          "block_id": "b00201-280c71fabb",
+          "quote": "the model’s constants are not predictive"
+        }
+      ],
+      "uncertainty": "Whether the theorem's length dependence predicts real dense retrievers beyond mean pooling is uncertain.",
+      "why_it_matters": "The analysis omits semantic structure and anisotropy and states that its constants are not predictive."
+    }
+  ]
+}

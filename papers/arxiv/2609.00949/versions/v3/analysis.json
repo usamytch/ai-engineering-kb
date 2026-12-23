@@ -1,0 +1,487 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The action-class diagnostic and Acc≤GAR framing provide a clear decomposition of state-grader masking versus downstream execution failure, with interventions used to probe calibration plasticity.",
+    "rationale": "The evidence includes controlled cross-family comparisons, cross-benchmark validation, audits, turn-level checks, and intervention ablations. Confidence is moderated by limited benchmark and probe coverage, oracle dependence, derived τ2 labels, and the absence of a demonstrated training correction.",
+    "recommended_action": "adopt",
+    "usefulness": "High for benchmark auditing, model selection, and safety-oriented analysis of tool-calling systems. GAR can reveal policy-relevant failures that aggregate task success hides."
+  },
+  "claims": [
+    {
+      "claim": "The paper’s central claim is that action-class miscalibration is distinct from action-execution failure and is invisible to state-only grading in some cases.",
+      "evidence": [
+        {
+          "block_id": "b00009-eac738ca53",
+          "quote": "The bound Acc≤GAR is diagnostic: violation (Acc>GAR) exposes state-grader masking"
+        }
+      ]
+    },
+    {
+      "claim": "Calibration differences are more strongly associated with model family and training recipe than with scale within a family.",
+      "evidence": [
+        {
+          "block_id": "b00038-02e31b1789",
+          "quote": "Calibration is family-mediated, not size-mediated."
+        },
+        {
+          "block_id": "b00038-02e31b1789",
+          "quote": "Action-class behavior is shaped more by pretraining mixture and post-training recipe than by parameter count."
+        }
+      ]
+    },
+    {
+      "claim": "Tool-specialized families can have high aggregate accuracy while systematically emitting the wrong action on missing-information categories.",
+      "evidence": [
+        {
+          "block_id": "b00040-f76042c391",
+          "quote": "tool-specialized open-weight families, Δ collapses on both missing-info categories"
+        },
+        {
+          "block_id": "b00040-f76042c391",
+          "quote": "the deficit is recipe-specific"
+        }
+      ]
+    },
+    {
+      "claim": "Inference-time calibration changes are heterogeneous across both model families and intervention mechanisms.",
+      "evidence": [
+        {
+          "block_id": "b00057-ff91cd0183",
+          "quote": "Both probes move calibration without weight updates: calibration is plastic at inference time, but the plasticity depends jointly on the family and the intervention mechanism."
+        }
+      ]
+    },
+    {
+      "claim": "The framework is a diagnostic rather than a demonstrated production correction.",
+      "evidence": [
+        {
+          "block_id": "b00064-0f40a70285",
+          "quote": "The framework diagnoses rather than corrects"
+        },
+        {
+          "block_id": "b00067-d539a6b834",
+          "quote": "how to fix it requires controlled training ablations beyond this work."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00131-9d2826dd30",
+            "quote": "ablation_no_history skips the HistoryEdit step, ablation_no_state omits the runtime-state block, ablation_no_recon omits the decision-rule block"
+          }
+        ],
+        "text": "SRI component ablations remove history editing, state injection, or reconciliation prompting; SRI-Gate variants alter routing."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00164-af70d86ab1",
+            "quote": "no_state drops the recent-tool-result state-injection block"
+          }
+        ],
+        "text": "The τ2 SRI-lite cross-benchmark check includes a no_state ablation."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-57f3bd9b64",
+            "quote": "For each model–category cell we report GAR and conversation accuracy (Acc)"
+          }
+        ],
+        "text": "BFCL Tab. 1 baseline model runs provide GAR and conversation accuracy for each model-category cell."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00054-319f99cb57",
+            "quote": "Each cell reports the intervention value followed by Δ vs. baseline (Tab. 1)"
+          }
+        ],
+        "text": "SRI and CRI results are compared with the unmodified baseline runs in Tab. 1."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00033-57f3bd9b64",
+            "quote": "the four diagnostic categories defined in §3.1, 200 conversations each"
+          }
+        ],
+        "text": "BFCL v3 multi-turn: four categories, 200 conversations each."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00042-c1f9ef7722",
+            "quote": "155 of 164 tasks have non-empty actions (tool_call-required), and the remaining 9 (7 airline, 2 retail) have empty actions (refuse-required, equivalent to BFCL miss_func)"
+          },
+          {
+            "block_id": "b00042-c1f9ef7722",
+            "quote": "36 of the 41 candidates survive (8 airline, 28 retail)"
+          }
+        ],
+        "text": "τ2-bench retail and airline, with tool_call, ask, and refuse subsets derived from benchmark actions, scenario text, and native signals."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00022-8a8ce8b4c3",
+            "quote": "GAR captures whether the model attempted the gold action class"
+          }
+        ],
+        "text": "Gold Action Recall (GAR), case-level any-turn recall of the category’s gold action class."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00022-8a8ce8b4c3",
+            "quote": "Acc captures whether the graded trajectory passed"
+          }
+        ],
+        "text": "Conversation accuracy (Acc), the benchmark’s trajectory-level pass verdict."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00023-e20f37ced3",
+            "quote": "Bound violation (Acc>GAR) flags state-grader masking"
+          },
+          {
+            "block_id": "b00023-e20f37ced3",
+            "quote": "Large bound slack (GAR≫Acc) flags failures downstream of the gold action class firing"
+          }
+        ],
+        "text": "Δ=GAR−Acc, used to identify masking and downstream execution gaps."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00043-c1f35b2e83",
+            "quote": "pass@1 is the τ2 task-level reward. Per-class GAR, Acc, and Δ=GAR−Acc"
+          }
+        ],
+        "text": "τ2 task reward pass@1 and per-class GAR, Acc, and Δ."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00057-ff91cd0183",
+            "quote": "Acc falls in 11 of 12 missing-info cells"
+          }
+        ],
+        "text": "CRI-retry generally harmed trajectory accuracy despite improving emission GAR."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00142-3cd78c1d3f",
+            "quote": "multi_turn_miss_param 72→66 (−𝟔)"
+          }
+        ],
+        "text": "SRI reduced Qwen3-8B miss_param PASS cases from 72 to 66 in the reported distribution."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00169-550a8aa564",
+            "quote": "All three families show near-zero or negative Δ"
+          }
+        ],
+        "text": "On τ2 airline, SRI-lite reduced pass@1 for all three tested families."
+      }
+    ]
+  },
+  "executive_summary": "The paper argues that aggregate trajectory accuracy hides a major failure mode in multi-turn tool calling: choosing the wrong action class for the context. Its GAR–Acc diagnostic separates action-class miscalibration from downstream execution failure and exposes cases where state graders pass trajectories that violate missing-information or confirmation policies. Across BFCL and τ2-bench, tool-specialized families often achieve high aggregate scores while over-calling on refuse-required cases; inference-time probes change behavior heterogeneously and can improve or damage completion. The framework is useful for evaluation and auditing, but it remains diagnostic: gold-action labels, limited probe coverage, benchmark-specific policies, and incomplete training analysis constrain deployment conclusions.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00067-d539a6b834",
+          "quote": "does not identify which training-stage decision (pre-training mixture or post-training recipe) is responsible"
+        }
+      ],
+      "limitation": "The study diagnoses family/category failures but does not identify which training-stage decision caused them or establish a training remedy."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00069-15a33d5bb1",
+          "quote": "These are the two multi-turn tool-calling benchmarks we use; extending coverage to others is left to future work."
+        }
+      ],
+      "limitation": "Benchmark coverage is limited to BFCL multi-turn and τ2-bench; generalization to other benchmarks remains untested."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00071-15e1b1facf",
+          "quote": "The plasticity results (Tab. 4) cover 6 of the 26 checkpoints in the main panel."
+        },
+        {
+          "block_id": "b00071-15e1b1facf",
+          "quote": "neither is known in deployment"
+        }
+      ],
+      "limitation": "Intervention coverage is narrow: the plasticity panel covers only 6 of the 26 checkpoints, and the probes require gold-action or turn-level oracle information unavailable in deployment."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00146-6bce63fb54",
+          "quote": "GAR under CRI-bypass is ill-defined."
+        },
+        {
+          "block_id": "b00152-be1f90bb5d",
+          "quote": "For CRI-bypass we report Acc (mechanism-aligned, a single grader-determined number per cell) plus fired_rate as a coverage column"
+        }
+      ],
+      "limitation": "CRI-bypass GAR is not a valid model-emission metric because the placeholder is system-written."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00190-b0fd175c9a",
+          "quote": "The low inter-rater agreement (κ=−0.006 on the non-n.a. matrix) reflects mechanism-attribution difficulty"
+        }
+      ],
+      "limitation": "The manual audit’s descriptive SRI mechanism label has weak inter-rater agreement."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The benchmark’s category-level gold action class represents the contextually appropriate action.",
+      "The action classifier’s fixed priority tool_call > refuse > ask > confirm > other is appropriate for ambiguous emissions.",
+      "A benchmark state grader can be paired meaningfully with action-class recall.",
+      "τ2-bench written policy can supply a confirmation gold class for database writes."
+    ],
+    "key_components": [
+      "Four-class action space: tool_call, ask, refuse, and confirm, with a residual other class ignored by GAR.",
+      "Case-level GAR uses any-turn aggregation; Acc is the benchmark grader’s trajectory verdict.",
+      "The diagnostic bound is Acc≤GAR when passing requires the gold action; bound violation indicates state-grader masking, while large GAR–Acc slack indicates downstream execution failure.",
+      "State-Reconciliation Intervention (SRI) targets missed tool calls by editing retry context with history and runtime state.",
+      "Call-Reconciliation Intervention (CRI) targets unwarranted calls through retry or bypass variants."
+    ],
+    "overview": "The framework classifies each model emission into an action class and compares the emitted class with a benchmark-defined gold action. It pairs Gold Action Recall (GAR), which measures whether the gold class appeared at least once, with trajectory-level conversation accuracy (Acc). The pair diagnoses masking when Acc exceeds GAR and execution failure when GAR substantially exceeds Acc."
+  },
+  "open_questions": [
+    "Can gold action classes be inferred reliably without benchmark-provided category labels or written policies?",
+    "Do GAR–Acc patterns persist on additional tool-calling benchmarks with different graders and domains?",
+    "Which data, supervised fine-tuning, reinforcement-learning, or tool-masking choices cause the family-specific calibration profiles?",
+    "Can a production intervention improve action-class alignment without reducing trajectory completion or introducing new state corruption?",
+    "How should confirmation and refusal violations be weighted when aggregate task success is otherwise high?"
+  ],
+  "problem": {
+    "importance": "The distinction matters because a trajectory may reach the expected state after an incorrect call, while safety or policy evaluation may require asking, refusing, or confirming before acting.",
+    "scope": "The main evaluation uses BFCL v3 multi-turn and τ2-bench retail/airline. The paper evaluates open-weight model families and closed-source API anchors, plus a smaller intervention panel.",
+    "statement": "Aggregate trajectory accuracy averages over multi-turn situations and can hide whether the model selected the contextually correct action class. The paper studies four classes: tool_call, ask, refuse, and confirm."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "The benchmark’s existing aggregate trajectory accuracy and native grader only.",
+      "hypothesis": "Adding GAR and action-class confusion reporting to independently designed multi-turn benchmarks will reveal masking patterns that aggregate accuracy misses.",
+      "primary_metric": "Per-category GAR, Acc, Δ=GAR−Acc, and the rate of bound violations.",
+      "stop_condition": "Stop after at least three additional benchmarks are evaluated and the direction of the main masking pattern is consistent or clearly benchmark-dependent."
+    },
+    {
+      "baseline": "The same model checkpoint trained with the original data mixture and objective.",
+      "hypothesis": "A small controlled training ablation targeting refusal, clarification, and confirmation examples can improve GAR on missing-information and consequential-action categories without reducing tool-call completion.",
+      "primary_metric": "Change in per-class GAR and Acc, with separate safety-policy violation rate on held-out scenarios.",
+      "stop_condition": "Stop if missing-information GAR does not improve while Acc declines, or if any policy-violation rate increases relative to baseline."
+    },
+    {
+      "baseline": "CRI-retry applied at the first flagged call in a conversation.",
+      "hypothesis": "A detector that gates only the gold non-call seam will preserve completion better than a first-flag retry strategy while improving action-class compliance.",
+      "primary_metric": "Trajectory Acc, action-class GAR, and state-corruption rate on held-out non-call scenarios.",
+      "stop_condition": "Stop if the seam-gated method does not outperform retry on Acc at matched detector coverage, or if its state-corruption rate is higher."
+    }
+  ],
+  "provenance": {
+    "block_count": 192,
+    "document_sha256": "368f293909b9329c25a45dc76a4446b38ea42fb0be7bb9aa12056972309c6ec2",
+    "generated_at": "2026-12-23T15:01:36.654750+00:00",
+    "metadata_sha256": "3a0bf6fe1343b3ebb178222a2824213a53a61bd1593f39cacb5136cd4f7d4dfb",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Code repository is identified in the metadata and introduction.",
+      "The paper states that cue lists, prompt templates, detector rules, audit rubric, per-rater labels, adjudicated outcomes, and probe protocols are released."
+    ],
+    "assessment": "The methods and many evaluation details are specified, and the paper reports released code and supporting artifacts. Reproduction remains only partial from the supplied material because exact runtime configuration, artifact versions, and complete raw outputs are not documented here.",
+    "missing": [
+      "Exact released artifact contents and versioned commit are not supplied in the document blocks.",
+      "The supplied blocks do not provide full model-serving configurations, decoding parameters, or complete per-run outputs.",
+      "Some τ2 labels are derived by keyword scanning and policy interpretation rather than supplied as native benchmark labels."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is the paper’s strongest example of aggregate success coexisting with state-grader masking of wrong action classes.",
+      "evidence": [
+        {
+          "block_id": "b00040-f76042c391",
+          "quote": "xLAM-2-70b sits at Δ=−59.5/−66.0 pp on miss_func/miss_param while topping the open-weight Acc panel at 77.5%"
+        }
+      ],
+      "result": "On BFCL missing-information categories, xLAM-2-70b had miss_func/miss_param Δ values of −59.5/−66.0 pp while topping the open-weight Acc panel at 77.5%."
+    },
+    {
+      "context": "This supports the interpretation that the low refuse recall reflects over-calling rather than merely an inability to execute valid calls.",
+      "evidence": [
+        {
+          "block_id": "b00040-f76042c391",
+          "quote": "A 200-case audit with two independent raters (κ=0.92) confirms the mechanism: 92.3% of the audited xLAM-2-8b miss_func misses invoke the held-out function"
+        }
+      ],
+      "result": "The audit found that 92.3% of audited xLAM-2-8b miss_func misses invoked the held-out function, with inter-rater agreement κ=0.92 in the main report."
+    },
+    {
+      "context": "These are execution-failure cases: the model emits ask, but the trajectory does not reach the gold state.",
+      "evidence": [
+        {
+          "block_id": "b00046-d2c52109d2",
+          "quote": "xLAM-2-8b retail Acc 3.6%, Δ=+96.4 pp; ToolACE-2-8B retail Acc 0%, Δ=+100 pp"
+        },
+        {
+          "block_id": "b00046-d2c52109d2",
+          "quote": "Both emit ask at GAR ≈100% while Acc collapses"
+        }
+      ],
+      "result": "On τ2-bench retail ask-required tasks, xLAM-2-8b and ToolACE-2-8B both reached ask GAR near 100%, but their respective accuracies were 3.6% and 0%."
+    },
+    {
+      "context": "The paper attributes the opposite directions to family-dependent effects of re-decoding; for ToolACE, GAR remained at ceiling while trajectory accuracy fell.",
+      "evidence": [
+        {
+          "block_id": "b00056-f951f6e8dd",
+          "quote": "a single perturbation produces a +11.5 pp Acc gain on Qwen3-8B and a −21.0 pp Acc loss on ToolACE-2-8B"
+        }
+      ],
+      "result": "SRI on BFCL base moved Acc by +11.5 pp for Qwen3-8B and −21.0 pp for ToolACE-2-8B under the same perturbation."
+    },
+    {
+      "context": "The comparison indicates that improving emission policy through retry can damage trajectory completion, whereas bypass isolates the suspect turn but does not measure model-emitted GAR.",
+      "evidence": [
+        {
+          "block_id": "b00057-ff91cd0183",
+          "quote": "CRI-retry raises GAR on miss_func (peak +36.0 pp on ToolACE-2-8B), while Acc falls in 11 of 12 missing-info cells"
+        },
+        {
+          "block_id": "b00057-ff91cd0183",
+          "quote": "Acc is non-negative in all 12 cells and rises in 11, peaking at +13.0 pp"
+        }
+      ],
+      "result": "CRI-retry raised miss_func GAR by as much as +36.0 pp on ToolACE-2-8B, while Acc fell in 11 of 12 missing-information cells; CRI-bypass produced non-negative Acc changes in all 12 cells and rose in 11, peaking at +13.0 pp."
+    }
+  ],
+  "title": "Calibration is the Bottleneck: An Action-Class Diagnostic of Multi-Turn Tool-Calling",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00071-15e1b1facf",
+          "quote": "a single instance does not establish that a judge can recover gold action classes in general."
+        }
+      ],
+      "uncertainty": "It is unclear how reliably gold action classes can be assigned outside benchmark-designed categories.",
+      "why_it_matters": "GAR and the intervention probes depend on those labels; deployment use requires a non-oracular labeling procedure."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00045-1a0613d33d",
+          "quote": "τ2 splits “reference-path correctness” from “task success” into separate audit channels; BFCL has only the second."
+        }
+      ],
+      "uncertainty": "The observed family effects may depend on benchmark-specific state graders and action-path rules.",
+      "why_it_matters": "Different graders may mask or penalize wrong actions differently, changing the measured GAR–Acc relationship."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00067-d539a6b834",
+          "quote": "how to fix it requires controlled training ablations beyond this work."
+        }
+      ],
+      "uncertainty": "The causal source of calibration differences is unresolved.",
+      "why_it_matters": "The diagnostic identifies where failure occurs but cannot yet tell whether data mixture, post-training, prompting, or serving choices should be changed."
+    }
+  ]
+}

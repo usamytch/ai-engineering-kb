@@ -1,0 +1,500 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "High within the supplied evidence: the paper shifts attention from whether memory is factually accurate to whether it matches users’ intended scope, priority, and later application, using memory accumulated from participants’ own repeated work.",
+    "rationale": "The empirical study is well aligned with its probe-based research questions and reports detailed qualitative and descriptive evidence. Confidence is moderated by the single architecture, specialized participant population and tasks, short duration, mandatory review procedure, and absence of a comparison condition.",
+    "recommended_action": "read",
+    "usefulness": "High for research on agent memory interfaces and human control. The mismatch taxonomy and the distinction between storage visibility and use visibility provide concrete targets for system evaluation."
+  },
+  "claims": [
+    {
+      "claim": "Users wanted the agent to retain more than personal preferences: they also wanted work practices, vocabulary, directives, and failures to be remembered.",
+      "evidence": [
+        {
+          "block_id": "b00113-b40f3bdc5c",
+          "quote": "Participants wanted the agent to remember seven types of information"
+        },
+        {
+          "block_id": "b00091-cc048134f5",
+          "quote": "User design preferences (P: 12, S: 36)"
+        },
+        {
+          "block_id": "b00093-ee68963558",
+          "quote": "Design directives (P: 16, S: 58)"
+        },
+        {
+          "block_id": "b00094-6744166f58",
+          "quote": "Agent failures (P: 19, S: 61)"
+        }
+      ]
+    },
+    {
+      "claim": "Users evaluated memories by applicability conditions and priority, not only by content accuracy.",
+      "evidence": [
+        {
+          "block_id": "b00115-458c22b762",
+          "quote": "What mattered to all participants was not only what the agent remembered but also when and how that memory was applied."
+        },
+        {
+          "block_id": "b00116-e12344188c",
+          "quote": "most participants (19/20) did not want everything they said to be given the same weight"
+        }
+      ]
+    },
+    {
+      "claim": "The paper identifies three broad mismatch classes: incorrect memories, unnecessary memories, and missing memories.",
+      "evidence": [
+        {
+          "block_id": "b00103-036d311737",
+          "quote": "grouped into incorrect, unnecessary, and missing memories"
+        },
+        {
+          "block_id": "b00105-c62f18538d",
+          "quote": "Incorrect memories (P: 19, S: 83)"
+        },
+        {
+          "block_id": "b00107-3c7342d8eb",
+          "quote": "Unnecessary memories (P: 18, S: 59)"
+        },
+        {
+          "block_id": "b00109-30e32085a4",
+          "quote": "Missing memories (P: 19, S: 62)"
+        }
+      ]
+    },
+    {
+      "claim": "The authors’ design implications prioritize visibility into memory use, application-oriented memory structure, and lower-burden intervention.",
+      "evidence": [
+        {
+          "block_id": "b00015-c77293d6e8",
+          "quote": "surfacing how memory shapes the work, structuring the unit of memory around what is applied, and supporting intervention against the burden of inspection."
+        },
+        {
+          "block_id": "b00164-725461762d",
+          "quote": "make memory use, not just its storage, visible to users"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [],
+    "baselines": [],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00085-4ee638de94",
+            "quote": "From the logs, we summarized messages exchanged with the agent"
+          },
+          {
+            "block_id": "b00086-e4cf0ae2b4",
+            "quote": "the memory review notes, the reasons participants gave when deactivating memories, and post-study interview transcripts"
+          }
+        ],
+        "text": "Interaction logs, memory stores, memory-review notes, deactivation reasons, and post-study interview transcripts from the Memento study."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00079-ca47b1d024",
+            "quote": "The nine missions paired three common visual interface design task types"
+          },
+          {
+            "block_id": "b00314-395b93a870",
+            "quote": "Each of the three visual interface design task types was paired with three different clients"
+          }
+        ],
+        "text": "Nine visual-interface design missions: three task types paired with three clients each, assigned in random order per participant."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00081-a0c04999d0",
+            "quote": "7-point Likert"
+          },
+          {
+            "block_id": "b00301-2264b9f3d1",
+            "quote": "Session-level ratings (1–7) and their change across sessions"
+          }
+        ],
+        "text": "Session-level 7-point ratings for understanding of work practices, understanding of design preferences, ease of collaboration, and perceived memory accuracy."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00085-4ee638de94",
+            "quote": "we summarized unit memories by record type and cluster, and whether each remained active, was forgotten by the agent, or was deactivated by the participant"
+          },
+          {
+            "block_id": "b00086-e4cf0ae2b4",
+            "quote": "counted the participants and sessions in which each type appeared"
+          }
+        ],
+        "text": "Descriptive counts of memory states, record types, information types, mismatch types, participants, and sessions."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00085-4ee638de94",
+            "quote": "we fitted a linear mixed-effects model (REML) to each of the four post-session ratings"
+          },
+          {
+            "block_id": "b00085-4ee638de94",
+            "quote": "tested the fixed effect with Wald z tests"
+          }
+        ],
+        "text": "Linear mixed-effects models with session order as a fixed effect and by-participant random intercepts and slopes, tested with Wald z tests."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00148-87feac8f1d",
+            "quote": "Memento showed participants what had been stored and each memory’s retention value, but not which memories entered later responses or how they shaped the output"
+          },
+          {
+            "block_id": "b00148-87feac8f1d",
+            "quote": "P15 and P19 could not tell whether it had not been stored, had been stored but not drawn on, or was a request the agent could not manage regardless."
+          }
+        ],
+        "text": "Memento did not provide direct visibility into which memories entered later responses or artifacts, leaving participants unable to determine whether a memory was absent, unused, or ineffective."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00145-00e02836d3",
+            "quote": "Memento let participants activate or deactivate a memory only as a whole"
+          },
+          {
+            "block_id": "b00145-00e02836d3",
+            "quote": "Nor could participants rename a cluster, merge clusters, or move a memory between them"
+          }
+        ],
+        "text": "Whole-memory activation and deactivation could not address partial correctness, wording, conditions, or grouping mismatches."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00175-bc071eb988",
+            "quote": "Without a comparison condition, however, the rise in ratings across sessions cannot be attributed to memory."
+          }
+        ],
+        "text": "There was no comparison condition, so the observed increase in ratings across sessions cannot be attributed to memory."
+      }
+    ]
+  },
+  "executive_summary": "This paper uses Memento, a technology probe, to study what visual-interface designers want an agent to remember across sessions and how retained memory diverges from those expectations. In a two-week, nine-session study with 20 experienced designers, participants reported incorrect, unnecessary, and missing memories. The central validity point is that accurate storage was insufficient: users cared about applicability conditions, priority, and whether memory shaped the work, but Memento did not expose memory use in responses or artifacts. Participants also found inspection burdensome and wanted richer, in-workflow intervention or delegated correction. The evidence is strong for the observed study setting, but generalization is limited by one architecture, a short study, repeated mandatory reviews, no comparison condition, and a probe designed for elicitation rather than system evaluation.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00174-919b72c2d3",
+          "quote": "Memento adopts one particular memory architecture"
+        },
+        {
+          "block_id": "b00174-919b72c2d3",
+          "quote": "findings such as where and how often participants found mismatches may be specific to Memento’s design"
+        }
+      ],
+      "limitation": "The findings are tied to one memory architecture and one browsing interface, so mismatch locations, frequencies, and intervention patterns may be specific to Memento."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00175-bc071eb988",
+          "quote": "nine sessions over two weeks fall short of the months over which memory accumulates in practice"
+        },
+        {
+          "block_id": "b00175-bc071eb988",
+          "quote": "the required per-session review likely made memory more salient than in everyday use"
+        }
+      ],
+      "limitation": "The study lasted nine sessions over two weeks, shorter than real-world memory accumulation, and mandatory reviews may have increased memory salience and inspection burden."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00175-bc071eb988",
+          "quote": "the deactivations we counted describe what participants did when asked to review, rather than how often users intervened unprompted"
+        }
+      ],
+      "limitation": "The intervention counts describe behavior when participants were asked to review, not unprompted intervention in everyday use."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00067-51e68ed280",
+          "quote": "The purpose of the study was not to evaluate the usability of the system, but to use Memento as a technology probe"
+        }
+      ],
+      "limitation": "The study was not designed as a usability or causal evaluation of Memento."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The technology-probe framing is appropriate for eliciting judgments about memory mismatches rather than evaluating Memento as a product.",
+      "Participant reports and coded review responses are suitable evidence for users’ memory expectations and mismatch experiences.",
+      "Counts of thematic categories describe how widely findings were shared but are not treated as statistical inference."
+    ],
+    "key_components": [
+      "Memento has a Design Workspace UI and a Memory UI for inspecting and intervening in accumulated memory.",
+      "Each interaction record becomes a unit memory containing the record, episodic memory, semantic memory, keywords, metadata, state, and retention value.",
+      "The memory pipeline performs construction, clustering-based management, retention-based forgetting, duplicate deactivation, and embedding-based retrieval.",
+      "Participants completed an optional pre-session note, a design task, a memory review, and a post-study interview."
+    ],
+    "overview": "The authors developed Memento and observed participants’ design work, memory reviews, interventions, and post-study reflections. They combined interaction and memory-store descriptive statistics, linear mixed-effects models for session-level ratings, thematic analysis of review notes and interviews, and counts of information and mismatch types."
+  },
+  "open_questions": [
+    "Do the reported mismatch types persist over months of unconstrained collaboration in users’ own projects?",
+    "Does exposing memory provenance and use improve users’ ability to decide whether memories should remain?",
+    "Which intervention granularity best balances correction quality with inspection effort?",
+    "Can automated correction reduce burden without introducing new unwanted generalizations or silent scope changes?"
+  ],
+  "problem": {
+    "importance": "The paper argues that memory can be accurate yet still be unwanted or misapplied, potentially distorting later work. Users therefore need to judge not only whether a memory is true, but whether it should be applied.",
+    "scope": "The study concerns Memento, a web-based technology probe for visual interface design, used by participants experienced in that domain across repeated sessions with changing client contexts. It does not evaluate memory systems broadly or establish causal effects of memory on collaboration.",
+    "statement": "The paper examines whether an agent’s accumulated memory matches what users want remembered during visual-interface design collaboration across sessions, including what should persist, under which conditions, and with what priority."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Memento’s current Memory UI, which shows stored memories and retention but not which memories shaped responses or artifacts.",
+      "hypothesis": "Showing the memories used for each response, with provenance and a controlled with-memory versus without-memory comparison, improves users’ ability to judge whether a memory should remain.",
+      "primary_metric": "Accuracy of user judgments about whether a target memory was applied and whether it should remain, measured against a predefined task-specific adjudication.",
+      "stop_condition": "Stop if the transparency condition does not improve the primary metric over the baseline after a preregistered sample and analysis plan."
+    },
+    {
+      "baseline": "Memento’s one-record-to-one-unit representation with episodic and semantic summaries, embedding clusters, and automatic retrieval.",
+      "hypothesis": "Application-oriented memory units containing conditions, provenance, and user-assigned priority reduce incorrect generalization and loss of specifics.",
+      "primary_metric": "Per-session rate of user-reported incorrect or missing memories, separated into misinterpreted intent, condition-specific information, and lost specifics.",
+      "stop_condition": "Stop if the application-oriented representation fails to reduce the primary mismatch rate or increases review burden beyond a preregistered threshold."
+    },
+    {
+      "baseline": "Post-session Memory UI review with whole-memory activation or deactivation only.",
+      "hypothesis": "In-workflow intervention with delegated correction and concise change confirmation reduces inspection burden while preserving users’ control over memory scope.",
+      "primary_metric": "Mismatch-resolution success per minute of user effort, with secondary measures for unintended memory changes and perceived control.",
+      "stop_condition": "Stop if the intervention does not improve resolution efficiency without worsening unintended-change or control measures."
+    }
+  ],
+  "provenance": {
+    "block_count": 315,
+    "document_sha256": "099dc12dc8ed48229d76ec4f13bccef590396dfd27fb1aaab83eb55d10d58b83",
+    "generated_at": "2026-12-23T15:01:43.868021+00:00",
+    "metadata_sha256": "2d57703330eddd1bb3546c3b741826fd0a4f240e16ca6d54da9fcd48ab8f6f95",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Detailed description of the Memento interfaces and memory architecture.",
+      "Implementation stack and model components.",
+      "Study procedure, survey questions, coding approach, and quantitative analysis description.",
+      "Appendix formulas and parameter values for retention-based forgetting and duplicate deactivation."
+    ],
+    "assessment": "The paper supplies enough methodological detail to understand the probe, study design, measures, and major memory mechanisms, including implementation components and retention parameters. Reproduction of the full system and analyses cannot be verified from the supplied blocks because code, raw data, prompts, and scripts are not stated.",
+    "missing": [
+      "No supplied block provides source code, a public dataset, analysis scripts, participant-level data, or model prompts.",
+      "No supplied block specifies a public reproduction package or exact deployment configuration beyond the implementation description."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "Study sample and procedure.",
+      "evidence": [
+        {
+          "block_id": "b00075-c784b88074",
+          "quote": "We recruited 20 participants"
+        },
+        {
+          "block_id": "b00077-a321c0a780",
+          "quote": "the study spanned two weeks, consisting of an introductory session, nine main sessions"
+        },
+        {
+          "block_id": "b00075-c784b88074",
+          "quote": "All participants had prior experience using LLM-based agents in their design workflows."
+        }
+      ],
+      "result": "The study involved 20 participants completing nine main sessions over two weeks. Participants were experienced visual-interface designers and had prior experience using LLM-based agents in design workflows."
+    },
+    {
+      "context": "Memory-store outcome across the study.",
+      "evidence": [
+        {
+          "block_id": "b00100-0c23274e84",
+          "quote": "The agent stored 4,403 unit memories over the study"
+        },
+        {
+          "block_id": "b00100-0c23274e84",
+          "quote": "2,270 of these memories (51.6%) were active"
+        },
+        {
+          "block_id": "b00100-0c23274e84",
+          "quote": "the agent had forgotten 1,879 (42.7%) on its own"
+        },
+        {
+          "block_id": "b00100-0c23274e84",
+          "quote": "participants had deactivated 197 (4.5%) themselves, and 57 (1.3%) had been deactivated as duplicates"
+        }
+      ],
+      "result": "The agent accumulated 4,403 unit memories; 2,270 were active, 1,879 were forgotten by the agent, 197 were deactivated by participants, and 57 were deactivated as duplicates at study end."
+    },
+    {
+      "context": "Incorrect-memory findings.",
+      "evidence": [
+        {
+          "block_id": "b00121-883976e09a",
+          "quote": "Most participants (16/20) reported misinferences of their intent"
+        },
+        {
+          "block_id": "b00106-954d267eeb",
+          "quote": "Misinterpreted intent or behavior patterns (P: 16, S: 58)"
+        },
+        {
+          "block_id": "b00121-883976e09a",
+          "quote": "storing task-specific instructions and corrective requests as personal preferences or work practices"
+        }
+      ],
+      "result": "The most prevalent incorrect-memory problem was misinterpreted intent or behavior patterns: 16 of 20 participants reported it, across 58 sessions. The paper describes task-specific instructions and corrective requests being stored as personal preferences or work practices."
+    },
+    {
+      "context": "Loss of detail in memory construction.",
+      "evidence": [
+        {
+          "block_id": "b00131-5a776600ee",
+          "quote": "Participants (16/20) found that the specifics they wanted to keep did not survive being rewritten into memory."
+        },
+        {
+          "block_id": "b00110-2c9457f071",
+          "quote": "Lost specifics (P: 16, S: 36)"
+        },
+        {
+          "block_id": "b00131-5a776600ee",
+          "quote": "which drops the particulars"
+        }
+      ],
+      "result": "Missing specifics were reported by 16 of 20 participants across 36 sessions. Participants said semantic rewriting dropped details such as keywords, rules, numerical values, visual details, color combinations, and white-space proportions."
+    },
+    {
+      "context": "Intervention behavior and requested controls.",
+      "evidence": [
+        {
+          "block_id": "b00139-f9568e3dff",
+          "quote": "Participants deactivated 197 memories in the memory reviews"
+        },
+        {
+          "block_id": "b00139-f9568e3dff",
+          "quote": "describing 138 as unnecessary and 59 as incorrect"
+        },
+        {
+          "block_id": "b00145-00e02836d3",
+          "quote": "most participants (17/20) wanted operations other than these"
+        },
+        {
+          "block_id": "b00153-b4510450a1",
+          "quote": "many participants (13/20) wanted to intervene within the workflow"
+        }
+      ],
+      "result": "Participants deactivated 197 memories: 138 were described as unnecessary and 59 as incorrect. Most participants wanted operations beyond whole-memory activation or deactivation, and many wanted intervention during the design workflow."
+    }
+  ],
+  "title": "Remember Me, But Not Like That: Exploring User Expectations of Agent Memory in Design Collaboration Across Sessions",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00174-919b72c2d3",
+          "quote": "Future work should examine other memory architectures and interfaces to see which of these findings hold beyond Memento."
+        }
+      ],
+      "uncertainty": "It is unclear how well the mismatch taxonomy transfers beyond visual-interface design and experienced designers.",
+      "why_it_matters": "The paper’s participants, tasks, and interface constraints may shape which memory problems become visible."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00175-bc071eb988",
+          "quote": "Without a comparison condition, however, the rise in ratings across sessions cannot be attributed to memory."
+        }
+      ],
+      "uncertainty": "The observed rating improvements may reflect familiarization, changing trust, or repeated review rather than memory effects.",
+      "why_it_matters": "Without a comparison condition, the study cannot isolate memory as the cause of longitudinal improvement."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00174-919b72c2d3",
+          "quote": "Participants’ judgments of clusters may thus have depended on how memories were grouped."
+        }
+      ],
+      "uncertainty": "Participants’ judgments of clusters may depend on the embedding-based grouping and generated summaries used by Memento.",
+      "why_it_matters": "A different memory representation could change both what users notice and how they classify mismatches."
+    }
+  ]
+}

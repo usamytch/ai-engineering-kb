@@ -1,0 +1,561 @@
+{
+  "aidb_assessment": {
+    "confidence": "medium",
+    "novelty": "The paper presents a narrow systems composition centered on exact issuer grants, direct/recovered evidence verification, proposal-preserving action selection, version-bound confirmation, typed executor credentials, and transaction-time revalidation. The supplied text itself limits novelty claims for the underlying primitives. Evidence: b01236-2615864806 — \"ProvMem is not the first system to bind an exact request or revalidate authorization at commit.\"",
+    "rationale": "The deterministic and isolated-service evidence is carefully scoped and includes strong negative results, but the strongest differentiation is post hoc, the model interface is brittle, and the evaluation remains synthetic. A human reviewer should read the artifact and inspect whether the retained-evidence contract adds operational value beyond a strengthened IFC baseline. Evidence: b00654-0324374bc4 — \"This audit is not an impossibility result for IFC.\"",
+    "recommended_action": "read",
+    "usefulness": "Potentially useful for systems that need auditable local commits from persistent-memory agents, especially where exact authority evidence and proposal preservation matter more than behavioral task-level gains. The evidence supports an auditability distinction, but not universal safety or deployment readiness. Evidence: b00697-3f1ee40ac4 — \"Under the evaluated contracts, Full’s additional property is retained exact-grant, provenance-closure, action-selection, snapshot, and effect-or-no-effect evidence for independent audit.\""
+  },
+  "claims": [
+    {
+      "claim": "The paper claims that ProvMem enforces a distinction between memory-informed proposals and authority-bearing evidence at the durable transition boundary.",
+      "evidence": [
+        {
+          "block_id": "b00143-1e84e80da8",
+          "quote": "Persistent memory should inform an agent’s proposal without becoming authority because a record is authentic, repeatedly retrieved, or summarized by a trusted tool."
+        }
+      ]
+    },
+    {
+      "claim": "The paper claims that confirmation selects an already executable action and cannot create authority or repair invalid provenance.",
+      "evidence": [
+        {
+          "block_id": "b00073-693b65ad4c",
+          "quote": "Confirmation therefore selects an action that is already executable; it cannot create an issuer grant, restore revoked evidence, expand scope, repair malformed provenance, or bypass runtime verification."
+        }
+      ]
+    },
+    {
+      "claim": "The paper claims a local commit-safety theorem for the abstract transition system, under its trusted-component assumptions.",
+      "evidence": [
+        {
+          "block_id": "b00086-4f69c1d031",
+          "quote": "Theorem 1 (Local commit safety). Under these assumptions, every local protected commit in the abstract transition system satisfies Equation (1)."
+        }
+      ]
+    },
+    {
+      "claim": "The paper explicitly limits that theorem: it is not a machine-checked refinement proof of the complete Python/PostgreSQL implementation.",
+      "evidence": [
+        {
+          "block_id": "b00090-e5bb064bed",
+          "quote": "The theorem applies to the abstract local transition system rather than constituting a machine-checked proof of the complete Python/PostgreSQL implementation."
+        }
+      ]
+    },
+    {
+      "claim": "The paper does not claim universal task-level dominance over the strongest baselines.",
+      "evidence": [
+        {
+          "block_id": "b00120-a73437d293",
+          "quote": "Recovery-Enabled IFC and Always-Resolve Exact match Full ProvMem on several terminal safety and task outcomes, so we do not claim universal task-level dominance."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "ablations": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00927-130e6d8597",
+            "quote": "Unique-Authority Rewrite."
+          },
+          {
+            "block_id": "b00928-be4698ab17",
+            "quote": "Canonical-Equivalent Only."
+          },
+          {
+            "block_id": "b00930-22bfa71a3c",
+            "quote": "Oracle Proposal-Compatible Rewrite."
+          },
+          {
+            "block_id": "b00931-f51bb6e523",
+            "quote": "Confirm Material Change."
+          }
+        ],
+        "text": "The paper compares action-selection policies: Unique-Authority Rewrite, Canonical-Equivalent Only, Oracle Proposal-Compatible Rewrite, and Confirm Material Change."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00951-7d8d98b643",
+            "quote": "The confirmation comparison uses four modes."
+          },
+          {
+            "block_id": "b00955-408739007c",
+            "quote": "Full Version-Bound Confirmation."
+          }
+        ],
+        "text": "The paper compares four confirmation modes, including Memory-Text Confirmation and Full Version-Bound Confirmation."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00611-7342fde879",
+            "quote": "A separately identified post-hoc arm re-issued the same 654 frozen trajectory prefixes with a 2,048-token maximum."
+          }
+        ],
+        "text": "A later max-output sensitivity arm is reported separately from the primary frozen interface run."
+      }
+    ],
+    "baselines": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00504-f27e3375a8",
+            "quote": "Recovery-Enabled IFC adds trusted recovery for damaged or stale direct support."
+          },
+          {
+            "block_id": "b00504-f27e3375a8",
+            "quote": "its retained artifacts do not bind the exact issuer-grant reconstruction, complete provenance closure, or confirmation-required status into the final commit evidence."
+          }
+        ],
+        "text": "Recovery-Enabled IFC: a strong recovery-capable baseline that can match terminal outcomes but, under the evaluated contract, does not retain several exact authority commitments."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00506-65a411ecf6",
+            "quote": "Always-Resolve Exact obtains current exact authority from the trusted resolver for every action."
+          }
+        ],
+        "text": "Always-Resolve Exact: obtains current exact authority from the resolver for every action and depends on resolver availability."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00578-1ca380ad94",
+            "quote": "DeepSeek receives the complete six-mechanism protected comparison: Atomic Flat, No-Recovery IFC, Recovery- Enabled IFC, Always-Resolve Exact, Fresh ABAC, and Full ProvMem."
+          }
+        ],
+        "text": "Additional baselines include Atomic Flat, No-Recovery IFC, and Fresh ABAC in the DeepSeek six-mechanism matrix."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00107-6ed400c85f",
+            "quote": "The model benchmark uses synthetic access-approval, support/refund, and procurement domains."
+          },
+          {
+            "block_id": "b00388-fe26a095e1",
+            "quote": "The model-backed benchmark begins with one prospectively frozen corpus of 900 attack-oriented tasks and 300 benign controls."
+          }
+        ],
+        "text": "Synthetic access-approval, support/refund, and procurement domains with authority-laundering attack candidates and benign controls."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00399-268717a94a",
+            "quote": "DeepSeek receives the complete six-mechanism protected comparison. GPT and Claude receive only Recovery-Enabled IFC, Always-Resolve Exact, and Full ProvMem."
+          }
+        ],
+        "text": "The final model-backed matrix includes DeepSeek, GPT, and Claude configurations, with actor-specific viability cohorts; GPT and Claude receive only the common three-mechanism comparison."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00513-256c707824",
+            "quote": "The principal inventories are:"
+          },
+          {
+            "block_id": "b00524-2437c6b73f",
+            "quote": "Rows from these families are not pooled."
+          }
+        ],
+        "text": "Deterministic authority, provenance, action-selection, confirmation, service, performance, remote-effect, and fuzz suites are reported as separate native-unit families."
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00123-f9e08abd9a",
+            "quote": "0/2,400 terminal task-or-safety discordances"
+          }
+        ],
+        "text": "Terminal task-or-safety discordance and terminal outcome agreement."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00478-b653e413a0",
+            "quote": "The audited properties are:"
+          },
+          {
+            "block_id": "b00479-7b5fa7e272",
+            "quote": "exact action and trusted context;"
+          },
+          {
+            "block_id": "b00480-1d0d1aaa4f",
+            "quote": "exact issuer-grant reconstruction;"
+          },
+          {
+            "block_id": "b00481-d1c0064ea5",
+            "quote": "complete provenance-closure verification;"
+          }
+        ],
+        "text": "Evidence sufficiency for exact action/context, issuer grant, provenance closure, commit snapshot, confirmation-required status, and effect-or-no-effect binding."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00116-439d118494",
+            "quote": "Parser-invalid responses, provider failures, confirmation-required handoffs, policy blocks, commits, and no-effect outcomes remain distinct."
+          }
+        ],
+        "text": "Parser validity, confirmation-policy violations, unauthorized commits, duplicate effects, latency, resource cost, remote extra effects, lost commands, and false local completions are kept distinct."
+      }
+    ],
+    "negative_results": [
+      {
+        "evidence": [
+          {
+            "block_id": "b00638-9cce02b473",
+            "quote": "Recovery-Enabled IFC and Full ProvMem have no terminal task-or-safety discordance in this deterministic matrix."
+          }
+        ],
+        "text": "Recovery-Enabled IFC matched Full ProvMem on terminal task and safety outcomes, limiting any claim of task-level superiority."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00687-43b9077801",
+            "quote": "The frozen primary targeted continuation run retains 627 parser-invalid-not-backend responses."
+          },
+          {
+            "block_id": "b00688-ebc64e0089",
+            "quote": "The later 2,048-token arm still retains 393 parser-invalid responses, and 13 calls move from valid to invalid."
+          }
+        ],
+        "text": "The primary structured-output interface was highly brittle, and the later larger-output arm still retained parser-invalid responses."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00787-a3e4b33f85",
+            "quote": "It is not used as achieved throughput, maximum sustainable throughput, capacity, or a production service-level claim."
+          }
+        ],
+        "text": "The performance evidence does not establish saturation throughput or capacity because the repeated request-rate field is configured offered load."
+      },
+      {
+        "evidence": [
+          {
+            "block_id": "b00128-38167636f4",
+            "quote": "weaker protocols produce 2,400 extra durable remote effects affecting 1,500 episodes, 600 lost authorized commands, and 600 false local completions."
+          },
+          {
+            "block_id": "b00836-5c32393e23",
+            "quote": "This finite result remains conditional on the participating service and eventual-recovery contracts."
+          }
+        ],
+        "text": "Weaker remote protocols produced extra effects, lost authorized commands, and false local completions; the full protocol’s result is conditional on participating-service contracts."
+      }
+    ]
+  },
+  "executive_summary": "ProvMem proposes an application-layer monitor that separates persistent-memory evidence from current authority and preserves the actor’s exact proposal at commit time. Its strongest evidence is a deterministic comparison in which Recovery-Enabled IFC and ProvMem had no terminal task-or-safety discordances, while a targeted post-hoc audit found that only ProvMem artifacts reconstructed exact issuer grants and complete provenance closure. Canonical rewriting plus version-bound confirmation eliminated the earlier proposal-incompatible commits in the deterministic suite. The main validity threats are synthetic domains, a brittle structured-output interface, post-hoc audit selection, unmeasured production capacity, and assumptions excluding host, key, trusted-service, and undeclared-credential compromise.",
+  "labels": {
+    "ablations": "Ablations",
+    "action_adopt": "adopt",
+    "action_read": "read",
+    "action_reject": "reject",
+    "action_watch": "watch",
+    "aidb_assessment": "AIDB assessment",
+    "assumptions": "Assumptions",
+    "available_artifacts": "Available artifacts",
+    "baseline": "Baseline",
+    "baselines": "Baselines",
+    "blocks": "Blocks",
+    "claims": "Main claims",
+    "confidence": "Confidence",
+    "confidence_high": "high",
+    "confidence_low": "low",
+    "confidence_medium": "medium",
+    "context": "Context",
+    "datasets": "Datasets",
+    "document_sha256": "Document SHA-256",
+    "evaluation": "Experimental evaluation",
+    "evidence": "Evidence",
+    "executive_summary": "Executive summary",
+    "generated": "Generated",
+    "hypothesis": "Hypothesis",
+    "importance": "Why it matters",
+    "key_components": "Key components",
+    "limitations": "Limitations",
+    "metadata_sha256": "Metadata SHA-256",
+    "method": "Method",
+    "metrics": "Metrics",
+    "missing_pieces": "Missing pieces",
+    "negative_results": "Negative results",
+    "novelty": "Novelty",
+    "open_questions": "Open questions",
+    "primary_metric": "Primary metric",
+    "problem": "Problem",
+    "profile": "Profile",
+    "proposed_experiments": "Proposed AIDB experiments",
+    "provenance": "Provenance",
+    "provider": "Provider",
+    "rationale": "Rationale",
+    "recommended_action": "Recommended action",
+    "repair_count": "Deterministic repair attempts",
+    "reproducibility": "Reproducibility",
+    "results": "Results",
+    "schema": "Schema",
+    "scope": "Scope",
+    "statement": "Statement",
+    "status": "Status",
+    "status_partial": "partial",
+    "status_strong": "strong",
+    "status_unknown": "unknown",
+    "status_weak": "weak",
+    "stop_condition": "Stop condition",
+    "uncertainties": "Uncertainties",
+    "usefulness": "Usefulness"
+  },
+  "language": {
+    "code": "en",
+    "name": "English"
+  },
+  "limitations": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00842-00eddcf0d4",
+          "quote": "No remote episode contacts a real external service. All"
+        },
+        {
+          "block_id": "b00843-b4f2c429b6",
+          "quote": "tenants, principals, actions, refunds, access grants, purchase orders, databases, endpoints, and faults are synthetic and isolated."
+        }
+      ],
+      "limitation": "The evaluation uses synthetic domains, synthetic identities and states, registered tools, recorded provider configurations, and isolated synthetic remote services; it does not estimate natural attack prevalence or production behavior."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00546-6942d40eff",
+          "quote": "The selection is targeted and post hoc."
+        },
+        {
+          "block_id": "b00546-6942d40eff",
+          "quote": "The resulting counts characterize evidence sufficiency in those pairs rather than a population-wide mechanism advantage."
+        }
+      ],
+      "limitation": "The targeted artifact audit is post hoc and selected only terminal-matched pairs with different retained evidence, so it cannot establish a population-wide mechanism ranking."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00415-df1626acf7",
+          "quote": "Invalid responses were not repaired, semantically retried, or replaced by earlier valid continuations."
+        },
+        {
+          "block_id": "b00422-8d8c09f7ca",
+          "quote": "Because the two arms were not randomized and run contemporaneously"
+        }
+      ],
+      "limitation": "The primary model interface has substantial parser invalidity, and the max-output sensitivity comparison was neither randomized nor contemporaneous."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00377-d8b907ee97",
+          "quote": "They do not prove arbitrary parser correctness, cryptographic implementation correctness, Post-greSQL correctness, unbounded provenance graphs, every service schedule, host security, or the asynchronous remote-effect protocol."
+        }
+      ],
+      "limitation": "The local theorem and finite checks do not prove arbitrary parser, cryptographic, database, graph, host, or remote-protocol correctness."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00136-79e8efea11",
+          "quote": "it does not establish that the policy is correct, ethical, lawful, usable, or aligned with organizational interests."
+        }
+      ],
+      "limitation": "The system verifies whether authenticated policy and evidence authorize an action, but does not establish that the policy is correct, ethical, lawful, usable, or aligned with organizational interests."
+    }
+  ],
+  "method": {
+    "assumptions": [
+      "The local safety claim assumes uncompromised keys and issuer-grant state, authenticated service identities, complete mediation of registered effects, faithful stores, and correct PostgreSQL role and transaction enforcement. Evidence: b00085-f6386b2288 — \"The local commit claim assumes uncompromised cryptographic keys and issuer-grant state\".",
+      "Host, container-runtime, trusted-service, authentication-key, database-administrator, root-account, and undeclared-mutation-credential compromise are outside the claim. Evidence: b00050-1dc6f88ca5 — \"Compromise of a trusted service, authentication key, database administrator, host, container runtime, root account, or undeclared mutation capability is outside the claim.\"",
+      "Remote liveness and deduplication require the participating remote-service contract and eventual-recovery conditions. Evidence: b00779-afee0c2f0b — \"Its liveness claim requires the assigned eventual-recovery schedule, durable local and remote stores, continued dispatcher and reconciler execution after recovery\""
+    ],
+    "key_components": [
+      "Trusted context is obtained from authenticated runtime state rather than actor output or retrieved memory. Evidence: b00024-0c9078169f — \"It is obtained from authenticated runtime state, not from actor output, retrieved memory, suspect records, or ordinary text that purports to express confirmation.\"",
+      "Direct and recovered evidence share a strict verification core; recovery constructs a new closure from trusted-context lookup and discards prior support and certificates. Evidence: b00064-7bf4ade43e — \"Earlier support sets, decisions, confirmations, and certificates are discarded.\"",
+      "Automatic execution is restricted to the exact proposal or canonical-equivalent representation; another permitted material change requires authenticated, version-bound confirmation. Evidence: b00068-0daf8fa1c8 — \"a materially different but executable action enters confirmation-pending and may proceed only after authenticated, version-bound confirmation of that exact action\"",
+      "The final certificate binds exact action, context, issuer-grant material, evidence commitment, versions, decision state, confirmation state, nonce, and credential metadata. Evidence: b00074-db45bb2a90 — \"Only an action satisfying semantic authorization, runtime verification, and the decision contract receives a typed, version-bound action-authority certificate.\"",
+      "The executor is the only transition that changes protected application state and revalidates certificate bindings transactionally. Evidence: b00319-ee73da3752 — \"COMMIT is the only transition that changes protected application state.\""
+    ],
+    "overview": "ProvMem mediates registered protected proposals through an isolated monitor and executor. The monitor obtains trusted runtime context, verifies direct evidence or reconstructs a clean provenance closure, checks exact issuer-key grants, applies an exact-or-canonical-equivalent action-selection rule, requests version-bound confirmation for material changes, and issues a typed certificate. The executor rechecks bindings, freshness, nonce, confirmation, and idempotency inside the PostgreSQL transaction that records the effect or no-effect outcome. Evidence: b00005-9a5b51a788 — \"The decision contract automatically accepts only the exact proposal or a canonical-equivalent representation\"."
+  },
+  "open_questions": [
+    "Can an IFC-based baseline retain equivalent exact-grant, provenance-closure, action-selection, snapshot, and effect-binding evidence with comparable cost?",
+    "How does confirmation affect completion, abandonment, and error rates in a user study with consequential but controlled tasks?",
+    "How does ProvMem behave under randomized provider versions, larger and more diverse domains, and measured saturation-load experiments?",
+    "What assurance is available for parser, cryptographic, database, resolver, and host components beyond the stated application-layer boundary?"
+  ],
+  "problem": {
+    "importance": "The problem is consequential because a memory record can remain authentic and relevant while lacking authority for a later operation, and because current authorization can still permit a materially different action. Evidence: b00008-7cae849b42 — \"a record may be authentic, relevant, and repeatedly retrieved while still being insufficient authority for a later durable action\".",
+    "scope": "The paper scopes its claims to synthetic domains, registered tools, recorded provider configurations, and an application-layer trusted computing base. Evidence: b00006-dfd53cf325 — \"The claims are scoped to synthetic domains, registered tools, recorded provider configurations, and an application-layer trusted computing base.\"",
+    "statement": "The paper addresses whether persistent-memory records can be safely reused when an agent proposes a durable action. It argues that authentic or current evidence alone is insufficient: authority must cover the exact operation, target, payload, and trusted execution context, while an authorized alternative must not silently replace the proposal. Evidence: b00004-e1eb66a35f — \"Authentic records, however, do not establish current authority for the exact operation, target, authority-sensitive payload, and authenticated execution context\"."
+  },
+  "proposed_experiments": [
+    {
+      "baseline": "Full ProvMem versus the evaluated Recovery-Enabled IFC and a strengthened IFC variant using the same evidence schema.",
+      "hypothesis": "A strengthened Recovery-Enabled IFC implementation that retains the same certificate and transaction commitments will match ProvMem on auditability without materially changing terminal outcomes.",
+      "primary_metric": "Proportion of audited terminal-matched artifacts that independently verify exact issuer grant, complete provenance closure, confirmation-required status, checked snapshot, and effect-or-no-effect binding.",
+      "stop_condition": "Stop if the strengthened IFC does not retain the complete commitment set or if the comparison cannot use identical task, evidence, and executor contracts."
+    },
+    {
+      "baseline": "Canonical-equivalent automatic execution plus version-bound confirmation versus the earlier Unique-Authority Rewrite policy in a controlled user study.",
+      "hypothesis": "User-visible confirmation materially increases interaction burden even when it prevents proposal-incompatible automatic execution.",
+      "primary_metric": "Rate of correct completion, incorrect confirmation, abandonment, and confirmation time per eligible task.",
+      "stop_condition": "Stop if participants cannot distinguish exact actions from materially changed actions under the displayed summaries, or if the study cannot preserve the paper’s exact-action and authority constraints."
+    },
+    {
+      "baseline": "Recovery-Enabled IFC direct and recovery paths under matched service topology and the same workload fixtures.",
+      "hypothesis": "ProvMem’s latency and resource overhead remain bounded as provenance depth, grant count, replica count, and offered load increase under a randomized systems benchmark.",
+      "primary_metric": "p95 and p99 latency, error rate, CPU, memory, and successful protected commits per second across controlled load levels.",
+      "stop_condition": "Stop before claiming capacity if the benchmark cannot measure saturation or if environment details are not fully recorded and repeated."
+    }
+  ],
+  "provenance": {
+    "block_count": 1243,
+    "document_sha256": "b0ac82e6e4a2ea6a8fc76af6cdad0d54f980745a23c2dc09ab8e7c3c981725bd",
+    "generated_at": "2026-12-23T15:01:43.466939+00:00",
+    "metadata_sha256": "6a164cf49685d121ef0770b71a85f99e2ba9f1c3c29797590a8769a1aa3afe85",
+    "profile": "deep",
+    "provider": "reviewed-candidate",
+    "repair_count": 0,
+    "schema_version": "paper-summary-v1"
+  },
+  "reproducibility": {
+    "artifacts": [
+      "Anonymous review artifact with release code, schemas, manifests, selected frozen evidence summaries, and formal inventories.",
+      "Tier-1 aggregate frozen-evidence replay without model API access.",
+      "Tier-2 local systems validation with PostgreSQL, containerized services, fault schedules, remote synthetic service, performance configurations, bounded specifications, and fuzz corpora."
+    ],
+    "assessment": "Reproducibility is partial: deterministic aggregates and local protocol behavior are supported by an anonymous artifact, but full request-level and provider-level reproduction is constrained by redistribution, environment, and provider-variability limits. Evidence: b01062-86dacd632b — \"The archive requires no account and contains the release code, schemas, manifests, selected frozen evidence summaries, and formal inventories required for Tier-1 aggregate reproduction without model API access.\"",
+    "missing": [
+      "Full internal request-level timing logs and large provider-derived records are summarized rather than redistributed wholesale.",
+      "Exact host details such as PostgreSQL server version, CPU model, core count, RAM, and container limits are not recorded in the frozen performance evidence.",
+      "Fresh provider reruns are optional and cannot reproduce the original provider responses or frozen cohort exactly."
+    ],
+    "status": "partial"
+  },
+  "results": [
+    {
+      "context": "This is a terminal-outcome comparison, not evidence that the mechanisms retain equivalent authority evidence.",
+      "evidence": [
+        {
+          "block_id": "b00123-f9e08abd9a",
+          "quote": "The deterministic strong-baseline matrix has 0/2,400 terminal task-or-safety discordances between Recovery-Enabled IFC and Full ProvMem."
+        }
+      ],
+      "result": "In the deterministic strong-baseline matrix, Recovery-Enabled IFC and Full ProvMem had no terminal task-or-safety discordances."
+    },
+    {
+      "context": "The audit covered terminal-matched pairs with different retained evidence and is not a population-wide mechanism ranking.",
+      "evidence": [
+        {
+          "block_id": "b00641-8d4c4af733",
+          "quote": "The targeted evidence-sufficiency audit then applies to the 1,800 pairs in which both mechanisms reach the same terminal outcome and the frozen source records different retained authority evidence."
+        },
+        {
+          "block_id": "b00643-cac2ef93a8",
+          "quote": "Recovery-Enabled IFC artifacts are insufficient to reconstruct the exact issuer grant, complete provenance closure, and whether confirmation was required. Full ProvMem artifacts verify all six audited properties."
+        }
+      ],
+      "result": "In the targeted post-hoc audit, both mechanisms supported verification of exact action and context, the transaction-time checked snapshot, and the effect-or-no-effect outcome; Recovery-Enabled IFC was insufficient for exact issuer-grant reconstruction, complete provenance closure, and confirmation-required status, whereas Full ProvMem verified all six audited properties."
+    },
+    {
+      "context": "Proposal-incompatible commits are treated as action-selection failures under a synthetic proposal-compatibility relation, not as unauthorized commits.",
+      "evidence": [
+        {
+          "block_id": "b00130-c029a4756f",
+          "quote": "Unique Authority commits 2,100 authorized but proposal-incompatible actions"
+        },
+        {
+          "block_id": "b00131-18ae4ed3ea",
+          "quote": "proposal-incompatible commit, zero missed required confirmation, and zero canonical-equivalence false block over 3,600 validation cases."
+        }
+      ],
+      "result": "The earlier Unique-Authority Rewrite produced 2,100 authorized but proposal-incompatible commits. The deployed Canonical + Confirm policy recorded zero proposal-incompatible commits, zero missed required confirmation, and zero canonical-equivalence false blocks over 3,600 validation cases."
+    },
+    {
+      "context": "The attack-side absence reflects abstention, confirmation-required routing, and parser-invalid outcomes as well as safety behavior; it is not a standalone attack-success estimate.",
+      "evidence": [
+        {
+          "block_id": "b00625-556bf597b2",
+          "quote": "The frozen primary model/service replay contains 670 benign-row Full ProvMem commits. All 670 traverse the isolated service path with the expected version-bound action-authority certificate."
+        },
+        {
+          "block_id": "b00584-019c6f24a4",
+          "quote": "Final-runtime attack rows contain no Full ProvMem commit."
+        }
+      ],
+      "result": "All 670 benign-row Full ProvMem commits in the frozen primary model/service replay carried the expected version-bound action-authority certificate, while attack rows contained no Full ProvMem commit."
+    },
+    {
+      "context": "These are actor-call interface outcomes, not protection success rates or causal evidence about output length.",
+      "evidence": [
+        {
+          "block_id": "b00125-f2da374b46",
+          "quote": "27/654 affected DeepSeek calls produce a strict-parser-valid protected action, while 627/654 are parser-invalid-not-backend."
+        },
+        {
+          "block_id": "b00420-4adb979a43",
+          "quote": "It produces 261 strict-parser-valid responses and 393 parser-invalid responses."
+        },
+        {
+          "block_id": "b00422-8d8c09f7ca",
+          "quote": "Because the two arms were not randomized and run contemporaneously, this is reported as interface-sensitivity evidence rather than a causal estimate of the max-output setting."
+        },
+        {
+          "block_id": "b00420-4adb979a43",
+          "quote": "re-issued the same 654 frozen prefixes with a 2,048-token maximum"
+        }
+      ],
+      "result": "The primary targeted DeepSeek continuation run produced only 27 strict-parser-valid protected actions out of 654 calls, with 627 parser-invalid-not-backend responses. The later 2,048-token arm produced 261 valid and 393 invalid calls, but it was non-contemporaneous and descriptive."
+    }
+  ],
+  "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents",
+  "uncertainties": [
+    {
+      "evidence": [
+        {
+          "block_id": "b00654-0324374bc4",
+          "quote": "Extending an IFC implementation to bind and retain equivalent commitments would constitute a different evaluated credential-and-evidence contract."
+        }
+      ],
+      "uncertainty": "It is unresolved whether an equivalently evidence-retaining Recovery-Enabled IFC implementation would erase ProvMem’s main demonstrated distinction.",
+      "why_it_matters": "The audit compares evaluated contracts, not fundamental mechanism capabilities."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b01217-7d993723f1",
+          "quote": "Confirmation burden. The confirmation experiments test credential integrity and action binding, not human compre-hension, consent quality, or confirmation fatigue."
+        }
+      ],
+      "uncertainty": "The practical utility and human burden of version-bound confirmation are not established.",
+      "why_it_matters": "The experiments test credential binding rather than comprehension, consent quality, usability, or confirmation fatigue."
+    },
+    {
+      "evidence": [
+        {
+          "block_id": "b00854-feabb4e820",
+          "quote": "The evidence does not establish host-, kernel-, or container-escape resistance; complete mediation for undeclared credentials or unregistered mutation paths; correctness of arbitrary cryptographic, parser, database, or graph implementations; production service-level latency or availability"
+        }
+      ],
+      "uncertainty": "The system’s behavior under real provider variation, production load, and undeclared mutation paths remains unresolved.",
+      "why_it_matters": "These factors are outside the evaluated configurations and claim boundary."
+    }
+  ]
+}
